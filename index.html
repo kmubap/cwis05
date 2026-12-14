@@ -1387,6 +1387,37 @@ table.ev_rk td.u{min-width:200px}
 #dpPrint .ptb.prk td.l{min-width:42mm;white-space:normal}
 #dpPrint .ptb.prk td{font-size:8pt}
 #dpPrint .pttl span{display:block}
+/* rapikan tabel v3 */
+#ev_root .z,.dpbox .z{color:var(--mu);opacity:.55}
+#ev_root table.bq th,#ev_root table.bq td,.dpbox table.ev_rk th,.dpbox table.ev_rk td{padding:6px 9px}
+#ev_root table.bq{font-size:12.5px}
+#ev_root table.bq tbody tr:not(.ft):nth-child(even) td{background:color-mix(in srgb,var(--hd) 2.5%,transparent)}
+#ev_root table.bq tbody tr:not(.ft):hover td{background:color-mix(in srgb,var(--pr) 7%,transparent)}
+/* rekap: kolom No & Uraian tetap terlihat saat digeser */
+table.ev_rk{border-collapse:separate;border-spacing:0}
+table.ev_rk th:nth-child(1),table.ev_rk td:nth-child(1){position:sticky;left:0;z-index:1;min-width:34px;width:34px}
+table.ev_rk thead tr:first-child th:nth-child(2),table.ev_rk tbody td:nth-child(2){position:sticky;left:34px;z-index:1;min-width:210px;max-width:240px;white-space:normal;border-right:1px solid var(--bd)}
+table.ev_rk tbody td:nth-child(1),table.ev_rk tbody td:nth-child(2),table.ev_rk thead th:nth-child(1),table.ev_rk thead tr:first-child th:nth-child(2){background:var(--sb)}
+table.ev_rk tbody tr.ft td:nth-child(1),table.ev_rk tbody tr.ft td:nth-child(2){background:color-mix(in srgb,var(--pr) 8%,var(--sb))}
+table.ev_rk thead th{background:color-mix(in srgb,var(--sf) 60%,var(--sb))}
+table.ev_rk td,table.ev_rk th{border-bottom:1px solid var(--bd)}
+table.ev_rk thead tr:nth-child(2) th{min-width:66px}
+table.ev_rk td.sd{background:color-mix(in srgb,var(--pr) 5%,transparent)}
+table.ev_rk tr.ft td.sd{background:color-mix(in srgb,var(--pr) 12%,transparent)}
+/* item: no & nama tetap */
+#ev_root table.ev_it{border-collapse:separate;border-spacing:0}
+#ev_root table.ev_it th:nth-child(1),#ev_root table.ev_it td:nth-child(1){position:sticky;left:0;z-index:1;background:var(--sb);min-width:62px}
+#ev_root table.ev_it th:nth-child(2),#ev_root table.ev_it td:nth-child(2){position:sticky;left:62px;z-index:1;background:var(--sb);border-right:1px solid var(--bd)}
+#ev_root table.ev_it thead th:nth-child(1),#ev_root table.ev_it thead th:nth-child(2){z-index:3}
+#ev_root table.ev_it tr.ft td{background:color-mix(in srgb,var(--pr) 8%,var(--sb))}
+#ev_root table.ev_it td,#ev_root table.ev_it th{border-bottom:1px solid var(--bd)}
+#ev_root table.ev_it .ev_tg{margin:2px 0 0 0}
+/* BAU: serapan sebaris */
+#ev_root td.sr{white-space:nowrap;min-width:110px}
+#ev_root td.sr .ev_sb{display:inline-block;width:44px;min-width:0;vertical-align:middle;margin-right:6px}
+#ev_root td.sr small{display:inline-block;min-width:44px;text-align:right}
+#ev_root .ev_bd .bqw{max-height:560px;overflow:auto}
+#ev_root .ev_bd thead th{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--sf) 60%,var(--sb))}
 
 </style>
 <script>
@@ -1736,6 +1767,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const nf=(v,d=0)=>v==null||!isFinite(v)?'–':(+v).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 const jt=v=>v==null||!isFinite(v)?'–':(v<0?'−':'')+nf(Math.abs(v)/1e6,1);
 const rpS=v=>{if(v==null||!isFinite(v))return'–';const a=Math.abs(v),g=v<0?'−':'';return a>=1e9?g+'Rp '+nf(a/1e9,2)+' M':a>=1e6?g+'Rp '+nf(a/1e6,1)+' jt':g+'Rp '+nf(a)};
+const jz=v=>v==null||!isFinite(v)?'<span class="z">–</span>':Math.abs(v)<5e4?'<span class="z">–</span>':jt(v);
 const pc=(v,d=2)=>v==null||!isFinite(v)?'–':nf(v*100,d)+'%';
 const ix=v=>v==null||!isFinite(v)?'–':nf(v,2);
 const sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
@@ -1903,7 +1935,7 @@ function rekap(){
  const R=P().rekap||[];const sel=R.filter(r=>['B','C','D','E'].includes(r.sec)&&!r.pct&&!/^\d\.\d+$/.test(r.k));
  const rows=R.filter(r=>!r.pct&&r.k!=='A');
  const tr=r=>{const top=/^[B-F]$/.test(r.k)||/^KONTRIBUSI|^Subtotal/.test(r.u),cv=r.dev[2],cpi=r.acwp[2]?r.bcwp[2]/r.acwp[2]:null,sr=r.rbp?r.acwp[2]/r.rbp:null;
-  return'<tr class="'+(top?'ft':'')+'"><td class="l">'+esc(/^0\.\d+$/.test(r.k)?'':r.k)+'</td><td class="l u">'+esc(r.u)+'</td><td>'+jt(r.rbp)+'</td>'+['bcws','bcwp','acwp'].map(k=>'<td class="b">'+jt(r[k][0])+'</td><td>'+jt(r[k][1])+'</td><td class="sd">'+jt(r[k][2])+'</td>').join('')+'<td class="b '+(cv>0.5?'lo':cv<-0.5?'hi2':'')+'">'+jt(cv)+'</td><td>'+(r.sec==='C'&&cpi!=null?ix(cpi):'–')+'</td><td class="b">'+jt(r.etc)+'</td><td>'+jt(r.eac)+'</td></tr>'};
+  return'<tr class="'+(top?'ft':'')+'"><td class="l">'+esc(/^0\.\d+$/.test(r.k)?'':r.k)+'</td><td class="l u">'+esc(r.u)+'</td><td>'+jz(r.rbp)+'</td>'+['bcws','bcwp','acwp'].map(k=>'<td class="b">'+jz(r[k][0])+'</td><td>'+jz(r[k][1])+'</td><td class="sd">'+jz(r[k][2])+'</td>').join('')+'<td class="b '+(cv>0.5?'lo':cv<-0.5?'hi2':'')+'">'+jz(cv)+'</td><td>'+(r.sec==='C'&&cpi!=null?ix(cpi):'–')+'</td><td class="b">'+jz(r.etc)+'</td><td>'+jz(r.eac)+'</td></tr>'};
  const tbl='<table class="bq ev_rk"><thead><tr><th class="l" rowspan="2">No</th><th class="l" rowspan="2">Uraian</th><th rowspan="2">RBP</th><th class="g" colspan="3">BCWS · rencana</th><th class="g" colspan="3">BCWP · earned value</th><th class="g" colspan="3">ACWP · biaya aktual</th><th class="b" rowspan="2">CV s.d. ini (BCWP−ACWP)</th><th rowspan="2">CPI</th><th class="b" rowspan="2">ETC</th><th rowspan="2">EAC</th></tr><tr>'+['','',''].map(()=>'<th class="b">s.d. bulan lalu</th><th>Bulan ini</th><th>s.d. bulan ini</th>').join('')+'</tr></thead><tbody>'+rows.map(tr).join('')+'</tbody></table>';
  $('rek').innerHTML='<div class="dpbox ev_rkb"><div class="dph"><b>REKAP EVA</b><span>'+esc(P().label)+' · juta rupiah</span></div><div class="dpt"><p class="vbt">Dalam juta rupiah · s.d. '+esc(P().label)+'</p><span class="dpa"><button type="button" class="dib" data-dpfs title="Layar penuh" aria-label="Layar penuh">'+IFS+'</button><button type="button" class="dib" data-dpprt title="Cetak A4 landscape" aria-label="Cetak A4">'+IPR+'</button></span></div><div class="bqw">'+tbl+'</div><template class="dpprt">'+rekPrint(rows)+'</template></div>';
  $('rks').textContent='Dalam juta rupiah · s.d. '+P().label+' · BCWS/BCWP pendapatan = nilai kontrak Owner, baris biaya = RBP'+(P().derived?' · EAC tidak tersedia untuk periode ringkasan':'');
@@ -1916,7 +1948,7 @@ function commit(){
  $('cmk').innerHTML=[['Nilai kontrak rekanan',rpS(kon),'link','','Paket berkontrak · '+dir.filter(x=>x.kontrak>0).length+' item'],['Sudah ditagih rekanan',rpS(tag),'doc','','DPP tagihan · '+pc(kon?tag/kon:0,1)+' dari kontrak'],['Sisa komitmen kontrak',rpS(kon-tag),'clock',kon-tag>0?'wr':'','Kontrak belum ditagih'],['Biaya aktual langsung (EVA)',rpS(ac),'coin','','Upah, material, alat, subkon'],['Budget item berkontrak',rpS(rbpK),'layers','','Sisa budget item berkontrak '+rpS(rbpK-kon)],['Budget belum terkontrak',rpS(rbpN),'layers','',pc(rbp?rbpN/rbp:0,1)+' dari budget langsung']]
   .map(([t,v,i,c,x])=>'<div class="mini '+c+'"><span class="mv">'+esc(v)+'</span><small>'+ic(i)+esc(t)+'</small><span class="mx">'+esc(x)+'</span></div>').join('');
  const bills=[...new Set(dir.map(x=>x.bill))].sort();
- const row=(lab,L,cls)=>{const r=sum(L,x=>x.rbp),k=sum(L,x=>x.kontrak),t=sum(L,x=>x.tag),a=sum(L,x=>x.ac),rk2=sum(L.filter(x=>x.kontrak>0),x=>x.rbp);return'<tr class="'+(cls||'')+'"><td class="l u">'+lab+'</td><td>'+jt(r)+'</td><td class="b">'+jt(rk2)+'</td><td>'+jt(k)+'</td><td class="'+(rk2-k<0?'hi2':'')+'">'+jt(rk2-k)+'</td><td class="b">'+jt(t)+'</td><td>'+jt(k-t)+'</td><td class="b">'+jt(a)+'</td><td>'+jt(r-rk2)+'</td></tr>'};
+ const row=(lab,L,cls)=>{const r=sum(L,x=>x.rbp),k=sum(L,x=>x.kontrak),t=sum(L,x=>x.tag),a=sum(L,x=>x.ac),rk2=sum(L.filter(x=>x.kontrak>0),x=>x.rbp);return'<tr class="'+(cls||'')+'"><td class="l u">'+lab+'</td><td>'+jz(r)+'</td><td class="b">'+jz(rk2)+'</td><td>'+jz(k)+'</td><td class="'+(rk2-k<0?'hi2':'')+'">'+jz(rk2-k)+'</td><td class="b">'+jz(t)+'</td><td>'+jz(k-t)+'</td><td class="b">'+jz(a)+'</td><td>'+jz(r-rk2)+'</td></tr>'};
  $('cmt').innerHTML='<table class="bq ev_cm"><thead><tr><th class="l">Bill</th><th>Budget langsung (RBP)</th><th class="b">Budget item berkontrak</th><th>Nilai kontrak rekanan</th><th>Sisa budget item berkontrak</th><th class="b">Ditagih rekanan (DPP)</th><th>Sisa komitmen</th><th class="b">Biaya aktual EVA</th><th>Budget belum terkontrak</th></tr></thead><tbody>'+bills.map(b=>row('Bill '+b+' · '+(BILLN[b]||''),dir.filter(x=>x.bill===b))).join('')+row('TOTAL',dir,'ft')+'</tbody></table><p class="bqs">Nilai kontrak & tagihan rekanan dari Monitoring Pengadaan/Tagihan (DPP); tagihan dialokasikan ke item sesuai porsi nilai kontrak item dalam paketnya. Item swakelola tidak dihitung sebagai kontrak. Sisa budget item berkontrak bukan efisiensi: sebagian item (mis. 1.2) masih akan diisi kontrak lain.</p>';
 }
 function items(){
@@ -1928,8 +1960,8 @@ function items(){
  $('flt').innerHTML=F.map(([k,l,f])=>'<button type="button" class="ev_chip" data-evf="'+k+'" aria-pressed="'+(itFlt===k)+'">'+l+' <b>'+A.filter(f).length+'</b></button>').join('');
  let L=A.filter(x=>!itTab||x.bill===itTab);const ff=F.find(f=>f[0]===itFlt);if(ff)L=L.filter(ff[2]);
  if(itQ)L=L.filter(x=>(x.no+' '+x.u+' '+x.pk.map(o=>o.info.p.nama+' '+(o.info.p.pemenang||'')+' '+(o.info.p.no_proc||'')).join(' ')).toLowerCase().includes(itQ));
- const tr=x=>'<tr class="evr'+(x.warn?' wrn':'')+'" data-evit="'+esc(x.no)+'" tabindex="0"><td class="l">'+esc(x.no)+'</td><td class="l u">'+esc(x.u)+(x.swk?' <span class="ev_tg">swakelola</span>':'')+(x.warn?' <span class="ev_tg bad" title="'+esc(x.kt.join(' · '))+'">⚠</span>':'')+'</td><td>'+jt(x.rbp)+'</td><td class="b">'+(x.pct?pc(x.pct,1):'–')+'</td><td>'+jt(x.ev)+'</td><td>'+jt(x.ac)+'</td><td class="'+(x.cv>0.5?'lo':x.cv<-0.5?'hi2':'')+'">'+jt(x.cv)+'</td><td>'+(x.cpi!=null?ix(x.cpi):'–')+'</td><td class="b">'+jt(x.eac)+'</td><td class="'+(x.rbp-x.eac<-0.5?'hi2':'')+'">'+jt(x.rbp-x.eac)+'</td><td class="b">'+(x.kontrak?jt(x.kontrak):'–')+'</td><td>'+(x.tag?jt(x.tag):'–')+'</td><td class="c">'+(x.npk?x.npk:'–')+'</td></tr>';
- const ft='<tr class="ft"><td></td><td class="l">TOTAL '+L.length+' item</td><td>'+jt(sum(L,x=>x.rbp))+'</td><td class="b"></td><td>'+jt(sum(L,x=>x.ev))+'</td><td>'+jt(sum(L,x=>x.ac))+'</td><td>'+jt(sum(L,x=>x.cv))+'</td><td>'+(sum(L,x=>x.ac)?ix(sum(L,x=>x.ev)/sum(L,x=>x.ac)):'–')+'</td><td class="b">'+jt(sum(L,x=>x.eac))+'</td><td>'+jt(sum(L,x=>x.rbp-x.eac))+'</td><td class="b">'+jt(sum(L,x=>x.kontrak))+'</td><td>'+jt(sum(L,x=>x.tag))+'</td><td></td></tr>';
+ const tr=x=>'<tr class="evr'+(x.warn?' wrn':'')+'" data-evit="'+esc(x.no)+'" tabindex="0"><td class="l">'+esc(x.no)+'</td><td class="l u">'+esc(x.u)+(x.swk?' <span class="ev_tg">swakelola</span>':'')+(x.warn?' <span class="ev_tg bad" title="'+esc(x.kt.join(' · '))+'">⚠</span>':'')+'</td><td>'+jz(x.rbp)+'</td><td class="b">'+(x.pct?pc(x.pct,1):'–')+'</td><td>'+jz(x.ev)+'</td><td>'+jz(x.ac)+'</td><td class="'+(x.cv>0.5?'lo':x.cv<-0.5?'hi2':'')+'">'+jz(x.cv)+'</td><td>'+(x.cpi!=null?ix(x.cpi):'–')+'</td><td class="b">'+jz(x.eac)+'</td><td class="'+(x.rbp-x.eac<-0.5?'hi2':'')+'">'+jz(x.rbp-x.eac)+'</td><td class="b">'+(x.kontrak?jz(x.kontrak):'–')+'</td><td>'+(x.tag?jz(x.tag):'–')+'</td><td class="c">'+(x.npk?x.npk:'–')+'</td></tr>';
+ const ft='<tr class="ft"><td></td><td class="l">TOTAL '+L.length+' item</td><td>'+jz(sum(L,x=>x.rbp))+'</td><td class="b"></td><td>'+jz(sum(L,x=>x.ev))+'</td><td>'+jz(sum(L,x=>x.ac))+'</td><td>'+jz(sum(L,x=>x.cv))+'</td><td>'+(sum(L,x=>x.ac)?ix(sum(L,x=>x.ev)/sum(L,x=>x.ac)):'–')+'</td><td class="b">'+jz(sum(L,x=>x.eac))+'</td><td>'+jz(sum(L,x=>x.rbp-x.eac))+'</td><td class="b">'+jz(sum(L,x=>x.kontrak))+'</td><td>'+jz(sum(L,x=>x.tag))+'</td><td></td></tr>';
  $('its').innerHTML='<table class="bq ev_it"><thead><tr><th class="l">No</th><th class="l">Item pekerjaan</th><th>Budget RBP</th><th class="b">Progres</th><th>EV (BCWP)</th><th>AC (ACWP)</th><th>CV</th><th>CPI</th><th class="b">EAC</th><th>RBP−EAC</th><th class="b">Kontrak rekanan</th><th>Ditagih rekanan</th><th>Paket</th></tr></thead><tbody>'+(L.length?L.map(tr).join('')+ft:'<tr><td colspan="13" class="empty">Tidak ada item yang cocok.</td></tr>')+'</tbody></table>';
  $('itf').textContent='Budget RBP = jumlah elemen upah, material, alat dan subkon item (BOQ). Progres = % volume terpasang (intern). Kontrak & tagihan dari paket pengadaan yang memuat item.';
 }
@@ -1964,7 +1996,7 @@ function memo(){
 }
 function bau(){
  const p=P();if(p.derived||!p.btl){$('bau').innerHTML='<p class="empty">Tidak tersedia untuk periode ringkasan.</p>';return}
- const tb=(t,L)=>{L=L.filter(r=>r.rbp>0.5||r.ac>0.5);return'<details class="ahsp ev_bd"'+(t.startsWith('Biaya Tak')?' open':'')+'><summary>'+esc(t)+' <small>'+L.length+' pos · plafond '+jt(sum(L,r=>r.rbp))+' · realisasi '+jt(sum(L,r=>r.ac))+' ('+pc(sum(L,r=>r.rbp)?sum(L,r=>r.ac)/sum(L,r=>r.rbp):0,1)+')</small></summary><div class="bqw"><table class="bq"><thead><tr><th class="l">No</th><th class="l">Uraian</th><th>Plafond RBP</th><th>Realisasi s.d. ini</th><th>Bulan ini</th><th>Serapan</th><th>EAC</th><th>Plafond−EAC</th></tr></thead><tbody>'+L.map(r=>'<tr><td class="l">'+esc(r.no)+'</td><td class="l u">'+esc(r.u)+(r.ket?'<span style="display:block;color:var(--mu);font-size:11px">'+esc(r.ket)+'</span>':'')+'</td><td>'+jt(r.rbp)+'</td><td>'+jt(r.ac)+'</td><td>'+(r.acm?jt(r.acm):'–')+'</td><td><div class="ev_sb"><i style="width:'+Math.min(100,(r.rbp?r.ac/r.rbp:r.ac>0?1:0)*100)+'%"'+(r.rbp&&r.ac>r.rbp?' class="ov"':!r.rbp&&r.ac>0?' class="ov"':'')+'></i></div><small>'+(r.rbp?pc(r.ac/r.rbp,1):r.ac>0?'tanpa plafond':'–')+'</small></td><td>'+jt(r.eac)+'</td><td class="'+(r.dev<-0.5?'hi2':'')+'">'+jt(r.dev)+'</td></tr>').join('')+'</tbody></table></div></details>'};
+ const tb=(t,L)=>{L=L.filter(r=>r.rbp>0.5||r.ac>0.5);return'<details class="ahsp ev_bd"'+(t.startsWith('Biaya Tak')?' open':'')+'><summary>'+esc(t)+' <small>'+L.length+' pos · plafond '+jz(sum(L,r=>r.rbp))+' · realisasi '+jz(sum(L,r=>r.ac))+' ('+pc(sum(L,r=>r.rbp)?sum(L,r=>r.ac)/sum(L,r=>r.rbp):0,1)+')</small></summary><div class="bqw"><table class="bq"><thead><tr><th class="l">No</th><th class="l">Uraian</th><th>Plafond RBP</th><th>Realisasi s.d. ini</th><th>Bulan ini</th><th>Serapan</th><th>EAC</th><th>Plafond−EAC</th></tr></thead><tbody>'+L.map(r=>'<tr><td class="l">'+esc(r.no)+'</td><td class="l u">'+esc(r.u)+(r.ket?'<span style="display:block;color:var(--mu);font-size:11px">'+esc(r.ket)+'</span>':'')+'</td><td>'+jz(r.rbp)+'</td><td>'+jz(r.ac)+'</td><td>'+(r.acm?jz(r.acm):'–')+'</td><td class="sr"><div class="ev_sb"><i style="width:'+Math.min(100,(r.rbp?r.ac/r.rbp:r.ac>0?1:0)*100)+'%"'+(r.rbp&&r.ac>r.rbp?' class="ov"':!r.rbp&&r.ac>0?' class="ov"':'')+'></i></div><small>'+(r.rbp?pc(r.ac/r.rbp,1):r.ac>0?'tanpa plafond':'–')+'</small></td><td>'+jz(r.eac)+'</td><td class="'+(r.dev<-0.5?'hi2':'')+'">'+jz(r.dev)+'</td></tr>').join('')+'</tbody></table></div></details>'};
  $('bau').innerHTML=tb('Biaya Tak Langsung (BAU) & Bank',p.btl)+tb('Persiapan & Penyelesaian',p.pp);
 }
 
