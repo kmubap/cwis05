@@ -16,6 +16,7 @@
   var of=window.fetch.bind(window);
   window.fetch=function(u){var s=typeof u==='string'?u:(u&&u.url)||'';
     if(/(^|\/)boq\.json(\?|$)/.test(s))return P.then(function(){return new Response(JSON.stringify(DATA.boq),{headers:{'content-type':'application/json'}})});
+    if(/(^|\/)eva\.json(\?|$)/.test(s))return P.then(function(){return DATA.eva?new Response(JSON.stringify(DATA.eva),{headers:{'content-type':'application/json'}}):new Response('{}',{status:404})});
     if(/(^|\/)ahsp\.json(\?|$)/.test(s))return P.then(function(){return new Response(JSON.stringify(DATA.ahsp||{}),{headers:{'content-type':'application/json'}})});
     return of.apply(window,arguments)};
   var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
@@ -1266,8 +1267,84 @@ table.dpen tr.kt td.b{min-width:240px;max-width:340px}
 table.dpen th .dpr,table.dpen th small{white-space:normal!important}
 
 </style>
+<style>
+/* Tab Earned Value Analysis */
+#ev_root .ev_bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#ev_root .ev_bar .fresh{margin:0}
+#ev_root .ev_per{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);font-weight:600}
+#ev_root .ev_per .sel{min-width:180px}
+#ev_root .ev_two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;align-items:stretch}
+@media (max-width:980px){#ev_root .ev_two{grid-template-columns:1fr}}
+#ev_root .ev_two>.card{margin:0}
+#ev_root .ev_seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden;flex:none}
+#ev_root .ev_seg button{border:0;background:transparent;color:var(--mu);font:600 12px/1 inherit;padding:8px 12px;cursor:pointer}
+#ev_root .ev_seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--pr) 18%,transparent);color:var(--hd)}
+#ev_root .ev_curve svg{width:100%;height:auto;display:block}
+#ev_root .ev_curve .gl{stroke:var(--bd);stroke-width:1}
+#ev_root .ev_curve .ax{fill:var(--mu);font-size:11px}
+#ev_root .ev_curve .now{stroke:var(--wr);stroke-dasharray:4 4;stroke-width:1.5}
+#ev_root .ev_curve .nowt{fill:var(--wr);font-size:10px}
+#ev_root .ev_curve .pln{fill:none;stroke:var(--pr);stroke-width:2.5}
+#ev_root .ev_curve .pld{fill:var(--pr)}
+#ev_root .ev_curve .rln{fill:none;stroke:var(--ok);stroke-width:2.5}
+#ev_root .ev_curve .rld{fill:var(--ok);stroke:var(--bg,#0b1020);stroke-width:2}
+#ev_root .ev_curve .exd{fill:var(--wr);stroke:var(--bg,#0b1020);stroke-width:1.5}
+#ev_root .ev_lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:6px}
+#ev_root .ev_lg span{display:inline-flex;align-items:center;gap:6px}
+#ev_root .ev_lg i{display:inline-block;width:14px;height:4px;border-radius:2px}
+#ev_root .ev_lg .lp{background:var(--pr)}#ev_root .ev_lg .lr{background:var(--ok)}#ev_root .ev_lg .le{background:var(--wr);width:8px;height:8px;border-radius:1px}
+#ev_root .ev_g{margin:0 0 14px}
+#ev_root .ev_gt{display:flex;justify-content:space-between;align-items:baseline}
+#ev_root .ev_gt b{color:var(--hd);font-size:13px}
+#ev_root .ev_gt span{font-size:20px;font-weight:800;color:var(--hd);font-variant-numeric:tabular-nums}
+#ev_root .ev_g.ok .ev_gt span{color:var(--okt)}#ev_root .ev_g.bad .ev_gt span{color:var(--badt)}#ev_root .ev_g.wr .ev_gt span{color:var(--wr)}
+#ev_root .ev_gb{position:relative;height:8px;border-radius:99px;margin:6px 0 4px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 55%,transparent) 0 45%,color-mix(in srgb,var(--wr) 55%,transparent) 45% 50%,color-mix(in srgb,var(--ok) 55%,transparent) 50% 100%)}
+#ev_root .ev_gb u{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--hd);opacity:.5}
+#ev_root .ev_gb i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--hd);border:3px solid var(--bg,#0b1020);transform:translate(-50%,-50%)}
+#ev_root .ev_g small{color:var(--mu);font-size:12px}
+#ev_root table.ev_tr{margin-top:6px}
+#ev_root table.ev_tr tr.cur td{background:color-mix(in srgb,var(--pr) 10%,transparent);font-weight:700}
+#ev_root .ev_sb{height:6px;border-radius:99px;background:var(--bd);overflow:hidden;min-width:70px}
+#ev_root .ev_sb i{display:block;height:100%;background:var(--pr)}
+#ev_root .ev_sb i.ov{background:var(--bad)}
+#ev_root td small{color:var(--mu);font-size:11px}
+#ev_root table.ev_rk td.u{min-width:220px}
+#ev_root .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#ev_root .tools .sel{flex:1 1 260px;max-width:420px}
+#ev_root .ev_chips{display:flex;gap:6px;flex-wrap:wrap}
+#ev_root .ev_chip{border:1px solid var(--bd);background:var(--sb,transparent);color:var(--mu);border-radius:999px;padding:5px 11px;font:600 12px/1.2 inherit;cursor:pointer}
+#ev_root .ev_chip b{color:var(--hd);margin-left:2px}
+#ev_root .ev_chip[aria-pressed="true"]{border-color:var(--pr);color:var(--hd);background:color-mix(in srgb,var(--pr) 16%,transparent)}
+#ev_root .ev_itw{max-height:640px;overflow:auto;border:1px solid var(--bd);border-radius:12px}
+#ev_root .ev_itw table thead th{position:sticky;top:0;z-index:2;background:var(--card,#141a2e)}
+#ev_root table.ev_it tr.evr{cursor:pointer}
+#ev_root table.ev_it tr.evr:hover td{background:color-mix(in srgb,var(--pr) 7%,transparent)}
+#ev_root table.ev_it td.u{min-width:240px;max-width:380px}
+#ev_root table.ev_it td.c{text-align:center}
+#ev_root .ev_tg{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px;border:1px solid var(--bd);color:var(--mu);margin-left:4px;vertical-align:1px}
+#ev_root .ev_tg.bad{color:var(--badt);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+#ev_root table.ev_mm td.u{min-width:180px;max-width:320px;white-space:normal}
+#ev_root .lnk,#ev_sheetx .lnk{background:none;border:0;padding:0;color:var(--pr);font:inherit;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
+#ev_root .ev_rcg{border:1px solid var(--bd);border-radius:12px;margin:0 0 8px;background:color-mix(in srgb,var(--sf,#141a2e) 60%,transparent)}
+#ev_root .ev_rcg>summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none}
+#ev_root .ev_rcg>summary::-webkit-details-marker{display:none}
+#ev_root .ev_rcg>summary b{color:var(--hd);font-size:13.5px;flex:1}
+#ev_root .ev_dot{width:9px;height:9px;border-radius:50%;background:var(--mu);flex:none}
+#ev_root .ev_rcg.bad .ev_dot{background:var(--bad)}#ev_root .ev_rcg.wr .ev_dot{background:var(--wr)}#ev_root .ev_rcg.info .ev_dot{background:var(--pr)}
+#ev_root .ev_rcg ul{margin:0;padding:0 16px 12px 34px;font-size:13px;color:var(--tx);line-height:1.55}
+#ev_root .ev_rcg li{margin:0 0 4px}
+#ev_root .ev_bd{margin:0 0 10px}
+#ev_sheetx .sh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+#ev_sheetx .sh h2{margin:2px 0 8px;color:var(--hd);font-size:20px}
+#ev_sheetx .minis{margin-bottom:6px}
+#ev_sheetx tr.evr{cursor:pointer}
+#ev_sheetx tr.evr:hover td{background:color-mix(in srgb,var(--pr) 7%,transparent)}
+#ev_sheetx td.u{white-space:normal;min-width:160px}
+body[data-view=eva] #pg_kxw{display:none!important}
+
+</style>
 <script>
-{const hd=document.querySelector('header.hdr');hd.insertAdjacentHTML('afterend',"<nav class=\"vnav\" aria-label=\"Halaman\"><a href=\"#tagihan\" data-view=\"tagihan\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6\"/></svg>Monitoring Tagihan</a><a href=\"#pengadaan\" data-view=\"pengadaan\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18\"/></svg>Monitoring Pengadaan</a></nav>");document.querySelector('main.ct').insertAdjacentHTML('afterend',"<div id=\"pg_root\" class=\"ct\" hidden>\n<div>\n <p class=\"crumb\">Dashboard \u203a CWIS-05 \u203a Pengadaan \u203a <b>Monitoring pengadaan</b></p>\n <h1 class=\"ttl\"><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18M10 12v2h4v-2\"/></svg></span>Monitoring Pengadaan<span class=\"tb\">CWIS-05</span></h1>\n <p class=\"tsub\">KMU-Abipraya Joint Operation \u00b7 Sewerage Pipe Installation Genuk A \u00b7 Item pekerjaan BOQ, budget RBP, pagu pengadaan, penawaran, tahapan tender, pemenang dan efisiensi</p>\n <p class=\"fresh\" id=\"pg_fresh\">Memuat data paket\u2026</p>\n</div>\n\n<section class=\"card ov\">\n <div class=\"pills\" id=\"pg_pills\"><span class=\"pill acc\">Monitoring pengadaan</span></div>\n <h2 class=\"hl\" id=\"pg_hl\">Memuat ringkasan\u2026</h2>\n <p class=\"lede\">Item pekerjaan dan budget (upah, material, alat, subkontraktor) dari Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Budget digunakan = pagu pengadaan item; bila belum diatur sama dengan total budget. Efisiensi = budget digunakan \u2212 nilai kontrak/usulan pemenang (DPP, tanpa PPN).</p>\n <div class=\"minis\" id=\"pg_kpis\"></div>\n</section>\n\n\n<div class=\"pg_effw pg_two\">\n <section class=\"card\"><div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18\"/></svg></span>Daftar Paket Pengadaan</h2><p id=\"pg_pls\">Memuat paket\u2026</p></div></div><div id=\"pg_plc\"></div></section>\n <section class=\"card\"><div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/></svg></span>Efisiensi &amp; CAB</h2><p id=\"pg_efs\">Hanya item yang sudah berkontrak</p></div></div><div class=\"efpie\" id=\"pg_efpie\"></div></section>\n</div>\n\n\n<section class=\"card\" id=\"pg_reg\">\n <div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6\"/></svg></span>Register Item Pekerjaan</h2><p>Item BOQ dengan total budget dan budget digunakan \u00b7 klik baris untuk rincian \u00b7 tampilan saja, input dan perubahan data dilakukan lewat chat Claude</p></div></div>\n <div class=\"tabs\" id=\"pg_tabs\" role=\"tablist\"></div>\n <div id=\"pg_fchip\"></div>\n <div class=\"tools\">\n  <input class=\"sel\" id=\"pg_q\" type=\"search\" placeholder=\"Cari item, nomor BOQ, rekanan\u2026\" aria-label=\"Cari item\" style=\"background-image:none;padding-right:12px;min-width:240px\">\n  <select class=\"sel\" id=\"pg_fGrp\" aria-label=\"Bill\"></select>\n  <select class=\"sel\" id=\"pg_fMet\" aria-label=\"Tampilkan\"><option value=\"\">Semua item</option><option value=\"act\">Hanya item yang sudah ada aktivitas pengadaan</option><option value=\"nz\">Hanya item bernilai budget</option></select>\n  <select class=\"sel\" id=\"pg_fSort\" aria-label=\"Urutkan\"><option value=\"no\">Urut: nomor BOQ</option><option value=\"bud\">Urut: budget terbesar</option><option value=\"eff\">Urut: efisiensi terbesar</option></select>\n </div>\n <div class=\"tw\"><table class=\"tbl\" id=\"pg_tbl\">\n  <thead><tr><th>No</th><th>Item pekerjaan</th><th class=\"hm\">Sat</th><th class=\"n hm\">Volume</th><th class=\"n\">Nilai kontrak BOQ</th><th class=\"n\">Total budget</th><th class=\"n\">Budget digunakan</th><th class=\"n\">Sisa budget</th><th class=\"hm\">Penawaran</th><th>Tahap</th><th class=\"n\">Nilai kontrak rekanan</th><th class=\"n\">Efisiensi</th></tr></thead>\n  <tbody id=\"pg_tb\"></tbody>\n </table></div>\n <p class=\"foot\" id=\"pg_foot\"></p>\n</section>\n<p class=\"foot\">Sumber budget: Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Penawaran awal disalin dari sheet \"rekanan\" di file yang sama; tanggal penawaran di sana tidak tercatat.</p>\n<div hidden><button id=\"pg_ltb\"></button><b id=\"pg_ltn\"></b><small id=\"pg_ltv\"></small><small id=\"pg_lts\"></small><div id=\"pg_ltp\"></div><ul id=\"pg_ltl\"></ul></div></div>\n<div class=\"ovl\" id=\"pg_ovl\" aria-hidden=\"true\"><div class=\"sheet\" id=\"pg_sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"pg_shT\"></div></div>\n")}
+{const hd=document.querySelector('header.hdr');hd.insertAdjacentHTML('afterend',"<nav class=\"vnav\" aria-label=\"Halaman\"><a href=\"#tagihan\" data-view=\"tagihan\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6\"/></svg>Monitoring Tagihan</a><a href=\"#pengadaan\" data-view=\"pengadaan\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18\"/></svg>Monitoring Pengadaan</a><a href=\"#eva\" data-view=\"eva\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 3v18h18M7 15l4-4 3 3 6-7\"/></svg>Earned Value Analysis</a></nav>");document.querySelector('main.ct').insertAdjacentHTML('afterend',"<div id=\"pg_root\" class=\"ct\" hidden>\n<div>\n <p class=\"crumb\">Dashboard \u203a CWIS-05 \u203a Pengadaan \u203a <b>Monitoring pengadaan</b></p>\n <h1 class=\"ttl\"><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18M10 12v2h4v-2\"/></svg></span>Monitoring Pengadaan<span class=\"tb\">CWIS-05</span></h1>\n <p class=\"tsub\">KMU-Abipraya Joint Operation \u00b7 Sewerage Pipe Installation Genuk A \u00b7 Item pekerjaan BOQ, budget RBP, pagu pengadaan, penawaran, tahapan tender, pemenang dan efisiensi</p>\n <p class=\"fresh\" id=\"pg_fresh\">Memuat data paket\u2026</p>\n</div>\n\n<section class=\"card ov\">\n <div class=\"pills\" id=\"pg_pills\"><span class=\"pill acc\">Monitoring pengadaan</span></div>\n <h2 class=\"hl\" id=\"pg_hl\">Memuat ringkasan\u2026</h2>\n <p class=\"lede\">Item pekerjaan dan budget (upah, material, alat, subkontraktor) dari Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Budget digunakan = pagu pengadaan item; bila belum diatur sama dengan total budget. Efisiensi = budget digunakan \u2212 nilai kontrak/usulan pemenang (DPP, tanpa PPN).</p>\n <div class=\"minis\" id=\"pg_kpis\"></div>\n</section>\n\n\n<div class=\"pg_effw pg_two\">\n <section class=\"card\"><div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18\"/></svg></span>Daftar Paket Pengadaan</h2><p id=\"pg_pls\">Memuat paket\u2026</p></div></div><div id=\"pg_plc\"></div></section>\n <section class=\"card\"><div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/></svg></span>Efisiensi &amp; CAB</h2><p id=\"pg_efs\">Hanya item yang sudah berkontrak</p></div></div><div class=\"efpie\" id=\"pg_efpie\"></div></section>\n</div>\n\n\n<section class=\"card\" id=\"pg_reg\">\n <div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6\"/></svg></span>Register Item Pekerjaan</h2><p>Item BOQ dengan total budget dan budget digunakan \u00b7 klik baris untuk rincian \u00b7 tampilan saja, input dan perubahan data dilakukan lewat chat Claude</p></div></div>\n <div class=\"tabs\" id=\"pg_tabs\" role=\"tablist\"></div>\n <div id=\"pg_fchip\"></div>\n <div class=\"tools\">\n  <input class=\"sel\" id=\"pg_q\" type=\"search\" placeholder=\"Cari item, nomor BOQ, rekanan\u2026\" aria-label=\"Cari item\" style=\"background-image:none;padding-right:12px;min-width:240px\">\n  <select class=\"sel\" id=\"pg_fGrp\" aria-label=\"Bill\"></select>\n  <select class=\"sel\" id=\"pg_fMet\" aria-label=\"Tampilkan\"><option value=\"\">Semua item</option><option value=\"act\">Hanya item yang sudah ada aktivitas pengadaan</option><option value=\"nz\">Hanya item bernilai budget</option></select>\n  <select class=\"sel\" id=\"pg_fSort\" aria-label=\"Urutkan\"><option value=\"no\">Urut: nomor BOQ</option><option value=\"bud\">Urut: budget terbesar</option><option value=\"eff\">Urut: efisiensi terbesar</option></select>\n </div>\n <div class=\"tw\"><table class=\"tbl\" id=\"pg_tbl\">\n  <thead><tr><th>No</th><th>Item pekerjaan</th><th class=\"hm\">Sat</th><th class=\"n hm\">Volume</th><th class=\"n\">Nilai kontrak BOQ</th><th class=\"n\">Total budget</th><th class=\"n\">Budget digunakan</th><th class=\"n\">Sisa budget</th><th class=\"hm\">Penawaran</th><th>Tahap</th><th class=\"n\">Nilai kontrak rekanan</th><th class=\"n\">Efisiensi</th></tr></thead>\n  <tbody id=\"pg_tb\"></tbody>\n </table></div>\n <p class=\"foot\" id=\"pg_foot\"></p>\n</section>\n<p class=\"foot\">Sumber budget: Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Penawaran awal disalin dari sheet \"rekanan\" di file yang sama; tanggal penawaran di sana tidak tercatat.</p>\n<div hidden><button id=\"pg_ltb\"></button><b id=\"pg_ltn\"></b><small id=\"pg_ltv\"></small><small id=\"pg_lts\"></small><div id=\"pg_ltp\"></div><ul id=\"pg_ltl\"></ul></div></div>\n<div class=\"ovl\" id=\"pg_ovl\" aria-hidden=\"true\"><div class=\"sheet\" id=\"pg_sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"pg_shT\"></div></div>\n")}
 {
 
 const $=id=>document.getElementById('pg_'+id);
@@ -1532,21 +1609,22 @@ document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closes
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK)closeSheet()}else if(e.key==='Enter'&&e.target.matches('[data-popen],[data-pact],[data-pstage],[data-plist]'))e.target.click()});
 
-let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;ROWS=Array.isArray(j.rows)?j.rows:null;BILLS=[...new Set(IT.map(x=>x.bill))];render();fetch('ahsp.json').then(r=>r.json()).then(a=>{AH=a;if(view2&&view2.t==='item'&&$('ovl').classList.contains('on'))sheet(view2.k,true)}).catch(()=>{AH={}});
+let loaded=false;window.SCMX={get IT(){return IT},get PK(){return PK},get BY(){return BY},get TG(){return TG},get KON(){return KON},get SW(){return SW},get RAW(){return RAW},sheet:id=>sheet(id),pSheet:id=>pSheet(id),openOv:(h,k)=>openOv(h,k),konK,pIsKon,fd,rp,rpS,esc,nm,pct,fv,onData:[]};
+window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;ROWS=Array.isArray(j.rows)?j.rows:null;BILLS=[...new Set(IT.map(x=>x.bill))];render();fetch('ahsp.json').then(r=>r.json()).then(a=>{AH=a;if(view2&&view2.t==='item'&&$('ovl').classList.contains('on'))sheet(view2.k,true)}).catch(()=>{AH={}});
  const timer=setTimeout(()=>{if(!db)$('fresh').textContent=IT.length+' item dari RBP · data pengadaan belum termuat (masuk ke akun Claude untuk melihat dan mengisi).'},10000);
  (async()=>{db=await window.claude?.use?.('db');clearTimeout(timer);if(db&&!window.__ghGate){window.claude.use('assets').then(a=>{ASX=a;UPOK=!!a;if(UPOK&&view2&&view2.t==='paket')pSheet(view2.k,view2.from,true)}).catch(()=>{})}
   if(!db){$('fresh').textContent=IT.length+' item dari RBP · data pengadaan hanya tampil untuk pengguna yang masuk ke akun Claude.';return}
-  db.collection('tagihan').onSnapshot(s=>{const M={};RZ={};TG={};s.docs.forEach(d=>{const r=d.data();const k=konK(r.no_kontrak);if(k)RZ[k]=(RZ[k]||0)+(+r.dpp||0);if(k)(TG[k]=TG[k]||[]).push({...r,_id:d.id});if(k&&r.rekanan&&!M[k])M[k]=r.rekanan});KON=M;render()},()=>{});
-  db.collection('pengadaan').onSnapshot(s=>{SW={};s.docs.forEach(d=>{const v=d.data();if(v&&v.swakelola&&v.no)SW[v.no]={tgl:v.tgl}});RAW=s.docs.map(d=>({...d.data(),_id:d.id})).filter(p=>Array.isArray(p.items));buildPK();index();render();try{if(view2&&view2.t==='paket'&&$('ovl').classList.contains('on'))pSheet(view2.k,view2.from,true)}catch(_){}},()=>{$('fresh').textContent='Data pengadaan tidak bisa dimuat.'})})();
+  db.collection('tagihan').onSnapshot(s=>{const M={};RZ={};TG={};s.docs.forEach(d=>{const r=d.data();const k=konK(r.no_kontrak);if(k)RZ[k]=(RZ[k]||0)+(+r.dpp||0);if(k)(TG[k]=TG[k]||[]).push({...r,_id:d.id});if(k&&r.rekanan&&!M[k])M[k]=r.rekanan});KON=M;render();(window.SCMX.onData||[]).forEach(f=>{try{f()}catch(e){console.error(e)}});},()=>{});
+  db.collection('pengadaan').onSnapshot(s=>{SW={};s.docs.forEach(d=>{const v=d.data();if(v&&v.swakelola&&v.no)SW[v.no]={tgl:v.tgl}});RAW=s.docs.map(d=>({...d.data(),_id:d.id})).filter(p=>Array.isArray(p.items));buildPK();index();render();(window.SCMX.onData||[]).forEach(f=>{try{f()}catch(e){console.error(e)}});try{if(view2&&view2.t==='paket'&&$('ovl').classList.contains('on'))pSheet(view2.k,view2.from,true)}catch(_){}},()=>{$('fresh').textContent='Data pengadaan tidak bisa dimuat.'})})();
 }).catch(()=>{$('fresh').textContent='Data item tidak bisa dimuat.'});
 };
 
 {const mainT=document.querySelector('main.ct'),pgR=document.getElementById('pg_root');
 let view=function(){const p=location.hash==='#pengadaan';mainT.hidden=p;pgR.hidden=!p;document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===(p?'pengadaan':'tagihan')?'page':'false'));document.title=p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';if(p&&window.pgLoad)window.pgLoad()}
-let cur=location.hash==='#pengadaan'?'pengadaan':'tagihan';const _v=view;view=function(){const p=cur==='pengadaan';document.body.dataset.view=cur;mainT.hidden=p;pgR.hidden=!p;document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===cur?'page':'false'));if(p&&window.pgLoad)window.pgLoad();scrollTo(0,0)};
+const H2V=()=>location.hash==='#pengadaan'?'pengadaan':location.hash==='#eva'?'eva':'tagihan';let cur=H2V();const _v=view;view=function(){const p=cur==='pengadaan',ev=cur==='eva',evR=document.getElementById('ev_root');document.body.dataset.view=cur;mainT.hidden=p||ev;pgR.hidden=!p;if(evR)evR.hidden=!ev;if(ev){window.pgLoad&&window.pgLoad();window.evLoad&&window.evLoad()}document.title=ev?'Earned Value Analysis CWIS-05':p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===cur?'page':'false'));if(p&&window.pgLoad)window.pgLoad();scrollTo(0,0)};
 document.querySelectorAll('.vnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cur=a.dataset.view;try{history.replaceState(null,'','#'+cur)}catch(_){}view()}));
 const tq=document.getElementById('q'),pq=$('q'),PH0=tq?tq.placeholder:'',PH1='Cari item BOQ, paket, no. PROC, rekanan, pemenang…';if(tq){tq.addEventListener('input',()=>{if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}});tq.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur==='pengadaan'){e.preventDefault();$('reg').scrollIntoView({behavior:'smooth'})}});pq.addEventListener('input',()=>{if(tq.value!==pq.value){tq.value=pq.value;tq.dispatchEvent(new Event('input'))}});const _w=view;view=function(){_w();tq.placeholder=cur==='pengadaan'?PH1:PH0;tq.setAttribute('aria-label',cur==='pengadaan'?'Cari pengadaan':'Cari tagihan');if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}}}
-addEventListener('hashchange',()=>{cur=location.hash==='#pengadaan'?'pengadaan':'tagihan';view()});view()}
+addEventListener('hashchange',()=>{cur=H2V();view()});view()}
 
 async function swkClick(b){const box=b.closest('#pg_swk'),c=box.querySelector('.swkc'),inp=c.querySelector('input'),m=c.querySelector('.swkm'),no=box.dataset.no,act=b.dataset.swk;
  if(act!=='ok'){box.dataset.act=act;c.hidden=false;m.textContent=act==='on'?'Masukkan kode untuk menandai swakelola.':'Masukkan kode untuk membatalkan swakelola.';inp.value='';inp.focus();return}
@@ -1586,7 +1664,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.
 /* ===== Peringatan masa pelaksanaan / masa berlaku kontrak berakhir ≤ H-7 ===== */
 {const hr=document.querySelector('header .hr');if(hr&&!document.getElementById('pg_kxw'))hr.insertAdjacentHTML('afterbegin','<div class="nw" id="pg_kxw"><button class="jtc ok" id="pg_kxb" type="button" aria-expanded="false" aria-controls="pg_kxp"><svg viewBox="0 0 24 24" class="s"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg><div><b id="pg_kxn">0 kontrak</b><small id="pg_kxv">berakhir ≤ 7 hari</small></div></button><div class="np" id="pg_kxp" hidden><div class="nph"><b>Kontrak Akan Berakhir</b><small id="pg_kxs"></small></div><ul class="npl" id="pg_kxl"></ul></div></div>');
  const ov=document.querySelector('#pg_root section.ov');if(ov&&!document.getElementById('pg_kxa'))ov.insertAdjacentHTML('beforebegin','<div id="pg_kxa" class="kxa" hidden></div>');
- document.body.dataset.view=location.hash==='#pengadaan'?'pengadaan':'tagihan';
+ document.body.dataset.view=location.hash==='#pengadaan'?'pengadaan':location.hash==='#eva'?'eva':'tagihan';
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pg_kxb,#pg_kxa .kxo');const p=document.getElementById('pg_kxp');if(!p)return;if(b){const on=p.hidden;p.hidden=!on;document.getElementById('pg_kxb').setAttribute('aria-expanded',String(on));e.stopPropagation();return}if(!e.target.closest('#pg_kxp')||e.target.closest('[data-pk]')){p.hidden=true;document.getElementById('pg_kxb').setAttribute('aria-expanded','false')}},true);}
 
 
@@ -1600,6 +1678,253 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-dpfs]'),pr
  const done=()=>{document.body.classList.remove('pgprt');document.documentElement.classList.remove('pgprt');P.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
  try{window.print()}catch(_){done();alert('Browser tidak mengizinkan cetak dari halaman ini.')}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=document.querySelector('.dpbox.fs');if(b){dpFs(b,false);e.stopPropagation()}}},true);
+
+</script>
+<script>
+/* Tab Earned Value Analysis (internal) — dashboard SCM CWIS-05.
+   Data: eva.json (diekstrak dari file EVA bulanan), dihubungkan ke data pengadaan & tagihan lewat window.SCMX. */
+(function(){
+'use strict';
+const X=()=>window.SCMX||{};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>v==null||!isFinite(v)?'–':(+v).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const jt=v=>v==null||!isFinite(v)?'–':(v<0?'−':'')+nf(Math.abs(v)/1e6,1);
+const rpS=v=>{if(v==null||!isFinite(v))return'–';const a=Math.abs(v),g=v<0?'−':'';return a>=1e9?g+'Rp '+nf(a/1e9,2)+' M':a>=1e6?g+'Rp '+nf(a/1e6,1)+' jt':g+'Rp '+nf(a)};
+const pc=(v,d=2)=>v==null||!isFinite(v)?'–':nf(v*100,d)+'%';
+const ix=v=>v==null||!isFinite(v)?'–':nf(v,2);
+const sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
+const pCodes=t=>{const o=[];String(t||'').replace(/(?:^|,\s*)(\d+(?:\.\d+)*|[IVX]+\.\d+(?:\.\d+)*)(?=\s)/g,(m,c)=>{o.push(c);return m});return o};
+const EL={U:'Upah',M:'Material',A:'Alat',S:'Subkon'};
+const BILLN={'1':'General Requirements','2':'Sewer Network','3':'Pumping Station','4':'House Connection','5':'Work Health & Safety'};
+const IC={
+ chart:'<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
+ gauge:'<path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+ alert:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',doc:'<path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/>',layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>'};
+const ic=k=>'<svg viewBox="0 0 24 24" class="s">'+IC[k]+'</svg>';
+const $=id=>document.getElementById('ev_'+id);
+
+let D=null,SEL=null,loading=false,itTab='',itFlt='',itQ='',memEl='',crv='12';
+
+/* ---------- kerangka halaman ---------- */
+function mount(){
+ if($('root0'))return;
+ const host=document.getElementById('pg_root')||document.querySelector('main.ct');
+ host.insertAdjacentHTML('afterend',`<div id="ev_root" class="ct" hidden><span id="ev_root0" hidden></span>
+<div>
+ <p class="crumb">Dashboard › CWIS-05 › Pengendalian › <b>Earned Value Analysis</b></p>
+ <h1 class="ttl"><span class="hic">${ic('chart')}</span>Earned Value Analysis<span class="tb">Internal</span></h1>
+ <p class="tsub">KMU-Abipraya Joint Operation · Sewerage Pipe Installation Genuk A · Kinerja biaya & jadwal dari laporan EVA bulanan, dihubungkan ke paket pengadaan, kontrak dan tagihan rekanan</p>
+ <div class="ev_bar"><p class="fresh" id="ev_fresh">Memuat data EVA…</p><label class="ev_per">Periode <select class="sel" id="ev_sel" aria-label="Pilih periode laporan"></select></label></div>
+</div>
+<section class="card ov"><div class="pills" id="ev_pills"></div><h2 class="hl" id="ev_hl">Memuat ringkasan…</h2><p class="lede" id="ev_lede"></p><div class="minis" id="ev_kpis"></div></section>
+<div class="ev_two">
+ <section class="card"><div class="ch"><div><h2><span class="hic">${ic('chart')}</span>Kurva S Progres Fisik</h2><p id="ev_ks">Rencana vs realisasi intern & extern (diakui Owner)</p></div><div class="ev_seg" id="ev_crv"><button type="button" data-crv="12" aria-pressed="true">12 bulan</button><button type="button" data-crv="all" aria-pressed="false">Seluruh durasi</button></div></div><div id="ev_curve" class="ev_curve"></div></section>
+ <section class="card"><div class="ch"><div><h2><span class="hic">${ic('gauge')}</span>Indikator Kinerja</h2><p>CPI = BCWP/ACWP · SPI = BCWP/BCWS</p></div></div><div id="ev_gauge"></div></section>
+</div>
+<section class="card"><div class="ch"><div><h2><span class="hic">${ic('layers')}</span>Rekap Biaya per Elemen</h2><p id="ev_rks">Dalam juta rupiah · s.d. periode laporan</p></div></div><div class="bqw" id="ev_rek"></div></section>
+<section class="card"><div class="ch"><div><h2><span class="hic">${ic('link')}</span>Komitmen Kontrak & Tagihan Rekanan</h2><p id="ev_cms">Nilai kontrak rekanan (Monitoring Pengadaan) dan tagihan (Monitoring Tagihan) dibanding biaya aktual EVA · juta rupiah</p></div></div><div class="minis" id="ev_cmk"></div><div class="bqw" id="ev_cmt" style="margin-top:12px"></div></section>
+<section class="card" id="ev_reg"><div class="ch"><div><h2><span class="hic">${ic('list')}</span>Kinerja per Item Pekerjaan</h2><p>Budget RBP, earned value, biaya aktual, kontrak & tagihan rekanan per item BOQ · klik baris untuk rincian sampai level kontrak dan tagihan · juta rupiah</p></div></div>
+ <div class="tabs" id="ev_tabs" role="tablist"></div>
+ <div class="tools"><input class="sel" id="ev_q" type="search" placeholder="Cari item, nomor BOQ…" aria-label="Cari item"><div class="ev_chips" id="ev_flt"></div></div>
+ <div class="bqw ev_itw" id="ev_its"></div><p class="bqs" id="ev_itf"></p></section>
+<section class="card"><div class="ch"><div><h2><span class="hic">${ic('alert')}</span>Rekonsiliasi EVA ↔ Pengadaan ↔ Tagihan</h2><p id="ev_rcs">Pemeriksaan otomatis antar sumber data</p></div></div><div id="ev_rc"></div></section>
+<section class="card"><div class="ch"><div><h2><span class="hic">${ic('doc')}</span>Realisasi Biaya (Memorial)</h2><p id="ev_mms">Per bukti/kontrak, s.d. periode laporan · rupiah</p></div></div>
+ <div class="tabs" id="ev_mtab" role="tablist"></div><div class="tools"><input class="sel" id="ev_mq" type="search" placeholder="Cari rekanan, nomor kontrak/bukti, uraian…" aria-label="Cari realisasi"></div><div class="bqw ev_itw" id="ev_mem"></div></section>
+<section class="card"><div class="ch"><div><h2><span class="hic">${ic('coin')}</span>Biaya Tak Langsung & Persiapan</h2><p>Plafond RBP vs realisasi · juta rupiah · hanya pos yang berplafond atau sudah ada realisasi</p></div></div><div id="ev_bau"></div></section>
+</div>`);
+ $('sel').addEventListener('change',e=>{SEL=e.target.value;render()});
+ $('q').addEventListener('input',e=>{itQ=e.target.value.trim().toLowerCase();items()});
+ $('mq').addEventListener('input',()=>memo());
+ document.addEventListener('click',onClick);
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('#ev_root [data-evit],#ev_sheetx [data-evit]')){e.preventDefault();e.target.click()}});
+ (X().onData||[]).push(()=>{if(D&&!$('root').hidden)render()});
+}
+
+function onClick(e){
+ const t=e.target.closest&&e.target.closest('[data-crv],[data-evtab],[data-evf],[data-evm],[data-evit],[data-evpk],[data-evbq]');if(!t)return;
+ if(t.dataset.crv){crv=t.dataset.crv;curve();return}
+ if(t.dataset.evtab!=null){itTab=t.dataset.evtab;items();return}
+ if(t.dataset.evf!=null){itFlt=itFlt===t.dataset.evf?'':t.dataset.evf;items();return}
+ if(t.dataset.evm!=null){memEl=t.dataset.evm;memo();return}
+ if(t.dataset.evit){e.preventDefault();itemSheet(t.dataset.evit);return}
+ if(t.dataset.evpk){e.preventDefault();try{X().pSheet(t.dataset.evpk)}catch(_){};return}
+ if(t.dataset.evbq){e.preventDefault();const x=(X().IT||[]).find(i=>i.no===t.dataset.evbq);if(x)try{X().sheet(x.id)}catch(_){}}
+}
+
+/* ---------- data ---------- */
+window.evLoad=function(){mount();if(D){render();return}if(loading)return;loading=true;
+ fetch('eva.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;const ks=Object.keys(D.periods).sort();SEL=ks.filter(k=>!D.periods[k].derived).pop()||ks.pop();render()})
+ .catch(()=>{$('fresh').textContent='Data EVA belum tersedia. Kirim file EVA bulanan lewat chat Claude untuk mengisinya.'})};
+
+const P=()=>D.periods[SEL];
+const rk=(k,u)=>(P().rekap||[]).find(r=>r.k===k&&(!u||r.u.startsWith(u)));
+const progRow=p=>(p.rekap||[]).find(r=>r.k==='A');
+/* kontrak SCM per item & per nomor kontrak */
+function scm(){
+ const S=X(),PK=S.PK||[],TG=S.TG||{},kK=S.konK||(n=>String(n||'').split(' + ')[0].trim()),isK=S.pIsKon||(p=>!!p.no_kontrak);
+ const byItem={},byK={},kset={};
+ PK.forEach(p=>{if(p._swk)return;const kon=isK(p);const nums=[p.no_kontrak,...(p.kontrak_hist||[]).map(h=>h.nomor)].map(kK).filter(Boolean);
+  nums.forEach(k=>kset[k]=p);
+  const tl=[];const seen=new Set();nums.forEach(k=>(TG[k]||[]).forEach(r=>{if(!seen.has(r._id)){seen.add(r._id);tl.push(r)}}));
+  const dpp=sum(tl,r=>r.dpp),nk=+p.nilai_kontrak||sum(p.items||[],a=>a.kontrak);
+  const info={p,kon,nums,tl,dpp,nk};nums.forEach(k=>byK[k]=info);
+  (p.items||[]).forEach(a=>{const o=byItem[a.no]=byItem[a.no]||{pk:[],kontrak:0,tag:0,pagu:0};
+   const sh=kon&&nk?(+a.kontrak||0)/nk:0;o.pk.push({info,a,sh});o.pagu+=+a.pagu||0;if(kon){o.kontrak+=+a.kontrak||0;o.tag+=dpp*sh}})});
+ return{byItem,byK,kset,kK};
+}
+function itemsData(){
+ const p=P(),I=p.items||{},PR=p.pr||{},IT=X().IT||[],sc=scm(),SW=X().SW||{};
+ const nos=new Set([...Object.keys(I),...Object.keys(PR)]);
+ const out=[];nos.forEach(no=>{const e=I[no]||{},pr=PR[no]||{};const rbp=sum(Object.values(e),d=>d.rbp),ev=sum(Object.values(e),d=>d.ev),ac=sum(Object.values(e),d=>d.ac),eac=sum(Object.values(e),d=>d.eac),acm=sum(Object.values(e),d=>d.acm);
+  const kt=Object.entries(e).map(([k,d])=>d.ket&&/⚠/.test(d.ket)?EL[k]+': '+d.ket.replace(/⚠\s*/,''):'').filter(Boolean),warn=kt.length>0;const s=sc.byItem[no]||{pk:[],kontrak:0,tag:0};
+  if(!(rbp||ev||ac||pr.nilai||s.pk.length))return;
+  const x=IT.find(i=>i.no===no);
+  out.push({no,u:pr.u||(x&&x.u)||'',s:pr.s||(x&&x.s)||'',bill:no.split('.')[0],rbp,ev,ac,acm,eac,cv:ev-ac,cpi:ac?ev/ac:null,pct:pr.pct||0,nilai:pr.nilai||0,pdpt:(pr.pdpt||[])[2]||0,ext:pr.ext||0,
+   kontrak:s.kontrak,tag:s.tag,npk:s.pk.length,pk:s.pk,kt,warn,swk:!!SW[no],e,pr})});
+ const ord=a=>a.split('.').map(n=>n.padStart(4,'0')).join('.');out.sort((a,b)=>ord(a.no)<ord(b.no)?-1:1);return out;
+}
+
+/* ---------- render ---------- */
+function render(){
+ if(!D||!P())return;const ks=Object.keys(D.periods).sort().reverse();
+ $('sel').innerHTML=ks.map(k=>'<option value="'+k+'"'+(k===SEL?' selected':'')+'>'+esc(D.periods[k].label)+(D.periods[k].derived?' (ringkasan)':'')+'</option>').join('');
+ const p=P();$('fresh').innerHTML='Sumber: '+esc(p.sumber||'file EVA')+(p.cutoff?' · cut-off '+esc(X().fd?X().fd(p.cutoff):p.cutoff):'')+(p.derived?' · <b>periode ringkasan</b> (diturunkan dari kolom s.d bulan lalu file berikutnya; rincian item tidak tersedia)':'');
+ overview();curve();gauge();rekap();commit();items();recon();memo();bau();
+}
+function overview(){
+ const p=P(),I=p.ind||{},A=progRow(p),pr=p.prog||{};
+ const rIn=A?A.bcwp[2]:null,rPl=A?A.bcws[2]:null,ext=(pr.extern||[])[1],tag=(pr.ditagih||[])[1];
+ const L=(p.rekap||[]).find(r=>/^KONTRIBUSI/.test(r.u)),Lp=(p.rekap||[]).find(r=>/^% Kontribusi/.test(r.u));
+ const eacOk=rIn!=null&&rIn>=0.3;
+ $('pills').innerHTML='<span class="pill acc">'+esc(p.label)+'</span>'+(I.cpi!=null?'<span class="pill '+(I.cpi>=1?'ok':'bad')+'">CPI '+ix(I.cpi)+(I.cpi>=1?' · under budget':' · over budget')+'</span>':'')+(I.spi!=null?'<span class="pill '+(I.spi>=1?'ok':'wr')+'">SPI '+ix(I.spi)+(I.spi>=1?' · lebih cepat':' · terlambat')+'</span>':'')+(rIn!=null?'<span class="pill">Progres intern '+pc(rIn,3)+'</span>':'')+(ext!=null?'<span class="pill">Diakui Owner '+pc(ext,3)+'</span>':'');
+ $('hl').textContent=rIn!=null?'Progres fisik '+pc(rIn,2)+' dari rencana '+pc(rPl,2)+'; earned value '+rpS(I.bcwp)+' dengan biaya aktual '+rpS(I.acwp)+' (CV '+rpS(I.cv)+').':'Ringkasan '+p.label;
+ $('lede').textContent='BCWS = rencana biaya s.d. periode menurut jadwal RBP; BCWP (earned value) = biaya RBP atas pekerjaan yang sudah dikerjakan; ACWP = biaya aktual (memorial). EAC/VAC baru dipakai untuk evaluasi setelah progres fisik ≥ 30%'+(eacOk?'.':' — saat ini masih informatif.');
+ const K=[
+  ['Budget biaya (BAC)',rpS(I.bac),'coin','','RBP total biaya proyek'],
+  ['BCWS · rencana',rpS(I.bcws),'clock','','Rencana biaya s.d. periode'],
+  ['BCWP · earned value',rpS(I.bcwp),'chart','','Nilai RBP pekerjaan terlaksana'],
+  ['ACWP · biaya aktual',rpS(I.acwp),'doc','','Realisasi biaya (memorial)'],
+  ['CV · selisih biaya',rpS(I.cv),'coin',I.cv>=0?'ok':'bad',I.cv>=0?'(+) hemat':'(−) boros'],
+  ['SV · selisih jadwal',rpS(I.sv),'clock',I.sv>=0?'ok':'bad',I.sv>=0?'(+) lebih cepat':'(−) terlambat'],
+  ['CPI',ix(I.cpi),'gauge',I.cpi>=1?'ok':'bad',I.cpi>=1?'Under budget':'Over budget'],
+  ['SPI',ix(I.spi),'gauge',I.spi>=1?'ok':'bad',I.spi>=1?'Ahead of schedule':'Behind schedule'],
+  ['EAC · prediksi akhir',rpS(I.eac),'chart',eacOk?(I.vac>=0?'ok':'bad'):'','VAC '+rpS(I.vac)+(eacOk?'':' · informatif (<30%)')],
+  ['Laba proyeksi',L?rpS(L.eac):'–','coin',L&&L.eac>=0?'ok':'bad',Lp&&Lp.eac!=null?pc(Lp.eac,2)+' dari pendapatan · RBP '+(L?rpS(L.rbp):'')+'':''],
+  ['Diakui Owner (extern)',pr.extern?rpS(pr.extern[0]):'–','layers','',pr.extern?pc(pr.extern[1],3)+' · belum diakui '+rpS((pr.intern||[0])[0]-pr.extern[0]):''],
+  ['Ditagihkan ke Owner',pr.ditagih?rpS(pr.ditagih[0]):'–','doc',pr.ditagih&&pr.extern&&pr.extern[0]-pr.ditagih[0]>1?'wr':'',pr.extern&&pr.ditagih?'Belum ditagih '+rpS(pr.extern[0]-pr.ditagih[0]):'']];
+ $('kpis').innerHTML=K.map(([t,v,i,c,x])=>'<div class="mini '+c+'"><span class="mv">'+esc(v)+'</span><small>'+ic(i)+esc(t)+'</small><span class="mx">'+esc(x)+'</span></div>').join('');
+}
+function curve(){
+ if(!D)return;const K=D.kurva||{},B=K.bulan||[],R=K.rencana||[];document.querySelectorAll('#ev_crv [data-crv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.crv===crv)));
+ if(!B.length){$('curve').innerHTML='<p class="empty">Data kurva belum ada.</p>';return}
+ const ps=Object.values(D.periods).filter(p=>progRow(p));const idx=l=>B.indexOf(l);
+ const RI=ps.map(p=>({i:idx(p.label),v:progRow(p).bcwp[2],e:(p.prog&&p.prog.extern)?p.prog.extern[1]:null,l:p.label})).filter(o=>o.i>=0).sort((a,b)=>a.i-b.i);
+ const n=crv==='12'?Math.min(12,B.length):B.length;const cur=idx(P().label);
+ const ymax=Math.max(...R.slice(0,n),...RI.map(o=>o.v||0),0.001)*1.12;
+ const W=760,H=270,l=46,r=12,t=14,b=34,xw=W-l-r,yh=H-t-b,xs=i=>l+(n>1?i*xw/(n-1):xw/2),ys=v=>t+yh-(v/ymax)*yh;
+ let g='';const step=ymax>0.5?0.1:ymax>0.2?0.05:ymax>0.08?0.02:ymax>0.02?0.005:0.002;
+ for(let v=0;v<=ymax+1e-9;v+=step){g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" class="gl"/><text x="'+(l-6)+'" y="'+(ys(v)+4)+'" class="ax" text-anchor="end">'+nf(v*100,v<0.1&&step<0.01?1:0)+'%</text>'}
+ const lab=Math.max(1,Math.ceil(n/12));for(let i=0;i<n;i+=lab){const m=B[i].split(' ');g+='<text x="'+xs(i)+'" y="'+(H-12)+'" class="ax" text-anchor="middle">'+esc(m[0].slice(0,3)+' '+(m[1]||'').slice(2))+'</text>'}
+ if(cur>=0&&cur<n)g+='<line x1="'+xs(cur)+'" x2="'+xs(cur)+'" y1="'+t+'" y2="'+(t+yh)+'" class="now"/><text x="'+(xs(cur)+4)+'" y="'+(t+10)+'" class="ax nowt">periode laporan</text>';
+ const pl=R.slice(0,n).map((v,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join(' ');
+ g+='<path d="'+pl+'" class="pln"/>';R.slice(0,n).forEach((v,i)=>{g+='<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="2.5" class="pld"><title>'+esc(B[i])+' · rencana '+pc(v,2)+'</title></circle>'});
+ const ri=RI.filter(o=>o.i<n);if(ri.length){g+='<path d="'+ri.map((o,k)=>(k?'L':'M')+xs(o.i)+' '+ys(o.v)).join(' ')+'" class="rln"/>';ri.forEach(o=>{g+='<circle cx="'+xs(o.i)+'" cy="'+ys(o.v)+'" r="4.5" class="rld"><title>'+esc(o.l)+' · realisasi intern '+pc(o.v,3)+'</title></circle>';if(o.e!=null)g+='<rect x="'+(xs(o.i)-4)+'" y="'+(ys(o.e)-4)+'" width="8" height="8" class="exd"><title>'+esc(o.l)+' · diakui Owner '+pc(o.e,3)+'</title></rect>'})}
+ $('curve').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Kurva S progres fisik rencana dan realisasi">'+g+'</svg><div class="ev_lg"><span><i class="lp"></i>Rencana (RBP)</span><span><i class="lr"></i>Realisasi intern</span><span><i class="le"></i>Diakui Owner (extern)</span></div>';
+ const last=RI[RI.length-1];$('ks').textContent=last?'Realisasi '+last.l+': '+pc(last.v,3)+' vs rencana '+pc(R[last.i],3)+' (deviasi '+(last.v-R[last.i]>=0?'+':'−')+nf(Math.abs(last.v-R[last.i])*100,3)+'%)':'Rencana vs realisasi';
+}
+function gauge(){
+ const ps=Object.keys(D.periods).sort().map(k=>D.periods[k]).filter(p=>p.ind&&p.ind.bcwp!=null);
+ const g=(lab,v,sub)=>{const c=v==null?'':v>=1?'ok':v>=0.9?'wr':'bad',pos=v==null?0:Math.max(0,Math.min(1,v/2));return'<div class="ev_g '+c+'"><div class="ev_gt"><b>'+lab+'</b><span>'+ix(v)+'</span></div><div class="ev_gb"><i style="left:'+(pos*100)+'%"></i><u></u></div><small>'+sub+'</small></div>'};
+ const I=P().ind||{};
+ $('gauge').innerHTML=g('CPI',I.cpi,I.cpi>=1?'Setiap Rp 1 biaya menghasilkan Rp '+nf(I.cpi,2)+' nilai pekerjaan':'Biaya aktual melebihi nilai pekerjaan')+g('SPI',I.spi,I.spi>=1?'Pekerjaan lebih cepat dari rencana':'Pekerjaan tertinggal dari rencana')+g('TCPI',I.tcpi,'Kinerja biaya yang diperlukan untuk sisa pekerjaan')+
+  '<table class="bq ev_tr"><thead><tr><th class="l">Periode</th><th>BCWS</th><th>BCWP</th><th>ACWP</th><th>CPI</th><th>SPI</th></tr></thead><tbody>'+ps.map(p=>'<tr'+(p.key===SEL?' class="cur"':'')+'><td class="l">'+esc(p.label)+(p.derived?' <small>(ringkasan)</small>':'')+'</td><td>'+jt(p.ind.bcws)+'</td><td>'+jt(p.ind.bcwp)+'</td><td>'+jt(p.ind.acwp)+'</td><td class="'+(p.ind.cpi>=1?'lo':'hi2')+'">'+ix(p.ind.cpi)+'</td><td class="'+(p.ind.spi>=1?'lo':'hi2')+'">'+ix(p.ind.spi)+'</td></tr>').join('')+'</tbody></table><p class="bqs">Dalam juta rupiah, kumulatif s.d. periode.</p>';
+}
+function rekap(){
+ const R=P().rekap||[];const sel=R.filter(r=>['B','C','D','E'].includes(r.sec)&&!r.pct&&!/^\d\.\d+$/.test(r.k));
+ const rows=R.filter(r=>!r.pct&&r.k!=='A');
+ const tr=r=>{const top=/^[B-F]$/.test(r.k)||/^KONTRIBUSI|^Subtotal/.test(r.u),cv=r.dev[2],cpi=r.acwp[2]?r.bcwp[2]/r.acwp[2]:null,sr=r.rbp?r.acwp[2]/r.rbp:null;
+  return'<tr class="'+(top?'ft':'')+'"><td class="l">'+esc(/^0\.\d+$/.test(r.k)?'':r.k)+'</td><td class="l u">'+esc(r.u)+'</td><td>'+jt(r.rbp)+'</td><td class="b">'+jt(r.bcws[2])+'</td><td>'+jt(r.bcwp[2])+'</td><td>'+jt(r.acwp[2])+'</td><td class="b '+(cv>0.5?'lo':cv<-0.5?'hi2':'')+'">'+jt(cv)+'</td><td>'+(r.sec==='C'&&cpi!=null?ix(cpi):'–')+'</td><td class="b">'+jt(r.eac)+'</td><td class="'+(r.vac>0.5?'lo':r.vac<-0.5?'hi2':'')+'">'+jt(r.vac)+'</td><td>'+(r.sec==='C'&&!/^KONTRIBUSI/.test(r.u)?'<div class="ev_sb" title="Realisasi s.d. ini / RBP"><i style="width:'+Math.min(100,(sr||0)*100)+'%"'+(sr>1?' class="ov"':'')+'></i></div><small>'+(sr!=null?pc(sr,1):'–')+'</small>':'')+'</td></tr>'};
+ $('rek').innerHTML='<table class="bq ev_rk"><thead><tr><th class="l">No</th><th class="l">Uraian</th><th>RBP</th><th class="b">BCWS</th><th>BCWP</th><th>ACWP</th><th class="b">CV (BCWP−ACWP)</th><th>CPI</th><th class="b">EAC</th><th>VAC (RBP−EAC)</th><th>Serapan</th></tr></thead><tbody>'+rows.map(tr).join('')+'</tbody></table>';
+ $('rks').textContent='Dalam juta rupiah · s.d. '+P().label+' · BCWS/BCWP pendapatan = nilai kontrak Owner, baris biaya = RBP'+(P().derived?' · EAC tidak tersedia untuk periode ringkasan':'');
+}
+function commit(){
+ const p=P();if(p.derived||!p.items){$('cmk').innerHTML='';$('cmt').innerHTML='<p class="empty">Rincian tidak tersedia untuk periode ringkasan.</p>';return}
+ const IT=itemsData();if(!(X().PK||[]).length){$('cmt').innerHTML='<p class="empty">Memuat data pengadaan…</p>'}
+ const dir=IT.filter(x=>x.bill.match(/^[1-5]$/));
+ const kon=sum(dir,x=>x.kontrak),tag=sum(dir,x=>x.tag),ac=sum(dir,x=>x.ac),rbp=sum(dir,x=>x.rbp),rbpK=sum(dir.filter(x=>x.kontrak>0),x=>x.rbp),rbpN=rbp-rbpK;
+ $('cmk').innerHTML=[['Nilai kontrak rekanan',rpS(kon),'link','','Paket berkontrak · '+dir.filter(x=>x.kontrak>0).length+' item'],['Sudah ditagih rekanan',rpS(tag),'doc','','DPP tagihan · '+pc(kon?tag/kon:0,1)+' dari kontrak'],['Sisa komitmen kontrak',rpS(kon-tag),'clock',kon-tag>0?'wr':'','Kontrak belum ditagih'],['Biaya aktual langsung (EVA)',rpS(ac),'coin','','Upah, material, alat, subkon'],['Budget item berkontrak',rpS(rbpK),'layers','','Sisa budget item berkontrak '+rpS(rbpK-kon)],['Budget belum terkontrak',rpS(rbpN),'layers','',pc(rbp?rbpN/rbp:0,1)+' dari budget langsung']]
+  .map(([t,v,i,c,x])=>'<div class="mini '+c+'"><span class="mv">'+esc(v)+'</span><small>'+ic(i)+esc(t)+'</small><span class="mx">'+esc(x)+'</span></div>').join('');
+ const bills=[...new Set(dir.map(x=>x.bill))].sort();
+ const row=(lab,L,cls)=>{const r=sum(L,x=>x.rbp),k=sum(L,x=>x.kontrak),t=sum(L,x=>x.tag),a=sum(L,x=>x.ac),rk2=sum(L.filter(x=>x.kontrak>0),x=>x.rbp);return'<tr class="'+(cls||'')+'"><td class="l u">'+lab+'</td><td>'+jt(r)+'</td><td class="b">'+jt(rk2)+'</td><td>'+jt(k)+'</td><td class="'+(rk2-k<0?'hi2':'')+'">'+jt(rk2-k)+'</td><td class="b">'+jt(t)+'</td><td>'+jt(k-t)+'</td><td class="b">'+jt(a)+'</td><td>'+jt(r-rk2)+'</td></tr>'};
+ $('cmt').innerHTML='<table class="bq"><thead><tr><th class="l">Bill</th><th>Budget langsung (RBP)</th><th class="b">Budget item berkontrak</th><th>Nilai kontrak rekanan</th><th>Sisa budget item berkontrak</th><th class="b">Ditagih rekanan (DPP)</th><th>Sisa komitmen</th><th class="b">Biaya aktual EVA</th><th>Budget belum terkontrak</th></tr></thead><tbody>'+bills.map(b=>row('Bill '+b+' · '+(BILLN[b]||''),dir.filter(x=>x.bill===b))).join('')+row('TOTAL',dir,'ft')+'</tbody></table><p class="bqs">Nilai kontrak & tagihan rekanan dari Monitoring Pengadaan/Tagihan (DPP); tagihan dialokasikan ke item sesuai porsi nilai kontrak item dalam paketnya. Item swakelola tidak dihitung sebagai kontrak. Sisa budget item berkontrak bukan efisiensi: sebagian item (mis. 1.2) masih akan diisi kontrak lain.</p>';
+}
+function items(){
+ const p=P();if(p.derived||!p.items){$('tabs').innerHTML='';$('flt').innerHTML='';$('its').innerHTML='<p class="empty">Rincian item tidak tersedia untuk periode ringkasan.</p>';$('itf').textContent='';return}
+ const A=itemsData();const bills=[...new Set(A.map(x=>x.bill))];
+ const TB=[['','Semua',A.length],...bills.map(b=>[b,/^\d$/.test(b)?'Bill '+b:b,A.filter(x=>x.bill===b).length])];
+ $('tabs').innerHTML=TB.map(([v,l,n])=>'<button type="button" class="tab" role="tab" data-evtab="'+v+'" aria-selected="'+(itTab===v)+'">'+esc(l)+'<span class="ct2">'+n+'</span></button>').join('');
+ const F=[['ac','Ada biaya aktual',x=>x.ac>0],['warn','Perlu evaluasi ⚠',x=>x.warn],['cv','CV negatif',x=>x.cv<-1],['kon','Ada kontrak',x=>x.kontrak>0],['prog','Ada progres',x=>x.pct>0]];
+ $('flt').innerHTML=F.map(([k,l,f])=>'<button type="button" class="ev_chip" data-evf="'+k+'" aria-pressed="'+(itFlt===k)+'">'+l+' <b>'+A.filter(f).length+'</b></button>').join('');
+ let L=A.filter(x=>!itTab||x.bill===itTab);const ff=F.find(f=>f[0]===itFlt);if(ff)L=L.filter(ff[2]);
+ if(itQ)L=L.filter(x=>(x.no+' '+x.u+' '+x.pk.map(o=>o.info.p.nama+' '+(o.info.p.pemenang||'')+' '+(o.info.p.no_proc||'')).join(' ')).toLowerCase().includes(itQ));
+ const tr=x=>'<tr class="evr'+(x.warn?' wrn':'')+'" data-evit="'+esc(x.no)+'" tabindex="0"><td class="l">'+esc(x.no)+'</td><td class="l u">'+esc(x.u)+(x.swk?' <span class="ev_tg">swakelola</span>':'')+(x.warn?' <span class="ev_tg bad" title="'+esc(x.kt.join(' · '))+'">⚠</span>':'')+'</td><td>'+jt(x.rbp)+'</td><td class="b">'+(x.pct?pc(x.pct,1):'–')+'</td><td>'+jt(x.ev)+'</td><td>'+jt(x.ac)+'</td><td class="'+(x.cv>0.5?'lo':x.cv<-0.5?'hi2':'')+'">'+jt(x.cv)+'</td><td>'+(x.cpi!=null?ix(x.cpi):'–')+'</td><td class="b">'+jt(x.eac)+'</td><td class="'+(x.rbp-x.eac<-0.5?'hi2':'')+'">'+jt(x.rbp-x.eac)+'</td><td class="b">'+(x.kontrak?jt(x.kontrak):'–')+'</td><td>'+(x.tag?jt(x.tag):'–')+'</td><td class="c">'+(x.npk?x.npk:'–')+'</td></tr>';
+ const ft='<tr class="ft"><td></td><td class="l">TOTAL '+L.length+' item</td><td>'+jt(sum(L,x=>x.rbp))+'</td><td class="b"></td><td>'+jt(sum(L,x=>x.ev))+'</td><td>'+jt(sum(L,x=>x.ac))+'</td><td>'+jt(sum(L,x=>x.cv))+'</td><td>'+(sum(L,x=>x.ac)?ix(sum(L,x=>x.ev)/sum(L,x=>x.ac)):'–')+'</td><td class="b">'+jt(sum(L,x=>x.eac))+'</td><td>'+jt(sum(L,x=>x.rbp-x.eac))+'</td><td class="b">'+jt(sum(L,x=>x.kontrak))+'</td><td>'+jt(sum(L,x=>x.tag))+'</td><td></td></tr>';
+ $('its').innerHTML='<table class="bq ev_it"><thead><tr><th class="l">No</th><th class="l">Item pekerjaan</th><th>Budget RBP</th><th class="b">Progres</th><th>EV (BCWP)</th><th>AC (ACWP)</th><th>CV</th><th>CPI</th><th class="b">EAC</th><th>RBP−EAC</th><th class="b">Kontrak rekanan</th><th>Ditagih rekanan</th><th>Paket</th></tr></thead><tbody>'+(L.length?L.map(tr).join('')+ft:'<tr><td colspan="13" class="empty">Tidak ada item yang cocok.</td></tr>')+'</tbody></table>';
+ $('itf').textContent='Budget RBP = jumlah elemen upah, material, alat dan subkon item (BOQ). Progres = % volume terpasang (intern). Kontrak & tagihan dari paket pengadaan yang memuat item.';
+}
+function recon(){
+ const p=P();if(p.derived||!p.mem){$('rc').innerHTML='<p class="empty">Tidak tersedia untuk periode ringkasan.</p>';return}
+ const S=X(),sc=scm(),kK=sc.kK,M=p.mem;const out=[];const add=(lvl,t,d,act)=>out.push({lvl,t,d,act});
+ const memK={};M.forEach(m=>{const mm=String(m.no).match(/CWIS-05\/PROC\/\d+\/[A-Z]+-\d+-[IVX]+-\d{4}/);if(mm){const k=mm[0];(memK[k]=memK[k]||{sd:0,rows:[]}).sd+=m.sd;memK[k].rows.push(m)}});
+ if((S.PK||[]).length){
+  Object.entries(memK).forEach(([k,o])=>{const kk=Object.keys(sc.byK).find(z=>z.endsWith(k)||z.includes(k));if(!kk){add('wr','Kontrak di EVA belum ada di Monitoring Pengadaan',esc(k)+' · '+esc(o.rows[0].v)+' · realisasi '+rpS(o.sd))}else{const info=sc.byK[kk];const dpp=info.dpp;if(dpp>0&&Math.abs(dpp-o.sd)>Math.max(1000,dpp*0.01))add('bad','Realisasi EVA ≠ tagihan rekanan','<button type="button" class="lnk" data-evpk="'+esc(info.p._id)+'">'+esc(info.p.no_proc||'')+' '+esc(info.p.nama)+'</button> · EVA '+rpS(o.sd)+' vs tagihan DPP '+rpS(dpp)+' (selisih '+rpS(o.sd-dpp)+')');
+    if(info.nk>0&&o.sd>info.nk*1.001)add('bad','Realisasi melebihi nilai kontrak','<button type="button" class="lnk" data-evpk="'+esc(info.p._id)+'">'+esc(info.p.no_proc||'')+' '+esc(info.p.nama)+'</button> · realisasi '+rpS(o.sd)+' > kontrak '+rpS(info.nk))}});
+  const seen=new Set();Object.values(sc.byK).forEach(info=>{if(seen.has(info.p._id)||!info.kon)return;seen.add(info.p._id);const inMem=info.nums.some(k=>Object.keys(memK).some(z=>k.endsWith(z)||k.includes(z)));
+   if(!inMem&&info.dpp>0)add('wr','Tagihan rekanan belum tercatat di memorial EVA dengan nomor kontraknya','<button type="button" class="lnk" data-evpk="'+esc(info.p._id)+'">'+esc(info.p.no_proc||'')+' '+esc(info.p.nama)+'</button> · tagihan DPP '+rpS(info.dpp)+' · cek apakah dicatat dengan nomor bukti lain (mis. BTL/CTTN)');
+   else if(!inMem&&info.p.status_pemenang==='Kontrak')add('info','Kontrak belum ada realisasi di EVA','<button type="button" class="lnk" data-evpk="'+esc(info.p._id)+'">'+esc(info.p.no_proc||'')+' '+esc(info.p.nama)+'</button> · kontrak '+rpS(info.nk))});
+ }else add('info','Data pengadaan belum dimuat','Rekonsiliasi kontrak & tagihan muncul setelah data pengadaan termuat.');
+ const IT=itemsData();IT.filter(x=>x.warn).forEach(x=>add('wr','Item perlu evaluasi (catatan EVA)','<button type="button" class="lnk" data-evit="'+esc(x.no)+'">'+esc(x.no)+' '+esc(x.u)+'</button> · '+esc(x.kt.join(' · '))));
+ IT.filter(x=>x.swk&&x.ac>0).forEach(x=>add('info','Item swakelola dengan realisasi',esc(x.no)+' '+esc(x.u)+' · AC '+rpS(x.ac)+(x.kontrak?' · juga ada kontrak rekanan '+rpS(x.kontrak):'')));
+ const nP=M.filter(m=>!m.post).length;if(nP)add('wr','Realisasi tanpa posting budget',nP+' baris memorial tanpa posting item');
+ const ord={bad:0,wr:1,info:2};out.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);
+ const grp={};out.forEach(o=>(grp[o.t]=grp[o.t]||{lvl:o.lvl,L:[]}).L.push(o.d));
+ $('rcs').textContent=out.length?out.filter(o=>o.lvl==='bad').length+' selisih · '+out.filter(o=>o.lvl==='wr').length+' perlu dicek · '+out.filter(o=>o.lvl==='info').length+' info':'Tidak ada temuan';
+ $('rc').innerHTML=out.length?Object.entries(grp).map(([t,g])=>'<details class="ev_rcg '+g.lvl+'"'+(g.lvl==='bad'?' open':'')+'><summary><span class="ev_dot"></span><b>'+esc(t)+'</b><span class="ct2">'+g.L.length+'</span></summary><ul>'+g.L.map(d=>'<li>'+d+'</li>').join('')+'</ul></details>').join(''):'<p class="empty">Data EVA, pengadaan dan tagihan konsisten.</p>';
+}
+function memo(){
+ const p=P();if(p.derived||!p.mem){$('mtab').innerHTML='';$('mem').innerHTML='<p class="empty">Tidak tersedia untuk periode ringkasan.</p>';return}
+ const M=p.mem,ELN={M:'Material',U:'Upah',A:'Alat',S:'Subkon',PP:'Persiapan',BTL:'BAU',BANK:'Bank'};const ks=Object.keys(ELN).filter(k=>M.some(m=>m.el===k));
+ $('mtab').innerHTML=[['','Semua',M.length,sum(M,m=>m.sd)],...ks.map(k=>[k,ELN[k],M.filter(m=>m.el===k).length,sum(M.filter(m=>m.el===k),m=>m.sd)])].map(([v,l,n,s])=>'<button type="button" class="tab" role="tab" data-evm="'+v+'" aria-selected="'+(memEl===v)+'">'+l+'<span class="ct2">'+n+'</span></button>').join('');
+ const q=($('mq').value||'').trim().toLowerCase();let L=M.filter(m=>!memEl||m.el===memEl);if(q)L=L.filter(m=>(m.v+' '+m.no+' '+m.ur+' '+m.post).toLowerCase().includes(q));
+ const sc=scm();const pk=no=>{const mm=String(no).match(/CWIS-05\/PROC\/\d+\/[A-Z]+-\d+-[IVX]+-\d{4}/);if(!mm)return null;const kk=Object.keys(sc.byK).find(z=>z.includes(mm[0]));return kk?sc.byK[kk].p:null};
+ L=L.slice().sort((a,b)=>b.sd-a.sd);
+ $('mem').innerHTML='<table class="bq ev_mm"><thead><tr><th class="l">Elemen</th><th class="l">Rekanan / penerima</th><th class="l">No. kontrak / bukti</th><th class="l">Uraian</th><th>s.d. bulan lalu</th><th>Bulan ini</th><th>s.d. bulan ini</th><th class="l">Posting budget</th></tr></thead><tbody>'+L.map(m=>{const pp=pk(m.no);return'<tr><td class="l">'+ELN[m.el]+'</td><td class="l u">'+esc(m.v)+'</td><td class="l">'+(pp?'<button type="button" class="lnk" data-evpk="'+esc(pp._id)+'">'+esc(m.no)+'</button>':esc(m.no))+'</td><td class="l u">'+esc(m.ur)+'</td><td>'+nf(m.lalu)+'</td><td>'+(m.ini?nf(m.ini):'–')+'</td><td><b>'+nf(m.sd)+'</b></td><td class="l u">'+esc(m.post)+'</td></tr>'}).join('')+'<tr class="ft"><td></td><td class="l" colspan="3">TOTAL '+L.length+' baris</td><td>'+nf(sum(L,m=>m.lalu))+'</td><td>'+nf(sum(L,m=>m.ini))+'</td><td>'+nf(sum(L,m=>m.sd))+'</td><td></td></tr></tbody></table>';
+ $('mms').textContent='Per bukti/kontrak, s.d. '+p.label+' · rupiah · nomor kontrak PROC dapat diklik untuk membuka paketnya';
+}
+function bau(){
+ const p=P();if(p.derived||!p.btl){$('bau').innerHTML='<p class="empty">Tidak tersedia untuk periode ringkasan.</p>';return}
+ const tb=(t,L)=>{L=L.filter(r=>r.rbp>0.5||r.ac>0.5);return'<details class="ahsp ev_bd"'+(t.startsWith('Biaya Tak')?' open':'')+'><summary>'+esc(t)+' <small>'+L.length+' pos · plafond '+jt(sum(L,r=>r.rbp))+' · realisasi '+jt(sum(L,r=>r.ac))+' ('+pc(sum(L,r=>r.rbp)?sum(L,r=>r.ac)/sum(L,r=>r.rbp):0,1)+')</small></summary><div class="bqw"><table class="bq"><thead><tr><th class="l">No</th><th class="l">Uraian</th><th>Plafond RBP</th><th>Realisasi s.d. ini</th><th>Bulan ini</th><th>Serapan</th><th>EAC</th><th>Plafond−EAC</th></tr></thead><tbody>'+L.map(r=>'<tr><td class="l">'+esc(r.no)+'</td><td class="l u">'+esc(r.u)+(r.ket?'<span style="display:block;color:var(--mu);font-size:11px">'+esc(r.ket)+'</span>':'')+'</td><td>'+jt(r.rbp)+'</td><td>'+jt(r.ac)+'</td><td>'+(r.acm?jt(r.acm):'–')+'</td><td><div class="ev_sb"><i style="width:'+Math.min(100,(r.rbp?r.ac/r.rbp:r.ac>0?1:0)*100)+'%"'+(r.rbp&&r.ac>r.rbp?' class="ov"':!r.rbp&&r.ac>0?' class="ov"':'')+'></i></div><small>'+(r.rbp?pc(r.ac/r.rbp,1):r.ac>0?'tanpa plafond':'–')+'</small></td><td>'+jt(r.eac)+'</td><td class="'+(r.dev<-0.5?'hi2':'')+'">'+jt(r.dev)+'</td></tr>').join('')+'</tbody></table></div></details>'};
+ $('bau').innerHTML=tb('Biaya Tak Langsung (BAU) & Bank',p.btl)+tb('Persiapan & Penyelesaian',p.pp);
+}
+
+/* ---------- rincian item ---------- */
+function itemSheet(no){
+ const S=X(),x=itemsData().find(i=>i.no===no);if(!x||!S.openOv)return;const p=P();
+ const els=Object.entries(x.e);const mem=(p.mem||[]).filter(m=>pCodes(m.post).includes(no));
+ let h='<div class="ev_sheet" id="ev_sheetx"><div class="sh"><div><p class="crumb">EARNED VALUE · ITEM '+esc(no)+' · '+esc(p.label)+'</p><h2>'+esc(x.u)+'</h2><div class="pills">'+(x.s?'<span class="pill">Satuan '+esc(x.s)+'</span>':'')+(x.pr&&x.pr.q?'<span class="pill">Volume BOQ '+nf(x.pr.q,2)+'</span>':'')+(x.swk?'<span class="pill wr">Swakelola</span>':'')+(x.warn?'<span class="pill bad">Perlu evaluasi</span>':'')+'</div></div><button type="button" class="btn sm" data-evbq="'+esc(no)+'">Buka di Pengadaan</button></div>';
+ h+='<div class="minis">'+[['Budget RBP',rpS(x.rbp),''],['Earned value',rpS(x.ev),''],['Biaya aktual',rpS(x.ac),''],['CV',rpS(x.cv),x.cv>=0?'ok':'bad'],['CPI',x.cpi!=null?ix(x.cpi):'–',x.cpi==null?'':x.cpi>=1?'ok':'bad'],['EAC',rpS(x.eac),x.rbp-x.eac<-0.5?'bad':'']].map(([t,v,c])=>'<div class="mini '+c+'"><span class="mv">'+v+'</span><small>'+t+'</small></div>').join('')+'</div>';
+ const pr=x.pr||{};if(pr.nilai)h+='<p class="dsec">Progres fisik</p><table class="bq"><thead><tr><th class="l">Uraian</th><th>Volume</th><th>%</th><th>Nilai (Rp)</th></tr></thead><tbody><tr><td class="l">Kontrak Owner (BOQ)</td><td>'+nf(pr.q,2)+'</td><td>100%</td><td>'+nf(pr.nilai)+'</td></tr><tr><td class="l">Progres intern s.d. ini</td><td>'+nf((pr.vol||[])[2],3)+'</td><td>'+pc(pr.pct,2)+'</td><td>'+nf((pr.pdpt||[])[2])+'</td></tr><tr><td class="l">Bulan ini</td><td>'+nf((pr.vol||[])[1],3)+'</td><td></td><td>'+nf((pr.pdpt||[])[1])+'</td></tr><tr><td class="l">Diakui Owner (extern)</td><td>'+nf(pr.ext_vol,3)+'</td><td>'+(pr.q?pc(pr.ext_vol/pr.q,2):'–')+'</td><td>'+nf(pr.ext)+'</td></tr><tr><td class="l">Ditagihkan ke Owner</td><td>'+nf(pr.tag_vol,3)+'</td><td></td><td>'+nf(pr.tag)+'</td></tr></tbody></table>';
+ h+='<p class="dsec">Biaya per elemen · rupiah</p><div class="bqw"><table class="bq"><thead><tr><th class="l">Elemen</th><th>Budget RBP</th><th>EV s.d. ini</th><th>EV bulan ini</th><th>AC s.d. ini</th><th>AC bulan ini</th><th>CV</th><th>ETC</th><th>EAC</th><th class="l">Catatan EVA</th></tr></thead><tbody>'+(els.length?els.map(([k,d])=>'<tr><td class="l">'+EL[k]+'</td><td>'+nf(d.rbp)+'</td><td>'+nf(d.ev)+'</td><td>'+nf(d.evm)+'</td><td>'+nf(d.ac)+'</td><td>'+nf(d.acm)+'</td><td class="'+(d.ev-d.ac>0.5?'lo':d.ev-d.ac<-0.5?'hi2':'')+'">'+nf(d.ev-d.ac)+'</td><td>'+nf(d.etc)+'</td><td>'+nf(d.eac)+'</td><td class="l u">'+esc(d.ket||'')+'</td></tr>').join('')+'<tr class="ft"><td class="l">Total</td><td>'+nf(x.rbp)+'</td><td>'+nf(x.ev)+'</td><td>'+nf(sum(els,([k,d])=>d.evm))+'</td><td>'+nf(x.ac)+'</td><td>'+nf(x.acm)+'</td><td>'+nf(x.cv)+'</td><td>'+nf(sum(els,([k,d])=>d.etc))+'</td><td>'+nf(x.eac)+'</td><td></td></tr>':'<tr><td colspan="10" class="empty">Tidak ada data elemen.</td></tr>')+'</tbody></table></div>';
+ h+='<p class="dsec">Paket pengadaan & kontrak · '+x.pk.length+'</p>'+(x.pk.length?'<div class="bqw"><table class="bq"><thead><tr><th class="l">Paket</th><th class="l">Rekanan</th><th class="l">Status</th><th>Pagu item</th><th>Kontrak item</th><th>Tagihan dialokasikan</th></tr></thead><tbody>'+x.pk.map(o=>{const q=o.info.p;return'<tr class="evr" data-evpk="'+esc(q._id)+'" tabindex="0"><td class="l u"><b>'+esc(q.no_proc||'Belum ada PROC')+'</b> · '+esc(q.nama)+'</td><td class="l u">'+esc(q.pemenang||'–')+'</td><td class="l">'+esc(o.info.kon?'Kontrak':q.status_pemenang||'Proses')+'</td><td>'+nf(o.a.pagu)+'</td><td>'+(o.info.kon?nf(o.a.kontrak):'–')+'</td><td>'+(o.info.kon?nf(o.info.dpp*o.sh):'–')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">Belum ada paket pengadaan untuk item ini.</p>');
+ const TL=[];const seen=new Set();x.pk.forEach(o=>o.info.tl.forEach(r=>{if(!seen.has(r._id)){seen.add(r._id);TL.push({r,p:o.info.p})}}));
+ h+='<p class="dsec">Tagihan rekanan · '+TL.length+'</p>'+(TL.length?'<div class="bqw"><table class="bq"><thead><tr><th class="l">Paket</th><th class="l">No. BAP</th><th class="l">Termin</th><th class="l">Tgl BAP</th><th>DPP</th><th>Dibayar</th><th class="l">Status</th></tr></thead><tbody>'+TL.map(({r,p:q})=>'<tr><td class="l">'+esc(q.no_proc||'')+'</td><td class="l">'+esc(String(r.no_bap||'').split('/').pop())+'</td><td class="l u">'+esc(r.termin||'')+'</td><td class="l">'+esc(r.tgl_bap?(S.fd?S.fd(r.tgl_bap):r.tgl_bap):'')+'</td><td>'+nf(r.dpp)+'</td><td>'+(r.nilai_dibayar?nf(r.nilai_dibayar):'–')+'</td><td class="l">'+esc(r.status||'')+'</td></tr>').join('')+'</tbody></table></div><p class="bqs">Tagihan per paket (bisa mencakup beberapa item).</p>':'<p class="empty">Belum ada tagihan rekanan.</p>');
+ h+='<p class="dsec">Realisasi biaya (memorial) diposting ke item · '+mem.length+'</p>'+(mem.length?'<div class="bqw"><table class="bq"><thead><tr><th class="l">Elemen</th><th class="l">Rekanan</th><th class="l">No. kontrak / bukti</th><th class="l">Uraian</th><th>s.d. ini</th><th>Bulan ini</th></tr></thead><tbody>'+mem.map(m=>'<tr><td class="l">'+esc(EL[m.el]||m.el)+'</td><td class="l u">'+esc(m.v)+'</td><td class="l">'+esc(m.no)+'</td><td class="l u">'+esc(m.ur)+(pCodes(m.post).length>1?'<span style="display:block;color:var(--mu);font-size:11px">Posting gabungan: '+esc(m.post)+'</span>':'')+'</td><td>'+nf(m.sd)+'</td><td>'+(m.ini?nf(m.ini):'–')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">Tidak ada baris memorial yang diposting ke item ini.</p>');
+ h+='</div>';S.openOv(h);
+}
+if(location.hash==='#eva')setTimeout(()=>{mount();const r=$('root');if(r){r.hidden=false;const m=document.querySelector('main.ct');if(m)m.hidden=true}window.evLoad()},0);
+else mount();
+})();
 
 </script>
 </body>
