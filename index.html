@@ -1075,6 +1075,16 @@ textarea.inp{min-height:70px;resize:vertical}
 #pg_root .efpie .plg i{width:10px;height:10px;border-radius:3px;flex:none}
 #pg_root .efpie .plg b{margin-left:auto;color:var(--hd)}
 @media(max-width:760px){#pg_root .efg{grid-template-columns:1fr}}
+/* Swakelola */
+#pg_ovl .swk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 4px;padding:12px 14px;border:1px dashed var(--bd2);border-radius:12px}
+#pg_ovl .swk>div:first-child{flex:1;min-width:200px}
+#pg_ovl .swk b{display:block;color:var(--hd);font-size:13.5px}
+#pg_ovl .swk small{color:var(--mu);font-size:12px}
+#pg_ovl .swk.on{border-style:solid;border-color:var(--ok,#22c55e);background:color-mix(in srgb,var(--ok,#22c55e) 10%,transparent)}
+#pg_ovl .swk .swkc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+#pg_ovl .swk .swkc[hidden]{display:none}
+#pg_ovl .swk input{flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--sb);color:var(--hd)}
+#pg_ovl .swk .swkm{font-size:12px;color:var(--mu);width:100%}
 
 </style>
 <script>
@@ -1112,8 +1122,10 @@ const pKon=p=>+p.nilai_kontrak||0;
 const pIsKon=p=>!!(p.no_kontrak||(p.tahap&&p.tahap.kontrak)||p.status_pemenang==='Kontrak');
 const pEff=p=>pKon(p)?pPagu(p)-pKon(p):null;
 function pLvl(p){const t=p.tahap||{};let n=0;STG.forEach(([k],i)=>{if(t[k])n=i+1});if(pOff(p).length)n=Math.max(n,4);if(p.pemenang)n=Math.max(n,p.status_pemenang==='Ditetapkan'?NK-1:6);if(pIsKon(p))n=NK;return n}
-function pSt(p){const n=pLvl(p);if(n===NK)return['Kontrak','s4'];if(n===NK-1)return['Pemenang ditetapkan','s3'];if(p.pemenang)return['Usulan pemenang','s3'];if(n>=4)return[STG[n-1][1],'s2'];if(n>0)return[STG[n-1][1],'s1'];return['Belum mulai','s0']}
-function index(){BY={};PK.forEach(p=>(p.items||[]).forEach(a=>{(BY[a.no]=BY[a.no]||[]).push({p,a})}))}
+function pSt(p){if(p._swk)return['Swakelola','s4'];const n=pLvl(p);if(n===NK)return['Kontrak','s4'];if(n===NK-1)return['Pemenang ditetapkan','s3'];if(p.pemenang)return['Usulan pemenang','s3'];if(n>=4)return[STG[n-1][1],'s2'];if(n>0)return[STG[n-1][1],'s1'];return['Belum mulai','s0']}
+let SW={},RAW=[];const SWH='f4a35bd02cb7851fc245b8e2cb8f011a1c666f0bfe2dc6a46f2064983eaea185';
+function buildPK(){const V=Object.keys(SW).map(no=>{const x=IT.find(i=>i.no===no);if(!x)return null;return{_id:'swk-'+no,_swk:true,nama:'Swakelola',pemenang:'Swakelola',status_pemenang:'Kontrak',nilai_kontrak:x.T,items:[{no,pagu:x.T,kontrak:x.T}],tahap:{kontrak:SW[no].tgl},penawaran:[],catatan:'Item dikerjakan swakelola; realisasi disamakan dengan budget.'}}).filter(Boolean);PK=RAW.concat(V)}
+function index(){BY={};PK.forEach(p=>(p.items||[]).forEach(a=>{(BY[a.no]=BY[a.no]||[]).push({p,a})}));Object.keys(SW).forEach(no=>{if(BY[no])BY[no]=BY[no].filter(r=>r.p._swk)})}
 const L_=x=>BY[x.no]||[];
 const hasPk=x=>L_(x).length>0;
 const pagu=x=>hasPk(x)?sum(L_(x),r=>r.a.pagu):0;
@@ -1127,7 +1139,7 @@ const lvl=x=>Math.max(0,...L_(x).map(r=>pLvl(r.p)));
 const isKon=x=>L_(x).some(r=>pIsKon(r.p));
 const rpZ=v=>v?rpS(v):'Rp 0',konL=x=>L_(x).filter(r=>pIsKon(r.p)),kontrakK=x=>sum(konL(x),r=>+r.a.kontrak||0),paguK=x=>sum(konL(x),r=>r.a.pagu),effK=x=>paguK(x)-kontrakK(x);
 const winners=x=>[...new Set(wonL(x).map(r=>r.p.pemenang))];
-function stLbl(x){const n=lvl(x);if(n===NK)return['Kontrak','s4'];if(n===NK-1)return['Pemenang ditetapkan','s3'];if(L_(x).some(r=>r.p.pemenang))return['Usulan pemenang','s3'];if(n>=4)return[STG[n-1][1],'s2'];if(n>0)return[STG[n-1][1],'s1'];return['Belum mulai','s0']}
+function stLbl(x){if(SW[x.no])return['Swakelola','s4'];const n=lvl(x);if(n===NK)return['Kontrak','s4'];if(n===NK-1)return['Pemenang ditetapkan','s3'];if(L_(x).some(r=>r.p.pemenang))return['Usulan pemenang','s3'];if(n>=4)return[STG[n-1][1],'s2'];if(n>0)return[STG[n-1][1],'s1'];return['Belum mulai','s0']}
 const act=x=>hasPk(x);
 const lateStart=()=>false;
 const cat=x=>isKon(x)?'kon':L_(x).some(r=>r.p.pemenang)?'win':lvl(x)>0?'pro':'bel';
@@ -1202,6 +1214,7 @@ function sheet(k,keep){
  h+='<p class="ddesc">'+(x.path?esc(x.path)+'<br>':'')+'Volume <b style="color:var(--hd)">'+fv(x.q)+' '+esc(x.s||'')+'</b>'+'</p>';
  h+='<p class="dsec">Rincian budget RBP</p><div class="dg">'+CK.map(c=>'<div class="ds"><small>'+LBL[c]+'</small><b style="color:'+(x[c]?'var(--hd)':'var(--mu)')+'">'+rp(x[c])+'</b><em>'+(x.T?pct(x[c]/x.T):'')+(x[c]&&x.q?' · '+rp(x[c]/x.q)+'/'+esc(x.s||'sat'):'')+'</em></div>').join('')+'<div class="ds" style="background:var(--prs)"><small>Total budget</small><b>'+rp(x.T)+'</b><em>'+(x.q?rp(x.T/x.q)+' / '+esc(x.s||'sat'):'')+'</em></div></div>';
  h+='<p class="dsec">Budget digunakan (pagu pengadaan)</p><div class="pg"><div style="flex:1;min-width:200px"><small>Budget digunakan</small><span class="pv">'+rp(pg)+'</span><small>'+(Lp.length?'Jumlah pagu '+Lp.length+' paket pengadaan · '+pct(x.T?pg/x.T:0)+' dari total budget · sisa '+rp(x.T-pg):'Belum ada paket pengadaan yang memakai budget item ini')+'</small></div>'+(e!=null?'<div><small>Efisiensi</small><span class="pv '+(e>=0?'pos':'neg')+'">'+rp(e)+'</span><small>'+pct(paguW(x)?e/paguW(x):0)+'</small></div>':'')+'</div>';
+ if(!window.__ghGate&&db&&x.T>0){const sw=SW[x.no];h+='<div class="swk'+(sw?' on':'')+'" id="pg_swk" data-no="'+esc(x.no)+'">'+(sw?'<div><b>Swakelola</b><small>Ditandai '+fd(sw.tgl)+' · realisasi disamakan dengan budget '+rp(x.T)+'</small></div><button type="button" class="btn sm" data-swk="off">Batalkan swakelola</button>':'<div><b>Swakelola?</b><small>Tandai bila item ini dikerjakan sendiri; realisasi akan disamakan dengan budget '+rp(x.T)+'.</small></div><button type="button" class="btn sm" data-swk="on">Tandai swakelola</button>')+'<div class="swkc" hidden><input type="password" placeholder="Kode konfirmasi" aria-label="Kode konfirmasi"><button type="button" class="btn sm pri" data-swk="ok">Konfirmasi</button><span class="swkm"></span></div></div>'}
  h+='<p class="dsec">Paket pengadaan yang memakai budget item ini · '+Lp.length+'</p>';
  h+=Lp.length?'<ul class="kl">'+Lp.map(({p,a})=>{const[l,c]=pSt(p),ef=p.pemenang&&p.nilai_kontrak&&a.kontrak!=null?a.pagu-a.kontrak:null;return'<li tabindex="0" data-pk="'+esc(p._id)+'"><b>'+esc(p.nama)+(p.no_proc?' <span style="color:var(--mu);font-weight:600">· '+esc(p.no_proc)+'</span>':'')+'</b><small><span class="st '+c+'">'+esc(l)+'</span>'+(p.pemenang?' · '+esc(p.pemenang):'')+' · '+(p.items||[]).length+' item BOQ dalam paket</small><div class="kn"><div><span>Pagu dari item ini</span><em>'+esc(rp(a.pagu))+'</em></div><div><span>Penawaran</span><em>'+pOff(p).length+' rekanan</em></div><div><span>Nilai kontrak item ini</span><em>'+(a.kontrak!=null&&p.pemenang?esc(rp(a.kontrak)):'–')+'</em></div><div><span>Efisiensi</span><em class="'+(ef==null?'':ef>=0?'pos':'neg')+'">'+(ef!=null?esc(rp(ef)):'–')+'</em></div></div></li>'}).join('')+'</ul><p class="bqs">Klik paket untuk melihat tahapan tender, penawaran, pemenang dan kontrak.</p>':'<p class="empty">Belum ada paket pengadaan untuk item ini.</p>';
  openOv(h,keep);
@@ -1231,7 +1244,7 @@ function pSheet(id,from,keep){
 function closeSheet(){openK=null;view2=null;$('ovl').classList.remove('on');$('ovl').setAttribute('aria-hidden','true')}
 
 ['q','fGrp','fMet','fSort'].forEach(i=>$(i).addEventListener('input',table));
-document.addEventListener('click',e=>{
+document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closest('[data-swk]');if(sb){swkClick(sb);return}
  const t=e.target;if(!t.closest('#pg_root,#pg_ovl'))return;if(t.closest('[data-kon]')){closeSheet();return}
  if(t.closest('#pg_ltb')){$('ltp').hidden=!$('ltp').hidden;return}
  if(!t.closest('#pg_ltp'))$('ltp').hidden=true;
@@ -1251,7 +1264,7 @@ let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json
  (async()=>{db=await window.claude?.use?.('db');clearTimeout(timer);
   if(!db){$('fresh').textContent=IT.length+' item dari RBP · data pengadaan hanya tampil untuk pengguna yang masuk ke akun Claude.';return}
   db.collection('tagihan').onSnapshot(s=>{const M={};s.docs.forEach(d=>{const r=d.data();const k=konK(r.no_kontrak);if(k&&r.rekanan&&!M[k])M[k]=r.rekanan});KON=M;render()},()=>{});
-  db.collection('pengadaan').onSnapshot(s=>{PK=s.docs.map(d=>({...d.data(),_id:d.id})).filter(p=>Array.isArray(p.items));index();render()},()=>{$('fresh').textContent='Data pengadaan tidak bisa dimuat.'})})();
+  db.collection('pengadaan').onSnapshot(s=>{SW={};s.docs.forEach(d=>{const v=d.data();if(v&&v.swakelola&&v.no)SW[v.no]={tgl:v.tgl}});RAW=s.docs.map(d=>({...d.data(),_id:d.id})).filter(p=>Array.isArray(p.items));buildPK();index();render()},()=>{$('fresh').textContent='Data pengadaan tidak bisa dimuat.'})})();
 }).catch(()=>{$('fresh').textContent='Data item tidak bisa dimuat.'});
 };
 
@@ -1261,7 +1274,18 @@ let cur=location.hash==='#pengadaan'?'pengadaan':'tagihan';const _v=view;view=fu
 document.querySelectorAll('.vnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cur=a.dataset.view;try{history.replaceState(null,'','#'+cur)}catch(_){}view()}));
 const tq=document.getElementById('q'),pq=$('q'),PH0=tq?tq.placeholder:'',PH1='Cari item BOQ, paket, no. PROC, rekanan, pemenang…';if(tq){tq.addEventListener('input',()=>{if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}});tq.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur==='pengadaan'){e.preventDefault();$('reg').scrollIntoView({behavior:'smooth'})}});pq.addEventListener('input',()=>{if(tq.value!==pq.value){tq.value=pq.value;tq.dispatchEvent(new Event('input'))}});const _w=view;view=function(){_w();tq.placeholder=cur==='pengadaan'?PH1:PH0;tq.setAttribute('aria-label',cur==='pengadaan'?'Cari pengadaan':'Cari tagihan');if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}}}
 addEventListener('hashchange',()=>{cur=location.hash==='#pengadaan'?'pengadaan':'tagihan';view()});view()}
+
+async function swkClick(b){const box=b.closest('#pg_swk'),c=box.querySelector('.swkc'),inp=c.querySelector('input'),m=c.querySelector('.swkm'),no=box.dataset.no,act=b.dataset.swk;
+ if(act!=='ok'){box.dataset.act=act;c.hidden=false;m.textContent=act==='on'?'Masukkan kode untuk menandai swakelola.':'Masukkan kode untuk membatalkan swakelola.';inp.value='';inp.focus();return}
+ const hx=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(inp.value)))).map(v=>v.toString(16).padStart(2,'0')).join('');
+ if(hx!==SWH){m.textContent='Kode konfirmasi salah.';inp.value='';inp.focus();return}
+ const on=box.dataset.act==='on',path='pengadaan/swk-'+no.replace(/[^0-9A-Za-z]/g,'_'),N={...SW};if(on)N[no]={tgl:iso(today)};else delete N[no];
+ m.textContent='Menyimpan…';
+ try{if(on)await db.doc(path).set({swakelola:true,no,tgl:iso(today),ditandai:new Date().toISOString()});else await db.doc(path).delete();SW=N;buildPK();index();render();const x=IT.find(i=>i.no===no);if(x)sheet(x.id,true)}
+ catch(err){m.textContent='Gagal menyimpan: '+(err&&err.message||err)}}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#pg_swk .swkc')){e.preventDefault();const b=e.target.closest('#pg_swk').querySelector('[data-swk=ok]');b&&b.click()}});
 }
+
 /* Ekspor data terenkripsi untuk versi GitHub (hanya tampil di Claude) */
 (function(){if(window.__ghGate)return;const nav=document.querySelector('.vnav');if(!nav)return;
  const b=document.createElement('button');b.type='button';b.className='ghx';b.textContent='Ekspor data GitHub';b.hidden=true;nav.appendChild(b);
