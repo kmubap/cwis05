@@ -1164,6 +1164,7 @@ body[data-view=pengadaan] #pg_kxw{display:block}
 .kxa small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
 .kxa .kxo{margin-left:auto;flex:none;border:1px solid var(--bd);background:var(--sb);color:var(--hd);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
 .hr .nw:has(#bell),#bell,#np{display:none!important}
+#pg_kpis .mv .mvp{font-size:13px;font-weight:400;font-style:normal;color:var(--mu);margin-left:2px}
 
 </style>
 <script>
@@ -1275,7 +1276,7 @@ function render(){
   ['Sudah Penetapan Pemenang',sT.length+' item ('+pct(IT.length?sT.length/IT.length:0)+')','<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>',sT.length?'ok':'','Budget digunakan '+rpS(sum(sT,pagu))+' · nilai pemenang '+rpS(sum(sT,kontrak))+' · klik untuk daftar','',tb?sum(sT,x=>x.T)/tb:0,NK-1],
   ['Sudah Kontrak',sK.length+' item ('+pct(IT.length?sK.length/IT.length:0)+')','<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/>',sK.length?'ok':'','Nilai kontrak '+rpS(konK)+' · CAB (efisiensi) '+(sK.length?rpZ(effT)+' ('+pct(pgK?effT/pgK:0)+')':'–')+' · klik untuk daftar','',tb?sum(sK,x=>x.T)/tb:0,NK]];
  const PKs=RAW.filter(pShow),PRs=new Set(PKs.filter(q=>q.no_proc).map(q=>q.no_proc)).size;K.splice(1,0,['Jumlah Paket',PKs.length+' paket','<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>','',PRs+' nomor PROC · '+PKs.filter(q=>!q.no_proc).length+' belum ada PROC · hanya paket yang sudah ada penawaran · klik untuk daftar','',0,null]);
- $('kpis').innerHTML=K.map(([t,v,ic,c,x,a,b,sg])=>'<div class="mini '+c+(t==='Jumlah Paket'?' clk2" tabindex="0" data-plist="1':a?' clk2" tabindex="0" data-pact="'+a:sg!=null?' clk2" tabindex="0" data-pstage="'+sg:'')+'"><span class="mv">'+esc(v)+'</span><small><svg viewBox="0 0 24 24" class="s">'+ic+'</svg>'+t+'</small><span class="mx">'+esc(x)+'</span>'+(b?'<div class="mbar"><i style="width:'+Math.min(100,b*100)+'%"></i></div>':'')+'</div>').join('');
+ $('kpis').innerHTML=K.map(([t,v,ic,c,x,a,b,sg])=>'<div class="mini '+c+(t==='Jumlah Paket'?' clk2" tabindex="0" data-plist="1':a?' clk2" tabindex="0" data-pact="'+a:sg!=null?' clk2" tabindex="0" data-pstage="'+sg:'')+'"><span class="mv">'+esc(v).replace(/ \(([^)]*%)\)$/,' <em class="mvp">($1)</em>')+'</span><small><svg viewBox="0 0 24 24" class="s">'+ic+'</svg>'+t+'</small><span class="mx">'+esc(x)+'</span>'+(b?'<div class="mbar"><i style="width:'+Math.min(100,b*100)+'%"></i></div>':'')+'</div>').join('');
  const L=[...ls].sort((a,b)=>a.tgt.localeCompare(b.tgt)||b.T-a.T),bt=$('ltb');bt.className='jtc '+(L.length?'bad':'ok');$('ltn').textContent=L.length+' lewat target';$('ltv').textContent='Budget '+rpS(sum(L,x=>x.T));$('lts').textContent=L.length?L.length+' item':'';
  $('ltl').innerHTML=L.length?L.slice(0,60).map(x=>'<li style="--c:var(--bad)" data-popen="'+esc(x.id)+'" tabindex="0"><b>'+esc(x.no)+' · '+esc(nm(x))+'</b><small><em>'+(-days(x.tgt))+' hari lewat target</em> · target '+fd(x.tgt)+'</small><small>'+esc(x.bill)+' · '+rpS(x.T)+'</small></li>').join(''):'<li class="empty" style="border-left:1px dashed var(--bd2)">Tidak ada item yang lewat target mulai.</li>';
  const mx=A.length||1;
