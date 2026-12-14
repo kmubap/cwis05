@@ -1276,7 +1276,7 @@ function table(){
   +'<td class="n'+(z?' z':'')+'" title="'+esc(rp(x.T))+'"><b style="color:var(--hd)">'+rpS(x.T)+'</b></td>'
   +'<td class="n'+(z?' z':'')+'" title="'+esc(rp(pagu(x)))+'">'+(hasPk(x)?'<b style="color:var(--wr)">'+rpS(pagu(x))+'</b><span class="m">'+L_(x).length+' paket</span>':'<span class="z">–</span>')+'</td>'
   +'<td class="n'+(z?' z':'')+'" title="'+esc(hasPk(x)?rp(x.T-pagu(x)):'')+'">'+(hasPk(x)?'<span class="'+(x.T-pagu(x)>=0?'':'neg')+'" style="font-weight:700">'+rpS(x.T-pagu(x))+'</span><span class="m">'+pct(x.T?(x.T-pagu(x))/x.T:0)+'</span>':'<span class="z">–</span>')+'</td>'
-  +'<td class="hm ofc">'+(o.length?'<b style="color:var(--hd)">'+o.length+' rekanan</b><span class="m">Terendah '+rpS(lo.nilai)+'</span><span class="m">'+esc(lo.rekanan)+'</span>':'<span class="z">–</span>')+'</td>'
+  +'<td class="hm ofc">'+(o.length?'<b style="color:var(--hd)">'+o.length+' rekanan</b>':'<span class="z">–</span>')+'</td>'
   +'<td>'+(z?'<span class="z">–</span>':'<span class="st '+c+'">'+esc(l)+'</span><div class="dots'+(n===NK?' k':'')+'">'+STG.map((_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>')+'</td>'
     +'<td class="n">'+(kontrak(x)?'<b style="color:var(--hd)">'+rpS(kontrak(x))+'</b>':'<span class="z">–</span>')+'</td>'
   +'<td class="n">'+(e!=null?'<span class="'+(e>=0?'pos':'neg')+'">'+rpS(e)+'</span><span class="m">'+pct(paguW(x)?e/paguW(x):0)+'</span>':'<span class="z">–</span>')+'</td></tr>'};
