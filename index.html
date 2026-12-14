@@ -1149,6 +1149,20 @@ textarea.inp{min-height:70px;resize:vertical}
 #pg_tbl thead th[aria-sort=ascending]::after{content:" ▲";font-size:9px}
 #pg_tbl thead th[aria-sort=descending]::after{content:" ▼";font-size:9px}
 #pg_tbl thead th[aria-sort=ascending],#pg_tbl thead th[aria-sort=descending]{color:var(--pr,#8b93ff)}
+#pg_kxw{display:none}
+body[data-view=pengadaan] #pg_kxw{display:block}
+#pg_kxb.wr{border-color:color-mix(in srgb,var(--wr) 55%,transparent);background:color-mix(in srgb,var(--wr) 14%,var(--sb))}
+#pg_kxb.wr b{color:var(--wr)}
+#pg_kxb.bad b{color:var(--bad)}
+#pg_kxb.ok svg{color:var(--mu)}
+.kxa{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--wr) 50%,transparent);background:color-mix(in srgb,var(--wr) 12%,var(--sb))}
+.kxa.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 12%,var(--sb))}
+.kxa[hidden]{display:none}
+.kxa svg{width:20px;height:20px;flex:none;color:var(--wr)}
+.kxa.bad svg{color:var(--bad)}
+.kxa b{display:block;color:var(--hd);font-size:14px}
+.kxa small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.kxa .kxo{margin-left:auto;flex:none;border:1px solid var(--bd);background:var(--sb);color:var(--hd);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
 
 </style>
 <script>
@@ -1236,6 +1250,15 @@ const cat=x=>isKon(x)?'kon':L_(x).some(r=>r.p.pemenang)?'win':lvl(x)>0?'pro':'be
 const D=x=>({pemenang:winners(x).join(', ')});
 
 
+function kxList(){const t0=new Date();t0.setHours(0,0,0,0);const dd=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const d=new Date(s+'T00:00:00');return Math.round((d-t0)/864e5)},out=[];
+ RAW.forEach(p0=>{const p=PK.find(q=>q._id===p0._id)||p0,KH=khList(p);if(!KH.length)return;const GL={},GB={};KH.forEach(k=>{if(k.laks&&k.laks.selesai)GL[k.grup||'']=k;if(k.berlaku&&k.berlaku.selesai)GB[k.grup||'']=k});
+  [[GL,'Masa pelaksanaan','laks'],[GB,'Masa berlaku kontrak','berlaku']].forEach(([G,j,f])=>Object.entries(G).forEach(([g,k])=>{const d=dd(k[f].selesai);if(d!=null&&d>=0&&d<=7)out.push({p,g,k,j,s:k[f].selesai,d})}))});
+ return out.sort((a,b)=>a.d-b.d||String(a.p.no_proc).localeCompare(String(b.p.no_proc)))}
+function kxRender(){const b=document.getElementById('pg_kxb');if(!b)return;const L=kxList(),np=new Set(L.map(r=>r.p._id)).size,dt=d=>d===0?'berakhir hari ini':'berakhir '+d+' hari lagi';
+ b.className='jtc '+(L.length?(L[0].d<=3?'bad':'wr'):'ok');document.getElementById('pg_kxn').textContent=np+' kontrak';document.getElementById('pg_kxv').textContent=L.length?'berakhir ≤ 7 hari · terdekat H-'+L[0].d:'berakhir ≤ 7 hari';b.setAttribute('aria-label',np+' kontrak dengan masa pelaksanaan atau masa berlaku berakhir dalam 7 hari. Klik untuk daftar');
+ document.getElementById('pg_kxs').textContent=L.length?np+' paket · '+L.length+' masa berakhir':'';
+ document.getElementById('pg_kxl').innerHTML=L.length?L.map(r=>'<li style="--c:'+(r.d<=3?'var(--bad)':'var(--wr)')+'" data-pk="'+esc(r.p._id)+'" tabindex="0"><i></i><div><b>'+esc((r.p.no_proc?r.p.no_proc+' · ':'')+r.p.nama)+'</b><small><em>'+esc(r.j+(r.g?' ('+r.g+')':''))+' '+dt(r.d)+'</em> · '+fd(r.s)+'</small><small>'+esc((r.p.pemenang||'')+(r.k.nomor?' · '+r.k.nomor:''))+'</small></div></li>').join(''):'<li class="empty" style="display:block;border-left:1px dashed var(--bd2)">Tidak ada masa pelaksanaan atau masa berlaku kontrak yang berakhir dalam 7 hari.</li>';
+ const a=document.getElementById('pg_kxa');if(a){a.hidden=!L.length;a.className='kxa'+(L.length&&L[0].d<=3?' bad':'');a.innerHTML=L.length?'<svg viewBox="0 0 24 24" class="s"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17v.5"/></svg><div><b>'+np+' kontrak akan berakhir dalam 7 hari</b><small>'+esc([...new Map(L.map(r=>[r.p._id,r])).values()].map(r=>(r.p.no_proc||r.p.nama)+' H-'+r.d).join(' · '))+'</small></div><button type="button" class="kxo">Lihat daftar</button>':''}}
 function render(){
  const A=IT.filter(x=>x.T>0),kon=A.filter(isKon),win=A.filter(x=>D(x).pemenang&&kontrak(x)),pro=A.filter(x=>cat(x)==='pro'),bel=A.filter(x=>cat(x)==='bel'),ls=A.filter(lateStart);
  const tb=sum(IT,x=>x.T),pgW=sum(win,paguW),konT=sum(win,kontrak),effT=sum(kon,effK),pgK=sum(kon,paguK),konK=sum(kon,kontrakK);
@@ -1266,7 +1289,7 @@ function render(){
  const TB=[['','Semua',IT.length],['bel','Belum mulai',bel.length],['pro','Proses tender',pro.length],['win','Usulan/pemenang',A.filter(x=>cat(x)==='win').length],['kon','Kontrak',kon.length]];
  $('tabs').innerHTML=TB.map(([v,l,n])=>'<button type="button" class="tab" role="tab" data-ptab="'+v+'" aria-selected="'+(tab===v)+'">'+l+'<span class="ct2">'+n+'</span></button>').join('');
  const g=$('fGrp'),gv=g.value;g.innerHTML='<option value="">Semua bill</option>'+BILLS.map(b=>'<option value="'+esc(b)+'">'+esc(b+' · '+IT.find(x=>x.bill===b).billn)+'</option>').join('');g.value=gv;
- table();
+ table();kxRender();
  if(view2&&$('ovl').classList.contains('on')){if(view2.t==='paket')pSheet(view2.k,view2.from,true);else if(view2.t==='plist')pList(true);else sheet(view2.k,true)}
 }
 let HS=null;
@@ -1382,7 +1405,7 @@ let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json
 
 {const mainT=document.querySelector('main.ct'),pgR=document.getElementById('pg_root');
 let view=function(){const p=location.hash==='#pengadaan';mainT.hidden=p;pgR.hidden=!p;document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===(p?'pengadaan':'tagihan')?'page':'false'));document.title=p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';if(p&&window.pgLoad)window.pgLoad()}
-let cur=location.hash==='#pengadaan'?'pengadaan':'tagihan';const _v=view;view=function(){const p=cur==='pengadaan';mainT.hidden=p;pgR.hidden=!p;document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===cur?'page':'false'));if(p&&window.pgLoad)window.pgLoad();scrollTo(0,0)};
+let cur=location.hash==='#pengadaan'?'pengadaan':'tagihan';const _v=view;view=function(){const p=cur==='pengadaan';document.body.dataset.view=cur;mainT.hidden=p;pgR.hidden=!p;document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===cur?'page':'false'));if(p&&window.pgLoad)window.pgLoad();scrollTo(0,0)};
 document.querySelectorAll('.vnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cur=a.dataset.view;try{history.replaceState(null,'','#'+cur)}catch(_){}view()}));
 const tq=document.getElementById('q'),pq=$('q'),PH0=tq?tq.placeholder:'',PH1='Cari item BOQ, paket, no. PROC, rekanan, pemenang…';if(tq){tq.addEventListener('input',()=>{if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}});tq.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur==='pengadaan'){e.preventDefault();$('reg').scrollIntoView({behavior:'smooth'})}});pq.addEventListener('input',()=>{if(tq.value!==pq.value){tq.value=pq.value;tq.dispatchEvent(new Event('input'))}});const _w=view;view=function(){_w();tq.placeholder=cur==='pengadaan'?PH1:PH0;tq.setAttribute('aria-label',cur==='pengadaan'?'Cari pengadaan':'Cari tagihan');if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}}}
 addEventListener('hashchange',()=>{cur=location.hash==='#pengadaan'?'pengadaan':'tagihan';view()});view()}
@@ -1421,6 +1444,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.
     o.innerHTML='<p style="margin-top:12px">Siap: '+tg.length+' tagihan, '+pk.length+' paket pengadaan, '+(boq.items||[]).length+' item BOQ.</p><div class="r"><a class="pri" download="data.enc.json" href="'+url+'">Unduh data.enc.json</a><button id="ghx_cp" type="button">Salin isi</button><a href="https://github.com/kmubap/scm/upload/main" target="_blank" rel="noopener">Buka unggah GitHub</a></div><p style="margin-top:10px">Lalu seret data.enc.json ke halaman unggah GitHub dan klik Commit changes; GitHub Pages ikut terbarui dalam 1–2 menit.</p><p style="margin-top:10px">Kalau unduhan tidak jalan, salin isi di bawah ke file baru bernama data.enc.json.</p><textarea readonly></textarea>';
     const ta=o.querySelector('textarea');ta.value=txt;o.querySelector('#ghx_cp').onclick=()=>{ta.select();try{navigator.clipboard.writeText(txt)}catch(_){document.execCommand('copy')}}}
    catch(x){o.innerHTML='<p>Gagal membuat file: '+String(x&&x.message||x).replace(/</g,'&lt;')+'</p>'}}})})();
+
+/* ===== Peringatan masa pelaksanaan / masa berlaku kontrak berakhir ≤ H-7 ===== */
+{const hr=document.querySelector('header .hr');if(hr&&!document.getElementById('pg_kxw'))hr.insertAdjacentHTML('afterbegin','<div class="nw" id="pg_kxw"><button class="jtc ok" id="pg_kxb" type="button" aria-expanded="false" aria-controls="pg_kxp"><svg viewBox="0 0 24 24" class="s"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg><div><b id="pg_kxn">0 kontrak</b><small id="pg_kxv">berakhir ≤ 7 hari</small></div></button><div class="np" id="pg_kxp" hidden><div class="nph"><b>Kontrak Akan Berakhir (≤ H-7)</b><small id="pg_kxs"></small></div><ul class="npl" id="pg_kxl"></ul></div></div>');
+ const ov=document.querySelector('#pg_root section.ov');if(ov&&!document.getElementById('pg_kxa'))ov.insertAdjacentHTML('beforebegin','<div id="pg_kxa" class="kxa" hidden></div>');
+ document.body.dataset.view=location.hash==='#pengadaan'?'pengadaan':'tagihan';
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pg_kxb,#pg_kxa .kxo');const p=document.getElementById('pg_kxp');if(!p)return;if(b){const on=p.hidden;p.hidden=!on;document.getElementById('pg_kxb').setAttribute('aria-expanded',String(on));e.stopPropagation();return}if(!e.target.closest('#pg_kxp')||e.target.closest('[data-pk]')){p.hidden=true;document.getElementById('pg_kxb').setAttribute('aria-expanded','false')}},true);}
+
 
 </script>
 </body>
