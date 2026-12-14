@@ -16,6 +16,7 @@
   var of=window.fetch.bind(window);
   window.fetch=function(u){var s=typeof u==='string'?u:(u&&u.url)||'';
     if(/(^|\/)boq\.json(\?|$)/.test(s))return P.then(function(){return new Response(JSON.stringify(DATA.boq),{headers:{'content-type':'application/json'}})});
+    if(/(^|\/)ahsp\.json(\?|$)/.test(s))return P.then(function(){return new Response(JSON.stringify(DATA.ahsp||{}),{headers:{'content-type':'application/json'}})});
     return of.apply(window,arguments)};
   var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
   async function decrypt(code,pkg){
@@ -1085,6 +1086,17 @@ textarea.inp{min-height:70px;resize:vertical}
 #pg_ovl .swk .swkc[hidden]{display:none}
 #pg_ovl .swk input{flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--sb);color:var(--hd)}
 #pg_ovl .swk .swkm{font-size:12px;color:var(--mu);width:100%}
+/* AHSP */
+#pg_ovl details.ahsp{margin:12px 0 4px;border:1px solid var(--bd);border-radius:12px;background:var(--sb)}
+#pg_ovl details.ahsp>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:11px 14px;font-weight:700;color:var(--hd);font-size:13px}
+#pg_ovl details.ahsp>summary::before{content:"▸";color:var(--mu);transition:transform .15s}
+#pg_ovl details.ahsp[open]>summary::before{transform:rotate(90deg)}
+#pg_ovl details.ahsp>summary small{color:var(--mu);font-weight:500;font-size:12px}
+#pg_ovl details.ahsp .bqw{margin:0 10px 10px}
+#pg_ovl table.ah td small{display:block;color:var(--mu);font-size:11px}
+#pg_ovl table.ah tr.gh td{font-weight:700;color:var(--hd);background:color-mix(in srgb,var(--pr) 8%,transparent)}
+#pg_ovl table.ah tr.tt td{font-weight:800;color:var(--hd);border-top:2px solid var(--bd2)}
+#pg_ovl details.ahsp .bqs{margin:0 14px 12px}
 
 </style>
 <script>
@@ -1123,7 +1135,9 @@ const pIsKon=p=>!!(p.no_kontrak||(p.tahap&&p.tahap.kontrak)||p.status_pemenang==
 const pEff=p=>pKon(p)?pPagu(p)-pKon(p):null;
 function pLvl(p){const t=p.tahap||{};let n=0;STG.forEach(([k],i)=>{if(t[k])n=i+1});if(pOff(p).length)n=Math.max(n,4);if(p.pemenang)n=Math.max(n,p.status_pemenang==='Ditetapkan'?NK-1:6);if(pIsKon(p))n=NK;return n}
 function pSt(p){if(p._swk)return['Swakelola','s4'];const n=pLvl(p);if(n===NK)return['Kontrak','s4'];if(n===NK-1)return['Pemenang ditetapkan','s3'];if(p.pemenang)return['Usulan pemenang','s3'];if(n>=4)return[STG[n-1][1],'s2'];if(n>0)return[STG[n-1][1],'s1'];return['Belum mulai','s0']}
-let SW={},RAW=[];const SWH='f4a35bd02cb7851fc245b8e2cb8f011a1c666f0bfe2dc6a46f2064983eaea185';
+let SW={},RAW=[],AH=null;
+function ahspH(x){if(!AH)return'<p class="dsec">AHSP budget RBP</p><p class="empty">Memuat AHSP…</p>';const L=(AH[x.no]||[]).filter(r=>+r[5]);if(!L.length)return'';const G=[['U','Upah'],['M','Material'],['A','Alat'],['S','Subkontraktor']],tot=L.reduce((a,r)=>a+(+r[5]||0),0),hs=x.q?x.T/x.q:0,df=Math.abs(tot-hs)>Math.max(2,hs*1e-3);
+ return'<details class="ahsp"><summary><span>AHSP budget RBP</span><small>'+L.length+' komponen · harga satuan '+rp(tot)+' / '+esc(x.s||'sat')+'</small></summary><div class="bqw"><table class="bq ah"><thead><tr><th class="l">Uraian</th><th>Sat</th><th>Koef</th><th>Harga satuan</th><th>Jumlah</th></tr></thead><tbody>'+G.map(([k,l])=>{const R=L.filter(r=>r[0]===k);if(!R.length)return'';const st=R.reduce((a,r)=>a+(+r[5]||0),0);return'<tr class="gh"><td class="l" colspan="4">'+l+'</td><td>'+fv(Math.round(st))+'</td></tr>'+R.map(r=>'<tr><td class="l">'+esc(r[1])+(r[6]?'<small>'+esc(r[6])+'</small>':'')+'</td><td>'+esc(r[2])+'</td><td>'+(r[3]==null||r[3]===''?'':fv(r[3]))+'</td><td>'+(r[4]==null||r[4]===''?'':fv(Math.round(+r[4])))+'</td><td>'+fv(Math.round(+r[5]||0))+'</td></tr>').join('')}).join('')+'<tr class="tt"><td class="l" colspan="4">Harga satuan (A+B+C+D)</td><td>'+fv(Math.round(tot))+'</td></tr></tbody></table></div>'+(df?'<p class="bqs">Catatan: jumlah AHSP berbeda dengan harga satuan budget di REKAP BL ('+rp(hs)+' / '+esc(x.s||'sat')+'); rincian lengkapnya ada di sheet analisa RBP.</p>':'')+'</details>'}const SWH='f4a35bd02cb7851fc245b8e2cb8f011a1c666f0bfe2dc6a46f2064983eaea185';
 function buildPK(){const V=Object.keys(SW).map(no=>{const x=IT.find(i=>i.no===no);if(!x)return null;return{_id:'swk-'+no,_swk:true,nama:'Swakelola',pemenang:'Swakelola',status_pemenang:'Kontrak',nilai_kontrak:x.T,items:[{no,pagu:x.T,kontrak:x.T}],tahap:{kontrak:SW[no].tgl},penawaran:[],catatan:'Item dikerjakan swakelola; realisasi disamakan dengan budget.'}}).filter(Boolean);PK=RAW.concat(V)}
 function index(){BY={};PK.forEach(p=>(p.items||[]).forEach(a=>{(BY[a.no]=BY[a.no]||[]).push({p,a})}));Object.keys(SW).forEach(no=>{if(BY[no])BY[no]=BY[no].filter(r=>r.p._swk)})}
 const L_=x=>BY[x.no]||[];
@@ -1213,6 +1227,7 @@ function sheet(k,keep){
  let h=head(esc(x.no)+' · '+esc(x.bill)+' '+esc(x.billn)+' · '+esc(sl),nm(x));
  h+='<p class="ddesc">'+(x.path?esc(x.path)+'<br>':'')+'Volume <b style="color:var(--hd)">'+fv(x.q)+' '+esc(x.s||'')+'</b>'+'</p>';
  h+='<p class="dsec">Rincian budget RBP</p><div class="dg">'+CK.map(c=>'<div class="ds"><small>'+LBL[c]+'</small><b style="color:'+(x[c]?'var(--hd)':'var(--mu)')+'">'+rp(x[c])+'</b><em>'+(x.T?pct(x[c]/x.T):'')+(x[c]&&x.q?' · '+rp(x[c]/x.q)+'/'+esc(x.s||'sat'):'')+'</em></div>').join('')+'<div class="ds" style="background:var(--prs)"><small>Total budget</small><b>'+rp(x.T)+'</b><em>'+(x.q?rp(x.T/x.q)+' / '+esc(x.s||'sat'):'')+'</em></div></div>';
+ h+=ahspH(x);
  h+='<p class="dsec">Budget digunakan (pagu pengadaan)</p><div class="pg"><div style="flex:1;min-width:200px"><small>Budget digunakan</small><span class="pv">'+rp(pg)+'</span><small>'+(Lp.length?'Jumlah pagu '+Lp.length+' paket pengadaan · '+pct(x.T?pg/x.T:0)+' dari total budget · sisa '+rp(x.T-pg):'Belum ada paket pengadaan yang memakai budget item ini')+'</small></div>'+(e!=null?'<div><small>Efisiensi</small><span class="pv '+(e>=0?'pos':'neg')+'">'+rp(e)+'</span><small>'+pct(paguW(x)?e/paguW(x):0)+'</small></div>':'')+'</div>';
  if(!window.__ghGate&&db&&x.T>0){const sw=SW[x.no];h+='<div class="swk'+(sw?' on':'')+'" id="pg_swk" data-no="'+esc(x.no)+'">'+(sw?'<div><b>Swakelola</b><small>Ditandai '+fd(sw.tgl)+' · realisasi disamakan dengan budget '+rp(x.T)+'</small></div><button type="button" class="btn sm" data-swk="off">Batalkan swakelola</button>':'<div><b>Swakelola?</b><small>Tandai bila item ini dikerjakan sendiri; realisasi akan disamakan dengan budget '+rp(x.T)+'.</small></div><button type="button" class="btn sm" data-swk="on">Tandai swakelola</button>')+'<div class="swkc" hidden><input type="password" placeholder="Kode konfirmasi" aria-label="Kode konfirmasi"><button type="button" class="btn sm pri" data-swk="ok">Konfirmasi</button><span class="swkm"></span></div></div>'}
  h+='<p class="dsec">Paket pengadaan yang memakai budget item ini · '+Lp.length+'</p>';
@@ -1259,7 +1274,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closes
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK)closeSheet()}else if(e.key==='Enter'&&e.target.matches('[data-popen],[data-pact],[data-pstage]'))e.target.click()});
 
-let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;BILLS=[...new Set(IT.map(x=>x.bill))];render();
+let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;BILLS=[...new Set(IT.map(x=>x.bill))];render();fetch('ahsp.json').then(r=>r.json()).then(a=>{AH=a;if(view2&&view2.t==='item'&&$('ovl').classList.contains('on'))sheet(view2.k,true)}).catch(()=>{AH={}});
  const timer=setTimeout(()=>{if(!db)$('fresh').textContent=IT.length+' item dari RBP · data pengadaan belum termuat (masuk ke akun Claude untuk melihat dan mengisi).'},10000);
  (async()=>{db=await window.claude?.use?.('db');clearTimeout(timer);
   if(!db){$('fresh').textContent=IT.length+' item dari RBP · data pengadaan hanya tampil untuk pengguna yang masuk ke akun Claude.';return}
@@ -1296,8 +1311,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.
  b.addEventListener('click',()=>{const p=document.createElement('div');p.id='ghx_p';p.innerHTML='<div><h3>Ekspor data untuk GitHub</h3><p>Membuat file <b>data.enc.json</b> berisi data tagihan, pengadaan dan BOQ saat ini, terenkripsi dengan kode akses. Taruh file ini di repositori bersama isi zip, timpa yang lama setiap kali ingin memperbarui data.</p><input id="ghx_c" type="password" placeholder="Kode akses (sama dengan yang diminta di GitHub)"><div class="r"><button class="pri" id="ghx_go" type="button">Buat file</button><button id="ghx_x" type="button">Tutup</button></div><div id="ghx_o"></div></div>';document.body.appendChild(p);
   p.querySelector('#ghx_x').onclick=()=>p.remove();p.addEventListener('click',e=>{if(e.target===p)p.remove()});
   p.querySelector('#ghx_go').onclick=async()=>{const code=p.querySelector('#ghx_c').value,o=p.querySelector('#ghx_o');if(!code){o.innerHTML='<p>Isi kode akses dulu.</p>';return}o.innerHTML='<p>Menyiapkan data…</p>';
-   try{const [tg,pk,boq]=await Promise.all([once('tagihan'),once('pengadaan'),fetch('boq.json').then(r=>r.json())]);
-    const data={tagihan:tg,pengadaan:pk,boq,dibuat:new Date().toISOString()};
+   try{const [tg,pk,boq,ahsp]=await Promise.all([once('tagihan'),once('pengadaan'),fetch('boq.json').then(r=>r.json()),fetch('ahsp.json').then(r=>r.json()).catch(()=>({}))]);
+    const data={tagihan:tg,pengadaan:pk,boq,ahsp,dibuat:new Date().toISOString()};
     const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=250000;
     const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt']);
