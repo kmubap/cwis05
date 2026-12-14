@@ -1236,7 +1236,7 @@ function table(){
  const sf={no:null,bud:(a,b)=>b.T-a.T,tgt:(a,b)=>(a.tgt||'9').localeCompare(b.tgt||'9')||b.T-a.T,eff:(a,b)=>(eff(b)??-1e18)-(eff(a)??-1e18)}[so];
  $('fchip').innerHTML=stF!=null?'<span class="chip">Tahap: '+(stF===0?'Belum mulai':'sudah mencapai '+STG[stF-1][1])+'<button type="button" id="pg_chipX" aria-label="Hapus filter">×</button></span>':'';
  const rowH=x=>{const[l,c]=stLbl(x),o=offers(x),lo=lowest(x),e=eff(x),d=D(x),n=lvl(x),z=!x.T;
-  return'<tr class="row'+(lateStart(x)?' lt':'')+'" data-popen="'+esc(x.id)+'" tabindex="0"><td class="no">'+esc(x.no)+'</td><td class="it"><span class="nm">'+esc(nm(x))+'</span>'+(x.path?'<span class="m">'+esc(x.path)+'</span>':'')+(L_(x).length?'<span class="m" style="color:var(--pr)">'+L_(x).map(r=>esc((r.p.no_proc?r.p.no_proc+' · ':'')+r.p.nama)).join('; ')+'</span>':'')+(lateStart(x)?'<span class="tag bad">LEWAT TARGET '+(-days(x.tgt))+' HARI</span>':'')+'</td>'
+  return'<tr class="row'+(lateStart(x)?' lt':'')+'" data-popen="'+esc(x.id)+'" tabindex="0"><td class="no">'+esc(x.no)+'</td><td class="it"><span class="nm">'+esc(nm(x))+'</span>'+'</td>'
   +'<td class="hm">'+esc(x.s||'')+'</td><td class="n hm">'+fv(x.q)+'</td>'
   +'<td class="n'+(z?' z':'')+'" title="'+esc(rp(x.T))+'"><b style="color:var(--hd)">'+rpS(x.T)+'</b></td>'
   +'<td class="n'+(z?' z':'')+'" title="'+esc(rp(pagu(x)))+'">'+(hasPk(x)?'<b style="color:var(--wr)">'+rpS(pagu(x))+'</b><span class="m">'+L_(x).length+' paket</span>':'<span class="z">–</span>')+'</td>'
