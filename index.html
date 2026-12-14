@@ -1144,6 +1144,11 @@ textarea.inp{min-height:70px;resize:vertical}
 #pg_root .pg_two>.card:first-child #pg_plc{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
 #pg_root .pg_two #pg_plc .plw{max-height:none;flex:1 1 0;min-height:0;overflow:auto}
 @media (max-width:980px){#pg_root .pg_two>.card:first-child{height:auto;min-height:0}#pg_root .pg_two #pg_plc .plw{flex:none;max-height:520px}}
+#pg_tbl thead th.srt{cursor:pointer;user-select:none}
+#pg_tbl thead th.srt:hover{color:var(--hd)}
+#pg_tbl thead th[aria-sort=ascending]::after{content:" ▲";font-size:9px}
+#pg_tbl thead th[aria-sort=descending]::after{content:" ▼";font-size:9px}
+#pg_tbl thead th[aria-sort=ascending],#pg_tbl thead th[aria-sort=descending]{color:var(--pr,#8b93ff)}
 
 </style>
 <script>
@@ -1264,11 +1269,18 @@ function render(){
  table();
  if(view2&&$('ovl').classList.contains('on')){if(view2.t==='paket')pSheet(view2.k,view2.from,true);else if(view2.t==='plist')pList(true);else sheet(view2.k,true)}
 }
+let HS=null;
+const noCmp=(a,b)=>{const A=String(a.no).split('.'),B=String(b.no).split('.');for(let i=0;i<Math.max(A.length,B.length);i++){const x=A[i],y=B[i];if(x==null)return -1;if(y==null)return 1;const nx=+x,ny=+y;if(!isNaN(nx)&&!isNaN(ny)){if(nx!==ny)return nx-ny}else{const c=x.localeCompare(y);if(c)return c}}return 0};
+const HK=[x=>null,x=>nm(x)||'',x=>x.s||null,x=>x.q??null,x=>x.K||null,x=>x.T||null,x=>hasPk(x)?pagu(x):null,x=>hasPk(x)?x.T-pagu(x):null,x=>offers(x).length||null,x=>x.T?lvl(x):null,x=>kontrak(x)||null,x=>eff(x)];
+document.addEventListener('click',e=>{const th=e.target.closest&&e.target.closest('#pg_tbl thead th');if(!th)return;const i=[...th.parentNode.children].indexOf(th),d0=i===0?-1:i<3?1:-1;if(!HS||HS.k!==i)HS={k:i,d:d0};else if(HS.d===d0&&i!==0)HS={k:i,d:-d0};else HS=null;const fs=$('fSort');if(fs&&HS)fs.value='no';table()});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='pg_fSort')HS=null},true);
 function tabOk(x){if(!tab)return true;if(tab==='late')return lateStart(x);return x.T>0&&cat(x)===tab}
 function table(){
  const q=$('q').value.trim().toLowerCase(),g=$('fGrp').value,m=$('fMet').value,so=$('fSort').value;
  let R=IT.filter(x=>tabOk(x)&&(!g||x.bill===g)&&(m!=='act'||act(x))&&(m!=='nz'||x.T>0)&&(stF==null||(x.T>0&&(stF===0?lvl(x)===0:lvl(x)>=stF)))&&(!q||[x.no,x.u,x.path,x.billn,D(x).pemenang,...L_(x).map(r=>r.p.nama+' '+(r.p.no_proc||'')+' '+(r.p.pemenang||'')+' '+(r.p.no_kontrak||'')+' '+(r.p.penawaran||[]).map(o=>o.rekanan).join(' ')),...offers(x).map(o=>o.rekanan)].join(' ').toLowerCase().includes(q)));
- const sf={no:null,bud:(a,b)=>b.T-a.T,tgt:(a,b)=>(a.tgt||'9').localeCompare(b.tgt||'9')||b.T-a.T,eff:(a,b)=>(eff(b)??-1e18)-(eff(a)??-1e18)}[so];
+ let sf={no:null,bud:(a,b)=>b.T-a.T,tgt:(a,b)=>(a.tgt||'9').localeCompare(b.tgt||'9')||b.T-a.T,eff:(a,b)=>(eff(b)??-1e18)-(eff(a)??-1e18)}[so];
+ if(HS&&HS.k===0){const d=HS.d;sf=(a,b)=>noCmp(a,b)*d}else if(HS){const f=HK[HS.k],d=HS.d;sf=(a,b)=>{const va=f(a),vb=f(b);if(va==null&&vb==null)return noCmp(a,b);if(va==null)return 1;if(vb==null)return -1;const c=typeof va==='string'?va.localeCompare(vb,'id',{numeric:true}):va-vb;return(c||noCmp(a,b)*d)*d}}
+ document.querySelectorAll('#pg_tbl thead th').forEach((th,i)=>{th.classList.add('srt');th.setAttribute('aria-sort',HS&&HS.k===i?(HS.d>0?'ascending':'descending'):'none');th.title='Klik untuk mengurutkan'});
  $('fchip').innerHTML=stF!=null?'<span class="chip">Tahap: '+(stF===0?'Belum mulai':'sudah mencapai '+STG[stF-1][1])+'<button type="button" id="pg_chipX" aria-label="Hapus filter">×</button></span>':'';
  const rowH=x=>{const[l,c]=stLbl(x),o=offers(x),lo=lowest(x),e=eff(x),d=D(x),n=lvl(x),z=!x.T;
   return'<tr class="row'+(lateStart(x)?' lt':'')+'" data-popen="'+esc(x.id)+'" tabindex="0"><td class="no">'+esc(x.no)+'</td><td class="it"><span class="nm">'+esc(nm(x))+'</span>'+'</td>'
