@@ -1373,6 +1373,12 @@ body[data-view=eva] #pg_kxw{display:none!important}
 #ev_root table.ev_cm th{white-space:normal;vertical-align:bottom;min-width:84px}
 #ev_root table.ev_cm td.u{min-width:180px}
 #ev_root table.ev_tr td small{color:var(--mu);font-size:10.5px}
+#ev_root table.ev_rk thead th{white-space:normal;vertical-align:bottom}
+#ev_root table.ev_rk thead th.g{text-align:center;border-left:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+#ev_root table.ev_rk thead tr:nth-child(2) th{font-size:10px;min-width:62px}
+#ev_root table.ev_rk td.sd{font-weight:700;color:var(--hd)}
+#ev_root table.ev_rk td.u{min-width:200px}
+#ev_root #ev_rek{overflow-x:auto}
 
 </style>
 <script>
@@ -1755,7 +1761,7 @@ function mount(){
  <section class="card"><div class="ch"><div><h2><span class="hic">${ic('chart')}</span>Kurva S Progres Fisik</h2><p id="ev_ks">Rencana vs realisasi intern & extern (diakui Owner)</p></div><div class="ev_seg" id="ev_crv"><button type="button" data-crv="12" aria-pressed="true">12 bulan</button><button type="button" data-crv="all" aria-pressed="false">Seluruh durasi</button></div></div><div id="ev_curve" class="ev_curve"></div></section>
  <section class="card"><div class="ch"><div><h2><span class="hic">${ic('gauge')}</span>Indikator Kinerja</h2><p>CPI = BCWP/ACWP · SPI = BCWP/BCWS</p></div></div><div id="ev_gauge"></div></section>
 </div>
-<section class="card"><div class="ch"><div><h2><span class="hic">${ic('layers')}</span>Rekap Biaya per Elemen</h2><p id="ev_rks">Dalam juta rupiah · s.d. periode laporan</p></div></div><div class="bqw" id="ev_rek"></div></section>
+<section class="card"><div class="ch"><div><h2><span class="hic">${ic('layers')}</span>Rekap EVA</h2><p id="ev_rks">Dalam juta rupiah · s.d. periode laporan</p></div></div><div class="bqw" id="ev_rek"></div></section>
 <section class="card"><div class="ch"><div><h2><span class="hic">${ic('link')}</span>Komitmen Kontrak & Tagihan Rekanan</h2><p id="ev_cms">Nilai kontrak rekanan (Monitoring Pengadaan) dan tagihan (Monitoring Tagihan) dibanding biaya aktual EVA · juta rupiah</p></div></div><div class="minis" id="ev_cmk"></div><div class="bqw" id="ev_cmt" style="margin-top:12px"></div></section>
 <section class="card" id="ev_reg"><div class="ch"><div><h2><span class="hic">${ic('list')}</span>Kinerja per Item Pekerjaan</h2><p>Budget RBP, earned value, biaya aktual, kontrak & tagihan rekanan per item BOQ · klik baris untuk rincian sampai level kontrak dan tagihan · juta rupiah</p></div></div>
  <div class="tabs" id="ev_tabs" role="tablist"></div>
@@ -1879,8 +1885,8 @@ function rekap(){
  const R=P().rekap||[];const sel=R.filter(r=>['B','C','D','E'].includes(r.sec)&&!r.pct&&!/^\d\.\d+$/.test(r.k));
  const rows=R.filter(r=>!r.pct&&r.k!=='A');
  const tr=r=>{const top=/^[B-F]$/.test(r.k)||/^KONTRIBUSI|^Subtotal/.test(r.u),cv=r.dev[2],cpi=r.acwp[2]?r.bcwp[2]/r.acwp[2]:null,sr=r.rbp?r.acwp[2]/r.rbp:null;
-  return'<tr class="'+(top?'ft':'')+'"><td class="l">'+esc(/^0\.\d+$/.test(r.k)?'':r.k)+'</td><td class="l u">'+esc(r.u)+'</td><td>'+jt(r.rbp)+'</td><td class="b">'+jt(r.bcws[2])+'</td><td>'+jt(r.bcwp[2])+'</td><td>'+jt(r.acwp[2])+'</td><td class="b '+(cv>0.5?'lo':cv<-0.5?'hi2':'')+'">'+jt(cv)+'</td><td>'+(r.sec==='C'&&cpi!=null?ix(cpi):'–')+'</td><td class="b">'+jt(r.eac)+'</td><td class="'+(r.vac>0.5?'lo':r.vac<-0.5?'hi2':'')+'">'+jt(r.vac)+'</td><td>'+(r.sec==='C'&&!/^KONTRIBUSI/.test(r.u)?'<div class="ev_sb" title="Realisasi s.d. ini / RBP"><i style="width:'+Math.min(100,(sr||0)*100)+'%"'+(sr>1?' class="ov"':'')+'></i></div><small>'+(sr!=null?pc(sr,1):'–')+'</small>':'')+'</td></tr>'};
- $('rek').innerHTML='<table class="bq ev_rk"><thead><tr><th class="l">No</th><th class="l">Uraian</th><th>RBP</th><th class="b">BCWS</th><th>BCWP</th><th>ACWP</th><th class="b">CV (BCWP−ACWP)</th><th>CPI</th><th class="b">EAC</th><th>VAC (RBP−EAC)</th><th>Serapan</th></tr></thead><tbody>'+rows.map(tr).join('')+'</tbody></table>';
+  return'<tr class="'+(top?'ft':'')+'"><td class="l">'+esc(/^0\.\d+$/.test(r.k)?'':r.k)+'</td><td class="l u">'+esc(r.u)+'</td><td>'+jt(r.rbp)+'</td>'+['bcws','bcwp','acwp'].map(k=>'<td class="b">'+jt(r[k][0])+'</td><td>'+jt(r[k][1])+'</td><td class="sd">'+jt(r[k][2])+'</td>').join('')+'<td class="b '+(cv>0.5?'lo':cv<-0.5?'hi2':'')+'">'+jt(cv)+'</td><td>'+(r.sec==='C'&&cpi!=null?ix(cpi):'–')+'</td><td class="b">'+jt(r.eac)+'</td><td class="'+(r.vac>0.5?'lo':r.vac<-0.5?'hi2':'')+'">'+jt(r.vac)+'</td><td>'+(r.sec==='C'&&!/^KONTRIBUSI/.test(r.u)?'<div class="ev_sb" title="Realisasi s.d. ini / RBP"><i style="width:'+Math.min(100,(sr||0)*100)+'%"'+(sr>1?' class="ov"':'')+'></i></div><small>'+(sr!=null?pc(sr,1):'–')+'</small>':'')+'</td></tr>'};
+ $('rek').innerHTML='<table class="bq ev_rk"><thead><tr><th class="l" rowspan="2">No</th><th class="l" rowspan="2">Uraian</th><th rowspan="2">RBP</th><th class="g" colspan="3">BCWS · rencana</th><th class="g" colspan="3">BCWP · earned value</th><th class="g" colspan="3">ACWP · biaya aktual</th><th class="b" rowspan="2">CV s.d. ini (BCWP−ACWP)</th><th rowspan="2">CPI</th><th class="b" rowspan="2">EAC</th><th rowspan="2">VAC (RBP−EAC)</th><th rowspan="2">Serapan</th></tr><tr>'+['','',''].map(()=>'<th class="b">s.d. bulan lalu</th><th>Bulan ini</th><th>s.d. bulan ini</th>').join('')+'</tr></thead><tbody>'+rows.map(tr).join('')+'</tbody></table>';
  $('rks').textContent='Dalam juta rupiah · s.d. '+P().label+' · BCWS/BCWP pendapatan = nilai kontrak Owner, baris biaya = RBP'+(P().derived?' · EAC tidak tersedia untuk periode ringkasan':'');
 }
 function commit(){
