@@ -1115,6 +1115,7 @@ textarea.inp{min-height:70px;resize:vertical}
 #pg_ovl .kh li em{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
 #pg_ovl .kh li em small{display:block;font-size:11px;font-weight:600}#pg_ovl .kh li em small.neg{color:var(--bad)}#pg_ovl .kh li em small.pos{color:var(--ok)}
 #pg_ovl .kh li .kk{grid-column:1/-1;font-size:11.5px;color:var(--mu)}#pg_ovl .kh li .btn{grid-column:1/-1;justify-self:start;margin-top:4px}
+#pg_ovl .upl{display:flex;align-items:center;gap:8px;margin-top:8px}#pg_ovl .upl .btn{cursor:pointer}#pg_ovl .upl .um{font-size:11.5px;color:var(--mu)}
 
 </style>
 <script>
@@ -1135,7 +1136,7 @@ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate
 const days=s=>{const d=pd(s);return d?Math.round((d-today)/864e5):null};
 const STG=[['rup','RUP / Rencana'],['dok','Dokumen Pemilihan'],['spph','SPPH / Undangan'],['pnw','Penawaran Masuk'],['eval','Evaluasi Penawaran'],['nego','Klarifikasi & Negosiasi'],['setuju','Persetujuan Penunjukan'],['tetap','Penetapan Pemenang'],['kontrak','Kontrak']],NK=STG.length;
 const CK=['U','M','A','S'],COL={U:'var(--c5)',M:'var(--c1)',A:'var(--c2)',S:'var(--c4)'},LBL={U:'Upah',M:'Material',A:'Alat',S:'Subkontraktor'};
-let IT=[],BILLS=[],db=null,openK=null,tab='',stF=null;
+let UPOK=false,ASX=null,IT=[],BILLS=[],db=null,openK=null,tab='',stF=null;
 const num=v=>{v=String(v??'').trim().replace(/\s|Rp/gi,'');if(!v)return 0;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return +v||0};
 const ival=v=>v==null||v===''?'':String(v).replace('.',',');
 
@@ -1280,10 +1281,10 @@ function pSheet(id,from,keep){
  const dk=Array.isArray(p.dokumen)?p.dokumen:[];
  const dS=f=>{if(f.tahap&&STG.some(([k])=>k===f.tahap))return f.tahap;const z=(f.nama||'')+' '+(f.nomor||'');return /PTAP|Penunjukan Pemenang/i.test(z)?'tetap':/SPEN|REKP|Persetujuan/i.test(z)?'setuju':/\/SP-|\/SPK-|\/SPB-|kontrak/i.test(z)?'kontrak':/DPEN|SLIST|evaluasi/i.test(z)?'eval':/KLANEG|negosiasi/i.test(z)?'nego':/SPPH|undangan/i.test(z)?'spph':/DTEN|dokumen pemilihan/i.test(z)?'dok':/\bRUP\b/.test(z)?'rup':/penawaran|proposal|\bSPH\b|quotation/i.test(z)?'pnw':(STG[Math.max(0,n-1)]||STG[0])[0]};
  const DB={};dk.forEach(f=>{(DB[dS(f)]=DB[dS(f)]||[]).push(f)});
- const dRow=f=>{const u=typeof f.url==='string'&&f.url.startsWith('https://')?f.url:'';return'<div class="vd"><span>'+esc(f.nama)+'<small>'+esc([f.nomor,f.tgl?fd(f.tgl):''].filter(Boolean).join(' · '))+'</small></span>'+(u?'<a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener">Buka PDF</a>':'')+'</div>'};
+ const dRow=f=>{const u=typeof f.url==='string'&&(f.url.startsWith('https://')||f.url.startsWith('/_blob/'))?f.url:'';return'<div class="vd"><span>'+esc(f.nama)+'<small>'+esc([f.nomor,f.tgl?fd(f.tgl):''].filter(Boolean).join(' · '))+'</small></span>'+(u?'<a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener">Buka PDF</a>':'')+'</div>'};
  const KH=khList(p),khH=KH.length?'<div class="kh"><p class="khT">Riwayat kontrak</p><ol>'+KH.map((k,j)=>{const u=typeof k.url==='string'&&k.url.startsWith('https://')?k.url:'',pk=KH.slice(0,j).reverse().find(z=>(z.grup||'')===(k.grup||'')),pv=pk?pk.nilai:null,dl=pv!=null&&k.nilai!=null?k.nilai-pv:null;return'<li class="'+(j===KH.length-1?'last':'')+'"><b>'+esc(k.jenis||(j?'Addendum '+j:'Kontrak awal'))+(k.grup?' · '+esc(k.grup):'')+'</b><span>'+esc([k.nomor,k.tgl?fd(k.tgl):''].filter(Boolean).join(' · '))+'</span><em>'+(k.nilai!=null?rp(k.nilai):'–')+(dl?'<small class="'+(dl>0?'neg':'pos')+'">'+(dl>0?'+':'−')+rpS(Math.abs(dl))+'</small>':'')+'</em>'+(k.ket?'<small class="kk">'+esc(k.ket)+'</small>':'')+(u?'<a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener">Buka PDF</a>':'')+'</li>'}).join('')+'</ol></div>':'';
  
-h+='<p class="dsec">Tahapan tender &amp; dokumen · '+dk.length+' dokumen</p><ol class="vt">'+STG.map(([key,l],i)=>{const KX=key==='kontrak'?khH:'',D=(DB[key]||[]).slice().sort((x,y)=>String(x.tgl||'').localeCompare(String(y.tgl||''))),st=i<n?(i===n-1?'on cur':'on'):'';return'<li class="'+st+'"><details'+(KX?' open':D.length?'':' class="nd"')+'><summary><i>'+(i+1)+'</i><b>'+l+'</b><span class="vm">'+(t[key]?fd(t[key]):(i<n?'selesai':'–'))+'</span><span class="vc'+(D.length||KX?'':' z')+'">'+(KX?KH.length+' kontrak'+(D.length?' · ':''):'')+(D.length?D.length+' dokumen':KX?'':'tidak ada dokumen')+'</span></summary>'+(D.length||KX?'<div class="vb">'+KX+D.map(dRow).join('')+'</div>':'<div class="vb"><p class="empty" style="margin:0">Belum ada dokumen untuk tahap ini.</p></div>')+'</details></li>'}).join('')+'</ol>';
+h+='<p class="dsec">Tahapan tender &amp; dokumen · '+dk.length+' dokumen</p><ol class="vt">'+STG.map(([key,l],i)=>{const KX=key==='kontrak'?khH:'',D=(DB[key]||[]).slice().sort((x,y)=>String(x.tgl||'').localeCompare(String(y.tgl||''))),st=i<n?(i===n-1?'on cur':'on'):'';return'<li class="'+st+'"><details'+(KX?' open':D.length?'':' class="nd"')+'><summary><i>'+(i+1)+'</i><b>'+l+'</b><span class="vm">'+(t[key]?fd(t[key]):(i<n?'selesai':'–'))+'</span><span class="vc'+(D.length||KX?'':' z')+'">'+(KX?KH.length+' kontrak'+(D.length?' · ':''):'')+(D.length?D.length+' dokumen':KX?'':'tidak ada dokumen')+'</span></summary>'+(D.length||KX?'<div class="vb">'+KX+D.map(dRow).join('')+'</div>':'<div class="vb"><p class="empty" style="margin:0">Belum ada dokumen untuk tahap ini.</p>'+(UPOK&&!p._swk?'<div class="upl" data-upk="'+esc(p._id)+'" data-ust="'+key+'"><label class="btn sm"><input type="file" accept="application/pdf,image/*" hidden>Unggah file</label><span class="um"></span></div>':'')+'</div>')+'</details></li>'}).join('')+'</ol>';
  h+='<p class="dsec">Evaluasi penawaran · '+O.length+'</p>';
  if(O.length){const mxV=Math.max(pg,...O.map(o=>+o.nilai))||1;
   h+='<div class="bqw" style="margin-bottom:10px"><table class="bq offt"><thead><tr><th class="l">#</th><th class="l">Rekanan</th><th>Jumlah penawaran</th><th>vs budget digunakan</th><th>vs terendah</th></tr></thead><tbody><tr><td class="l"></td><td class="l" style="color:var(--wr);font-weight:700">Pagu (Budget Digunakan)</td><td>'+fv(Math.round(pg))+'</td><td></td><td></td></tr>'+O.map((o,i)=>{const df=pg-o.nilai;return'<tr><td class="l">'+(i+1)+'</td><td class="l u">'+esc(o.rekanan)+(o.ket?'<span style="display:block;color:var(--mu);font-size:11px">'+esc(o.ket)+'</span>':'')+'</td><td class="'+(i?'':'lo')+'">'+fv(Math.round(o.nilai))+'</td><td class="'+(df>=0?'lo':'hi2')+'">'+(df>0?'−':df<0?'+':'')+fv(Math.round(Math.abs(df)))+' ('+pct(pg?Math.abs(df)/pg:0)+')</td><td>'+(i?'+'+fv(Math.round(o.nilai-lo.nilai)):'terendah')+'</td></tr>'}).join('')+'</tbody></table></div>';
@@ -1314,10 +1315,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK)closeSheet
 
 let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;BILLS=[...new Set(IT.map(x=>x.bill))];render();fetch('ahsp.json').then(r=>r.json()).then(a=>{AH=a;if(view2&&view2.t==='item'&&$('ovl').classList.contains('on'))sheet(view2.k,true)}).catch(()=>{AH={}});
  const timer=setTimeout(()=>{if(!db)$('fresh').textContent=IT.length+' item dari RBP · data pengadaan belum termuat (masuk ke akun Claude untuk melihat dan mengisi).'},10000);
- (async()=>{db=await window.claude?.use?.('db');clearTimeout(timer);
+ (async()=>{db=await window.claude?.use?.('db');clearTimeout(timer);if(db&&!window.__ghGate){window.claude.use('assets').then(a=>{ASX=a;UPOK=!!a;if(UPOK&&view2&&view2.t==='paket')pSheet(view2.k,view2.from,true)}).catch(()=>{})}
   if(!db){$('fresh').textContent=IT.length+' item dari RBP · data pengadaan hanya tampil untuk pengguna yang masuk ke akun Claude.';return}
   db.collection('tagihan').onSnapshot(s=>{const M={};RZ={};s.docs.forEach(d=>{const r=d.data();const k=konK(r.no_kontrak);if(k)RZ[k]=(RZ[k]||0)+(+r.dpp||0);if(k&&r.rekanan&&!M[k])M[k]=r.rekanan});KON=M;render()},()=>{});
-  db.collection('pengadaan').onSnapshot(s=>{SW={};s.docs.forEach(d=>{const v=d.data();if(v&&v.swakelola&&v.no)SW[v.no]={tgl:v.tgl}});RAW=s.docs.map(d=>({...d.data(),_id:d.id})).filter(p=>Array.isArray(p.items));buildPK();index();render()},()=>{$('fresh').textContent='Data pengadaan tidak bisa dimuat.'})})();
+  db.collection('pengadaan').onSnapshot(s=>{SW={};s.docs.forEach(d=>{const v=d.data();if(v&&v.swakelola&&v.no)SW[v.no]={tgl:v.tgl}});RAW=s.docs.map(d=>({...d.data(),_id:d.id})).filter(p=>Array.isArray(p.items));buildPK();index();render();try{if(view2&&view2.t==='paket'&&$('ovl').classList.contains('on'))pSheet(view2.k,view2.from,true)}catch(_){}},()=>{$('fresh').textContent='Data pengadaan tidak bisa dimuat.'})})();
 }).catch(()=>{$('fresh').textContent='Data item tidak bisa dimuat.'});
 };
 
@@ -1336,6 +1337,8 @@ async function swkClick(b){const box=b.closest('#pg_swk'),c=box.querySelector('.
  m.textContent='Menyimpan…';
  try{if(on)await db.doc(path).set({swakelola:true,no,tgl:iso(today),ditandai:new Date().toISOString()});else await db.doc(path).delete();SW=N;buildPK();index();render();const x=IT.find(i=>i.no===no);if(x)sheet(x.id,true)}
  catch(err){m.textContent='Gagal menyimpan: '+(err&&err.message||err)}}
+document.addEventListener('change',async e=>{const inp=e.target;if(!(inp&&inp.type==='file'&&inp.closest))return;const box=inp.closest('.upl');if(!box)return;const f=inp.files&&inp.files[0];if(!f)return;const m=box.querySelector('.um'),id=box.dataset.upk,st=box.dataset.ust,raw=RAW.find(q=>q._id===id);if(!raw||!ASX||!db){m.textContent='Unggah tidak tersedia.';return}
+ m.textContent='Mengunggah '+f.name+'…';try{const r=await ASX.upload(f);const nm=f.name.replace(/\.[^.]+$/,'');const dk=(Array.isArray(raw.dokumen)?raw.dokumen:[]).concat([{nama:nm,tahap:st,tgl:iso(today),url:'/_blob/'+r.id,asset_id:r.id,file:'Unggahan dashboard: '+f.name,diunggah:new Date().toISOString()}]);await db.doc('pengadaan/'+id).update({dokumen:dk});m.textContent='Tersimpan.'}catch(err){m.textContent='Gagal: '+(err&&err.message||err);inp.value=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#pg_swk .swkc')){e.preventDefault();const b=e.target.closest('#pg_swk').querySelector('[data-swk=ok]');b&&b.click()}});
 }
 
