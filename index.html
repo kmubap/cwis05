@@ -1117,6 +1117,8 @@ textarea.inp{min-height:70px;resize:vertical}
 #pg_ovl .kh li .kk{grid-column:1/-1;font-size:11.5px;color:var(--mu)}#pg_ovl .kh li .btn{grid-column:1/-1;justify-self:start;margin-top:4px}
 #pg_ovl .upl{display:flex;align-items:center;gap:8px;margin-top:8px}#pg_ovl .upl .btn{cursor:pointer}#pg_ovl .upl .um{font-size:11.5px;color:var(--mu)}
 #pg_tb tr.hrow td{background:color-mix(in srgb,var(--sb) 60%,transparent);color:var(--mu);font-size:12px;padding-top:7px;padding-bottom:7px}#pg_tb tr.hrow .nm{font-weight:600;color:var(--hd)}
+#pg_ovl table.pll td small{display:block;color:var(--mu);font-size:11px;font-weight:500;margin-top:2px}#pg_ovl table.pll tr.plr{cursor:pointer}#pg_ovl table.pll tr.plr:hover td{background:color-mix(in srgb,var(--pr) 8%,transparent)}#pg_ovl table.pll td.l{white-space:normal;min-width:220px}#pg_ovl .bqw.plw{max-height:70vh;overflow:auto}#pg_ovl table.pll thead th{position:sticky;top:0;z-index:2;background:var(--sb);box-shadow:inset 0 -1px 0 var(--bd)}
+#pg_ovl table.pll td.l b{color:var(--hd);font-size:12.5px}
 
 </style>
 <script>
@@ -1211,7 +1213,8 @@ function render(){
   ['Sudah Negosiasi',sN.length+' item · '+PR(6)+' paket','<path d="M7 11l3 3 7-7M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0"/>',sN.length?'wr':'','Budget digunakan '+rpS(sum(sN,pagu))+' · klik untuk daftar','',tb?sum(sN,x=>x.T)/tb:0,6],
   ['Sudah Penetapan Pemenang',sT.length+' item · '+PR(NK-1)+' paket','<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>',sT.length?'ok':'','Budget digunakan '+rpS(sum(sT,pagu))+' · nilai pemenang '+rpS(sum(sT,kontrak))+' · klik untuk daftar','',tb?sum(sT,x=>x.T)/tb:0,NK-1],
   ['Sudah Kontrak',sK.length+' item · '+PR(NK)+' paket','<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6"/>',sK.length?'ok':'','Nilai kontrak '+rpS(konK)+' · CAB (efisiensi) '+(sK.length?rpZ(effT)+' ('+pct(pgK?effT/pgK:0)+')':'–')+' · klik untuk daftar','',tb?sum(sK,x=>x.T)/tb:0,NK]];
- $('kpis').innerHTML=K.map(([t,v,ic,c,x,a,b,sg])=>'<div class="mini '+c+(a?' clk2" tabindex="0" data-pact="'+a:sg!=null?' clk2" tabindex="0" data-pstage="'+sg:'')+'"><span class="mv">'+esc(v)+'</span><small><svg viewBox="0 0 24 24" class="s">'+ic+'</svg>'+t+'</small><span class="mx">'+esc(x)+'</span>'+(b?'<div class="mbar"><i style="width:'+Math.min(100,b*100)+'%"></i></div>':'')+'</div>').join('');
+ const PKs=RAW.filter(q=>!q.swakelola);K.splice(1,0,['Jumlah Paket',PKs.length+' paket','<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>','',PR(0)+' paket ber-nomor PROC · '+(PKs.length-PR(0))+' belum ada PROC · klik untuk daftar paket','',0,null]);
+ $('kpis').innerHTML=K.map(([t,v,ic,c,x,a,b,sg])=>'<div class="mini '+c+(t==='Jumlah Paket'?' clk2" tabindex="0" data-plist="1':a?' clk2" tabindex="0" data-pact="'+a:sg!=null?' clk2" tabindex="0" data-pstage="'+sg:'')+'"><span class="mv">'+esc(v)+'</span><small><svg viewBox="0 0 24 24" class="s">'+ic+'</svg>'+t+'</small><span class="mx">'+esc(x)+'</span>'+(b?'<div class="mbar"><i style="width:'+Math.min(100,b*100)+'%"></i></div>':'')+'</div>').join('');
  const L=[...ls].sort((a,b)=>a.tgt.localeCompare(b.tgt)||b.T-a.T),bt=$('ltb');bt.className='jtc '+(L.length?'bad':'ok');$('ltn').textContent=L.length+' lewat target';$('ltv').textContent='Budget '+rpS(sum(L,x=>x.T));$('lts').textContent=L.length?L.length+' item':'';
  $('ltl').innerHTML=L.length?L.slice(0,60).map(x=>'<li style="--c:var(--bad)" data-popen="'+esc(x.id)+'" tabindex="0"><b>'+esc(x.no)+' · '+esc(nm(x))+'</b><small><em>'+(-days(x.tgt))+' hari lewat target</em> · target '+fd(x.tgt)+'</small><small>'+esc(x.bill)+' · '+rpS(x.T)+'</small></li>').join(''):'<li class="empty" style="border-left:1px dashed var(--bd2)">Tidak ada item yang lewat target mulai.</li>';
  const mx=A.length||1;
@@ -1228,7 +1231,7 @@ function render(){
  $('tabs').innerHTML=TB.map(([v,l,n])=>'<button type="button" class="tab" role="tab" data-ptab="'+v+'" aria-selected="'+(tab===v)+'">'+l+'<span class="ct2">'+n+'</span></button>').join('');
  const g=$('fGrp'),gv=g.value;g.innerHTML='<option value="">Semua bill</option>'+BILLS.map(b=>'<option value="'+esc(b)+'">'+esc(b+' · '+IT.find(x=>x.bill===b).billn)+'</option>').join('');g.value=gv;
  table();
- if(view2&&$('ovl').classList.contains('on')){if(view2.t==='paket')pSheet(view2.k,view2.from,true);else sheet(view2.k,true)}
+ if(view2&&$('ovl').classList.contains('on')){if(view2.t==='paket')pSheet(view2.k,view2.from,true);else if(view2.t==='plist')pList(true);else sheet(view2.k,true)}
 }
 function tabOk(x){if(!tab)return true;if(tab==='late')return lateStart(x);return x.T>0&&cat(x)===tab}
 function table(){
@@ -1275,6 +1278,10 @@ function sheet(k,keep){
  h+=Lp.length?'<ul class="kl">'+Lp.map(({p,a})=>{const[l,c]=pSt(p),ef=p.pemenang&&p.nilai_kontrak&&a.kontrak!=null?a.pagu-a.kontrak:null;return'<li tabindex="0" data-pk="'+esc(p._id)+'"><b>'+esc(p.nama)+(p.no_proc?' <span style="color:var(--mu);font-weight:600">· '+esc(p.no_proc)+'</span>':'')+'</b><small><span class="st '+c+'">'+esc(l)+'</span>'+(p.pemenang?' · '+esc(p.pemenang):'')+' · '+(p.items||[]).length+' item BOQ dalam paket</small><div class="kn"><div><span>Pagu dari item ini</span><em>'+esc(rp(a.pagu))+'</em></div><div><span>Penawaran</span><em>'+pOff(p).length+' rekanan</em></div><div><span>Nilai kontrak item ini</span><em>'+(a.kontrak!=null&&p.pemenang?esc(rp(a.kontrak)):'–')+'</em></div><div><span>Efisiensi</span><em class="'+(ef==null?'':ef>=0?'pos':'neg')+'">'+(ef!=null?esc(rp(ef)):'–')+'</em></div></div></li>'}).join('')+'</ul><p class="bqs">Klik paket untuk melihat tahapan tender, penawaran, pemenang dan kontrak.</p>':'<p class="empty">Belum ada paket pengadaan untuk item ini.</p>';
  openOv(h,keep);
 }
+function pList(keep){view2={t:'plist'};openK='plist';const L=RAW.filter(q=>!q.swakelola).map(p0=>{const p=PK.find(q=>q._id===p0._id)||p0,O=pOff(p),aw=O.length?Math.min(...O.map(o=>+o.nilai_awal||+o.nilai)):null,ng=O.length?Math.min(...O.map(o=>+o.nilai)):null,kn=pIsKon(p)?+p.nilai_kontrak||null:null,[l,c]=pSt(p),n=pLvl(p);return{p,aw,ng,kn,l,c,n,pg:pPagu(p)}}).sort((a,b)=>String(a.p.no_proc||'~').localeCompare(String(b.p.no_proc||'~'))||b.pg-a.pg);
+ const v=x=>x!=null?rpS(x):'<span class="z">–</span>',T=k=>sum(L,r=>r[k]||0);
+ const h=head('Daftar paket pengadaan',L.length+' paket · '+new Set(L.filter(r=>r.p.no_proc).map(r=>r.p.no_proc)).size+' nomor PROC','')+stats([['Budget digunakan',rpS(T('pg')),''],['Penawaran terendah',rpS(T('aw')),''],['Nego terendah',rpS(T('ng')),''],['Nilai kontrak',rpS(T('kn')),L.filter(r=>r.kn!=null).length+' paket berkontrak']])+'<div class="bqw plw"><table class="bq pll"><thead><tr><th class="l">Paket</th><th>Budget digunakan</th><th class="l">Tahap terakhir</th><th>Penawaran terendah</th><th>Nego terendah</th><th>Kontrak</th></tr></thead><tbody>'+L.map(r=>'<tr data-pk="'+esc(r.p._id)+'" tabindex="0" class="plr"><td class="l"><b>'+esc(r.p.nama)+'</b><small>'+esc([r.p.no_proc||'Belum ada PROC',(r.p.items||[]).length+' item',pOff(r.p).length+' penawaran'].join(' · '))+'</small></td><td>'+v(r.pg)+'</td><td class="l"><span class="st '+r.c+'">'+esc(r.l)+'</span><div class="dots'+(r.n===NK?' k':'')+'">'+STG.map((_,i)=>'<i class="'+(i<r.n?'on':'')+'"></i>').join('')+'</div></td><td>'+v(r.aw)+'</td><td>'+v(r.ng)+'</td><td>'+(r.kn!=null?'<b>'+rpS(r.kn)+'</b>':v(null))+'</td></tr>').join('')+'<tr class="ft"><td class="l">TOTAL</td><td>'+rpS(T('pg'))+'</td><td></td><td>'+rpS(T('aw'))+'</td><td>'+rpS(T('ng'))+'</td><td>'+rpS(T('kn'))+'</td></tr></tbody></table></div><p class="bqs">Budget digunakan = pagu item yang sudah ada penawarannya. Penawaran terendah = harga awal terendah; nego terendah = harga terendah setelah negosiasi; kontrak = nilai kontrak (DPP) untuk paket yang sudah berkontrak. Klik paket untuk detail.</p>';
+ openOv(h,keep)}
 function pSheet(id,from,keep){
  const p=PK.find(q=>q._id===id);if(!p)return;openK=from||null;view2={t:'paket',k:id,from};const t=p.tahap||{},O=[...pOff(p)].sort((a,b)=>a.nilai-b.nilai),lo=O[0],pg=pPagu(p),e=pEff(p),[sl]=pSt(p),n=pLvl(p),its=p.items||[];
  const back=from?'<button type="button" class="lnk" style="margin-bottom:8px;display:inline-block" data-popen="'+esc(from)+'">← Kembali ke item '+esc((IT.find(i=>i.id===from)||{}).no||'')+'</button>':'';
@@ -1308,6 +1315,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closes
  if(!t.closest('#pg_ltp'))$('ltp').hidden=true;
  const tb=t.closest('[data-ptab]');if(tb){tab=tb.dataset.ptab;stF=null;render();return}
  const ac=t.closest('[data-pact]');if(ac){tab=ac.dataset.pact;stF=null;render();$('reg').scrollIntoView({behavior:'smooth'});return}
+ if(t.closest('[data-plist]')){pList();return}
  const sg=t.closest('[data-pstage]');if(sg){stF=+sg.dataset.pstage;tab='';render();$('reg').scrollIntoView({behavior:'smooth'});return}
  if(t.id==='pg_chipX'){stF=null;table();return}
  if(t.id==='pg_ovl'||t.closest('#pg_shX')){closeSheet();return}
@@ -1315,7 +1323,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closes
  const o=t.closest('[data-popen]');if(o){$('ltp').hidden=true;sheet(o.dataset.popen);return}
 });
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK)closeSheet()}else if(e.key==='Enter'&&e.target.matches('[data-popen],[data-pact],[data-pstage]'))e.target.click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK)closeSheet()}else if(e.key==='Enter'&&e.target.matches('[data-popen],[data-pact],[data-pstage],[data-plist]'))e.target.click()});
 
 let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;ROWS=Array.isArray(j.rows)?j.rows:null;BILLS=[...new Set(IT.map(x=>x.bill))];render();fetch('ahsp.json').then(r=>r.json()).then(a=>{AH=a;if(view2&&view2.t==='item'&&$('ovl').classList.contains('on'))sheet(view2.k,true)}).catch(()=>{AH={}});
  const timer=setTimeout(()=>{if(!db)$('fresh').textContent=IT.length+' item dari RBP · data pengadaan belum termuat (masuk ke akun Claude untuk melihat dan mengisi).'},10000);
