@@ -1341,6 +1341,38 @@ table.dpen th .dpr,table.dpen th small{white-space:normal!important}
 #ev_sheetx tr.evr:hover td{background:color-mix(in srgb,var(--pr) 7%,transparent)}
 #ev_sheetx td.u{white-space:normal;min-width:160px}
 body[data-view=eva] #pg_kxw{display:none!important}
+/* rapikan v2 */
+#ev_root .ev_pbar{position:sticky;top:68px;z-index:12;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 16px;padding:10px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--sf,#141a2e);box-shadow:0 8px 24px #0004}
+#ev_root .ev_pl{display:flex;align-items:center;gap:10px;flex:none}
+#ev_root .ev_pl svg{width:20px;height:20px;color:var(--pr)}
+#ev_root .ev_pl b{display:block;color:var(--hd);font-size:13.5px}
+#ev_root .ev_pl small{display:block;color:var(--mu);font-size:11.5px}
+#ev_root .ev_pc{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+#ev_root .ev_pch{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 14px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--mu);cursor:pointer;font:inherit;text-align:left;transition:border-color .15s,background .15s}
+#ev_root .ev_pch b{font-size:13px;color:var(--tx);font-weight:700}
+#ev_root .ev_pch small{font-size:11px}
+#ev_root .ev_pch:hover{border-color:color-mix(in srgb,var(--pr) 50%,transparent)}
+#ev_root .ev_pch[aria-pressed="true"]{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 18%,transparent)}
+#ev_root .ev_pch[aria-pressed="true"] b{color:var(--hd)}
+#ev_root .ev_pbar .sel{min-width:170px}
+#ev_root #ev_kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+#ev_root #ev_cmk{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){#ev_root #ev_kpis,#ev_root #ev_cmk{grid-template-columns:repeat(2,minmax(0,1fr))}#ev_root .ev_pbar{top:60px}}
+#ev_root .ov .lede{max-width:none}
+#ev_root .ev_two>.card{display:flex;flex-direction:column}
+#ev_root .ev_two .ch{flex-wrap:wrap;gap:10px}
+#ev_root #ev_gauge{overflow-x:auto}
+#ev_root table.ev_tr{font-size:12px;width:100%}
+#ev_root table.ev_tr th,#ev_root table.ev_tr td{padding:6px 6px}
+#ev_root .ev_curve{flex:1;display:flex;flex-direction:column;justify-content:center}
+#ev_root table.ev_rk td:last-child{min-width:86px;white-space:nowrap}
+#ev_root table.ev_rk td:last-child .ev_sb{display:inline-block;width:36px;min-width:0;vertical-align:middle;margin-right:6px}
+#ev_root table.ev_rk td:last-child small{display:inline-block;min-width:38px;text-align:right}
+#ev_root table.bq td.lo{color:var(--okt)}
+#ev_root table.ev_rk th,#ev_root table.ev_rk td{padding-left:7px;padding-right:7px}
+#ev_root table.ev_cm th{white-space:normal;vertical-align:bottom;min-width:84px}
+#ev_root table.ev_cm td.u{min-width:180px}
+#ev_root table.ev_tr td small{color:var(--mu);font-size:10.5px}
 
 </style>
 <script>
@@ -1715,8 +1747,9 @@ function mount(){
  <p class="crumb">Dashboard › CWIS-05 › Pengendalian › <b>Earned Value Analysis</b></p>
  <h1 class="ttl"><span class="hic">${ic('chart')}</span>Earned Value Analysis<span class="tb">Internal</span></h1>
  <p class="tsub">KMU-Abipraya Joint Operation · Sewerage Pipe Installation Genuk A · Kinerja biaya & jadwal dari laporan EVA bulanan, dihubungkan ke paket pengadaan, kontrak dan tagihan rekanan</p>
- <div class="ev_bar"><p class="fresh" id="ev_fresh">Memuat data EVA…</p><label class="ev_per">Periode <select class="sel" id="ev_sel" aria-label="Pilih periode laporan"></select></label></div>
+ <p class="fresh" id="ev_fresh">Memuat data EVA…</p>
 </div>
+<div class="ev_pbar" id="ev_pbar" role="group" aria-label="Periode laporan EVA"><div class="ev_pl"><svg viewBox="0 0 24 24" class="s"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><div><b>Periode laporan EVA</b><small>Hanya berlaku di tab ini</small></div></div><div class="ev_pc" id="ev_pchips"></div><select class="sel" id="ev_sel" aria-label="Pilih periode laporan EVA"></select></div>
 <section class="card ov"><div class="pills" id="ev_pills"></div><h2 class="hl" id="ev_hl">Memuat ringkasan…</h2><p class="lede" id="ev_lede"></p><div class="minis" id="ev_kpis"></div></section>
 <div class="ev_two">
  <section class="card"><div class="ch"><div><h2><span class="hic">${ic('chart')}</span>Kurva S Progres Fisik</h2><p id="ev_ks">Rencana vs realisasi intern & extern (diakui Owner)</p></div><div class="ev_seg" id="ev_crv"><button type="button" data-crv="12" aria-pressed="true">12 bulan</button><button type="button" data-crv="all" aria-pressed="false">Seluruh durasi</button></div></div><div id="ev_curve" class="ev_curve"></div></section>
@@ -1742,7 +1775,8 @@ function mount(){
 }
 
 function onClick(e){
- const t=e.target.closest&&e.target.closest('[data-crv],[data-evtab],[data-evf],[data-evm],[data-evit],[data-evpk],[data-evbq]');if(!t)return;
+ const t=e.target.closest&&e.target.closest('[data-evper],[data-crv],[data-evtab],[data-evf],[data-evm],[data-evit],[data-evpk],[data-evbq]');if(!t)return;
+ if(t.dataset.evper){SEL=t.dataset.evper;render();return}
  if(t.dataset.crv){crv=t.dataset.crv;curve();return}
  if(t.dataset.evtab!=null){itTab=t.dataset.evtab;items();return}
  if(t.dataset.evf!=null){itFlt=itFlt===t.dataset.evf?'':t.dataset.evf;items();return}
@@ -1788,7 +1822,8 @@ function itemsData(){
 /* ---------- render ---------- */
 function render(){
  if(!D||!P())return;const ks=Object.keys(D.periods).sort().reverse();
- $('sel').innerHTML=ks.map(k=>'<option value="'+k+'"'+(k===SEL?' selected':'')+'>'+esc(D.periods[k].label)+(D.periods[k].derived?' (ringkasan)':'')+'</option>').join('');
+ $('sel').innerHTML=ks.map(k=>'<option value="'+k+'"'+(k===SEL?' selected':'')+'>'+esc(D.periods[k].label)+(D.periods[k].derived?' (ringkasan)':'')+'</option>').join('');$('sel').hidden=ks.length<=6;
+ $('pchips').innerHTML=ks.slice(0,6).map(k=>{const q=D.periods[k];return'<button type="button" class="ev_pch" data-evper="'+k+'" aria-pressed="'+(k===SEL)+'"><b>'+esc(q.label)+'</b><small>'+(q.derived?'ringkasan':q.cutoff?'cut-off '+esc(X().fd?X().fd(q.cutoff):q.cutoff):'laporan')+'</small></button>'}).join('');
  const p=P();$('fresh').innerHTML='Sumber: '+esc(p.sumber||'file EVA')+(p.cutoff?' · cut-off '+esc(X().fd?X().fd(p.cutoff):p.cutoff):'')+(p.derived?' · <b>periode ringkasan</b> (diturunkan dari kolom s.d bulan lalu file berikutnya; rincian item tidak tersedia)':'');
  overview();curve();gauge();rekap();commit();items();recon();memo();bau();
 }
@@ -1838,7 +1873,7 @@ function gauge(){
  const g=(lab,v,sub)=>{const c=v==null?'':v>=1?'ok':v>=0.9?'wr':'bad',pos=v==null?0:Math.max(0,Math.min(1,v/2));return'<div class="ev_g '+c+'"><div class="ev_gt"><b>'+lab+'</b><span>'+ix(v)+'</span></div><div class="ev_gb"><i style="left:'+(pos*100)+'%"></i><u></u></div><small>'+sub+'</small></div>'};
  const I=P().ind||{};
  $('gauge').innerHTML=g('CPI',I.cpi,I.cpi>=1?'Setiap Rp 1 biaya menghasilkan Rp '+nf(I.cpi,2)+' nilai pekerjaan':'Biaya aktual melebihi nilai pekerjaan')+g('SPI',I.spi,I.spi>=1?'Pekerjaan lebih cepat dari rencana':'Pekerjaan tertinggal dari rencana')+g('TCPI',I.tcpi,'Kinerja biaya yang diperlukan untuk sisa pekerjaan')+
-  '<table class="bq ev_tr"><thead><tr><th class="l">Periode</th><th>BCWS</th><th>BCWP</th><th>ACWP</th><th>CPI</th><th>SPI</th></tr></thead><tbody>'+ps.map(p=>'<tr'+(p.key===SEL?' class="cur"':'')+'><td class="l">'+esc(p.label)+(p.derived?' <small>(ringkasan)</small>':'')+'</td><td>'+jt(p.ind.bcws)+'</td><td>'+jt(p.ind.bcwp)+'</td><td>'+jt(p.ind.acwp)+'</td><td class="'+(p.ind.cpi>=1?'lo':'hi2')+'">'+ix(p.ind.cpi)+'</td><td class="'+(p.ind.spi>=1?'lo':'hi2')+'">'+ix(p.ind.spi)+'</td></tr>').join('')+'</tbody></table><p class="bqs">Dalam juta rupiah, kumulatif s.d. periode.</p>';
+  '<table class="bq ev_tr"><thead><tr><th class="l">Periode</th><th>BCWP</th><th>ACWP</th><th>CPI</th><th>SPI</th></tr></thead><tbody>'+ps.map(p=>'<tr'+(p.key===SEL?' class="cur"':'')+'><td class="l">'+esc(p.label)+(p.derived?'<small style="display:block">ringkasan</small>':'')+'</td><td>'+jt(p.ind.bcwp)+'</td><td>'+jt(p.ind.acwp)+'</td><td class="'+(p.ind.cpi>=1?'lo':'hi2')+'">'+ix(p.ind.cpi)+'</td><td class="'+(p.ind.spi>=1?'lo':'hi2')+'">'+ix(p.ind.spi)+'</td></tr>').join('')+'</tbody></table><p class="bqs">Dalam juta rupiah, kumulatif s.d. periode.</p>';
 }
 function rekap(){
  const R=P().rekap||[];const sel=R.filter(r=>['B','C','D','E'].includes(r.sec)&&!r.pct&&!/^\d\.\d+$/.test(r.k));
@@ -1857,7 +1892,7 @@ function commit(){
   .map(([t,v,i,c,x])=>'<div class="mini '+c+'"><span class="mv">'+esc(v)+'</span><small>'+ic(i)+esc(t)+'</small><span class="mx">'+esc(x)+'</span></div>').join('');
  const bills=[...new Set(dir.map(x=>x.bill))].sort();
  const row=(lab,L,cls)=>{const r=sum(L,x=>x.rbp),k=sum(L,x=>x.kontrak),t=sum(L,x=>x.tag),a=sum(L,x=>x.ac),rk2=sum(L.filter(x=>x.kontrak>0),x=>x.rbp);return'<tr class="'+(cls||'')+'"><td class="l u">'+lab+'</td><td>'+jt(r)+'</td><td class="b">'+jt(rk2)+'</td><td>'+jt(k)+'</td><td class="'+(rk2-k<0?'hi2':'')+'">'+jt(rk2-k)+'</td><td class="b">'+jt(t)+'</td><td>'+jt(k-t)+'</td><td class="b">'+jt(a)+'</td><td>'+jt(r-rk2)+'</td></tr>'};
- $('cmt').innerHTML='<table class="bq"><thead><tr><th class="l">Bill</th><th>Budget langsung (RBP)</th><th class="b">Budget item berkontrak</th><th>Nilai kontrak rekanan</th><th>Sisa budget item berkontrak</th><th class="b">Ditagih rekanan (DPP)</th><th>Sisa komitmen</th><th class="b">Biaya aktual EVA</th><th>Budget belum terkontrak</th></tr></thead><tbody>'+bills.map(b=>row('Bill '+b+' · '+(BILLN[b]||''),dir.filter(x=>x.bill===b))).join('')+row('TOTAL',dir,'ft')+'</tbody></table><p class="bqs">Nilai kontrak & tagihan rekanan dari Monitoring Pengadaan/Tagihan (DPP); tagihan dialokasikan ke item sesuai porsi nilai kontrak item dalam paketnya. Item swakelola tidak dihitung sebagai kontrak. Sisa budget item berkontrak bukan efisiensi: sebagian item (mis. 1.2) masih akan diisi kontrak lain.</p>';
+ $('cmt').innerHTML='<table class="bq ev_cm"><thead><tr><th class="l">Bill</th><th>Budget langsung (RBP)</th><th class="b">Budget item berkontrak</th><th>Nilai kontrak rekanan</th><th>Sisa budget item berkontrak</th><th class="b">Ditagih rekanan (DPP)</th><th>Sisa komitmen</th><th class="b">Biaya aktual EVA</th><th>Budget belum terkontrak</th></tr></thead><tbody>'+bills.map(b=>row('Bill '+b+' · '+(BILLN[b]||''),dir.filter(x=>x.bill===b))).join('')+row('TOTAL',dir,'ft')+'</tbody></table><p class="bqs">Nilai kontrak & tagihan rekanan dari Monitoring Pengadaan/Tagihan (DPP); tagihan dialokasikan ke item sesuai porsi nilai kontrak item dalam paketnya. Item swakelola tidak dihitung sebagai kontrak. Sisa budget item berkontrak bukan efisiensi: sebagian item (mis. 1.2) masih akan diisi kontrak lain.</p>';
 }
 function items(){
  const p=P();if(p.derived||!p.items){$('tabs').innerHTML='';$('flt').innerHTML='';$('its').innerHTML='<p class="empty">Rincian item tidak tersedia untuk periode ringkasan.</p>';$('itf').textContent='';return}
