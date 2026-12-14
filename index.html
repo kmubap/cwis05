@@ -1116,6 +1116,7 @@ textarea.inp{min-height:70px;resize:vertical}
 #pg_ovl .kh li em small{display:block;font-size:11px;font-weight:600}#pg_ovl .kh li em small.neg{color:var(--bad)}#pg_ovl .kh li em small.pos{color:var(--ok)}
 #pg_ovl .kh li .kk{grid-column:1/-1;font-size:11.5px;color:var(--mu)}#pg_ovl .kh li .btn{grid-column:1/-1;justify-self:start;margin-top:4px}
 #pg_ovl .upl{display:flex;align-items:center;gap:8px;margin-top:8px}#pg_ovl .upl .btn{cursor:pointer}#pg_ovl .upl .um{font-size:11.5px;color:var(--mu)}
+#pg_tb tr.hrow td{background:color-mix(in srgb,var(--sb) 60%,transparent);color:var(--mu);font-size:12px;padding-top:7px;padding-bottom:7px}#pg_tb tr.hrow .nm{font-weight:600;color:var(--hd)}
 
 </style>
 <script>
@@ -1136,7 +1137,7 @@ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate
 const days=s=>{const d=pd(s);return d?Math.round((d-today)/864e5):null};
 const STG=[['rup','RUP / Rencana'],['dok','Dokumen Pemilihan'],['spph','SPPH / Undangan'],['pnw','Penawaran Masuk'],['eval','Evaluasi Penawaran'],['nego','Klarifikasi & Negosiasi'],['setuju','Persetujuan Penunjukan'],['tetap','Penetapan Pemenang'],['kontrak','Kontrak']],NK=STG.length;
 const CK=['U','M','A','S'],COL={U:'var(--c5)',M:'var(--c1)',A:'var(--c2)',S:'var(--c4)'},LBL={U:'Upah',M:'Material',A:'Alat',S:'Subkontraktor'};
-let UPOK=false,ASX=null,IT=[],BILLS=[],db=null,openK=null,tab='',stF=null;
+let ROWS=null,UPOK=false,ASX=null,IT=[],BILLS=[],db=null,openK=null,tab='',stF=null;
 const num=v=>{v=String(v??'').trim().replace(/\s|Rp/gi,'');if(!v)return 0;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return +v||0};
 const ival=v=>v==null||v===''?'':String(v).replace('.',',');
 
@@ -1248,7 +1249,10 @@ function table(){
   +'<td class="n">'+(e!=null?'<span class="'+(e>=0?'pos':'neg')+'">'+rpS(e)+'</span><span class="m">'+pct(paguW(x)?e/paguW(x):0)+'</span>':'<span class="z">–</span>')+'</td></tr>'};
  const subH=(lb,G,cl)=>{const W=G.filter(kontrak),e=sum(W,eff);return'<tr class="'+cl+'"><td></td><td>'+lb+'</td><td class="hm"></td><td class="hm"></td><td class="n">'+rpS(sum(G,x=>x.T))+'</td><td class="n">'+rpS(sum(G,pagu))+'</td><td class="n">'+rpS(sum(G.filter(hasPk),x=>x.T-pagu(x)))+'</td><td class="hm">'+sum(G,x=>offers(x).length)+' penawaran</td><td>'+G.filter(isKon).length+' kontrak</td><td class="hm"></td><td class="n">'+rpS(sum(W,kontrak))+'</td><td class="n"><span class="'+(e>=0?'pos':'neg')+'">'+(W.length?rpS(e):'–')+'</span></td></tr>'};
  let h='';
- if(!sf){BILLS.forEach(b=>{const G=R.filter(x=>x.bill===b);if(!G.length)return;h+='<tr class="grp"><td colspan="12">'+esc(b)+' · '+esc(G[0].billn)+' · '+G.length+' item</td></tr>'+G.map(rowH).join('')+subH('Jumlah '+b,G,'sub')})}
+ if(!sf){const all=!q&&!g&&!m&&!tab&&stF==null,RS=new Set(R.map(x=>x.id)),byId={};IT.forEach(x=>byId[x.id]=x);const hdH=r=>'<tr class="hrow"><td class="no">'+esc(r.no)+'</td><td class="it" colspan="11"><span class="nm">'+esc(r.u)+'</span></td></tr>';
+  BILLS.forEach(b=>{const G=R.filter(x=>x.bill===b);if(!G.length&&!all)return;h+='<tr class="grp"><td colspan="12">'+esc(b)+' · '+esc((G[0]||IT.find(x=>x.bill===b)).billn)+' · '+G.length+' item</td></tr>';
+   if(ROWS){const H=ROWS.filter(r=>r.h&&r.bill===b),shown=new Set();ROWS.forEach(r=>{if(r.h){if(r.bill===b&&(all||G.some(x=>x.no.startsWith(r.no+'.'))))h+=hdH(r)}else if(RS.has(r.i)&&byId[r.i].bill===b)h+=rowH(byId[r.i])})}else h+=G.map(rowH).join('');
+   h+=subH('Jumlah '+b,G,'sub')})}
  else{R=[...R].sort(sf);h=R.map(rowH).join('')}
  if(R.length)h+=subH('TOTAL '+R.length+' item',R,'tot');
  $('tb').innerHTML=R.length?h:'<tr><td colspan="12"><p class="empty">Tidak ada item yang cocok dengan filter.</p></td></tr>';
@@ -1313,7 +1317,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closes
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK)closeSheet()}else if(e.key==='Enter'&&e.target.matches('[data-popen],[data-pact],[data-pstage]'))e.target.click()});
 
-let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;BILLS=[...new Set(IT.map(x=>x.bill))];render();fetch('ahsp.json').then(r=>r.json()).then(a=>{AH=a;if(view2&&view2.t==='item'&&$('ovl').classList.contains('on'))sheet(view2.k,true)}).catch(()=>{AH={}});
+let loaded=false;window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;ROWS=Array.isArray(j.rows)?j.rows:null;BILLS=[...new Set(IT.map(x=>x.bill))];render();fetch('ahsp.json').then(r=>r.json()).then(a=>{AH=a;if(view2&&view2.t==='item'&&$('ovl').classList.contains('on'))sheet(view2.k,true)}).catch(()=>{AH={}});
  const timer=setTimeout(()=>{if(!db)$('fresh').textContent=IT.length+' item dari RBP · data pengadaan belum termuat (masuk ke akun Claude untuk melihat dan mengisi).'},10000);
  (async()=>{db=await window.claude?.use?.('db');clearTimeout(timer);if(db&&!window.__ghGate){window.claude.use('assets').then(a=>{ASX=a;UPOK=!!a;if(UPOK&&view2&&view2.t==='paket')pSheet(view2.k,view2.from,true)}).catch(()=>{})}
   if(!db){$('fresh').textContent=IT.length+' item dari RBP · data pengadaan hanya tampil untuk pengguna yang masuk ke akun Claude.';return}
