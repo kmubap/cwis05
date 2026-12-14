@@ -1251,7 +1251,7 @@ const cat=x=>isKon(x)?'kon':L_(x).some(r=>r.p.pemenang)?'win':lvl(x)>0?'pro':'be
 const D=x=>({pemenang:winners(x).join(', ')});
 
 
-const rpM=v=>(v<0?'−':'')+'Rp '+(Math.abs(v)/1e9).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})+' M';
+const rpM=v=>(v<0?'−':'')+'Rp '+(Math.abs(v)/1e6).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+' jt';
 function kxList(){const t0=new Date();t0.setHours(0,0,0,0);const dd=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const d=new Date(s+'T00:00:00');return Math.round((d-t0)/864e5)},out=[];
  RAW.forEach(p0=>{const p=PK.find(q=>q._id===p0._id)||p0,KH=khList(p);if(!KH.length)return;const GL={},GB={};KH.forEach(k=>{if(k.laks&&k.laks.selesai)GL[k.grup||'']=k;if(k.berlaku&&k.berlaku.selesai)GB[k.grup||'']=k});
   [[GL,'Masa pelaksanaan','laks'],[GB,'Masa berlaku kontrak','berlaku']].forEach(([G,j,f])=>Object.entries(G).forEach(([g,k])=>{const d=dd(k[f].selesai);if(d!=null&&d>=0&&d<=7)out.push({p,g,k,j,s:k[f].selesai,d})}))});
