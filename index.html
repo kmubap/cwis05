@@ -263,6 +263,7 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
 .tbl tr.grp td span{float:right;color:var(--mu);font-weight:600}
 @media(max-width:760px){.tbl tr.grp{display:block}.tbl tr.grp td{display:block}}
 @media(max-width:760px){.tbl thead{display:none}.tbl tr.row{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 14px;border-bottom:1px solid var(--bd)}.tbl tr.row td{border:0;padding:3px 0}.tbl td.hm{display:none}}
+.tools .fx{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:transparent;color:var(--mu);font:600 12.5px/1 inherit;padding:9px 12px;border-radius:10px;cursor:pointer}.tools .fx:hover{color:var(--hd);border-color:var(--bd2,var(--bd))}.tools .fx[hidden]{display:none}
 </style>
 <section class="card" id="reg">
  <div class="ch"><div><h2><span class="hic"><svg viewBox="0 0 24 24" class="s"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></svg></span>Register Tagihan</h2><p>Klik baris untuk rincian, rekening, ceklis verifikasi dan berkas PDF</p></div></div>
@@ -270,6 +271,7 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
  <div id="fchip"></div>
  <div class="tools">
   <select class="sel" id="fBulan" aria-label="Bulan"></select>
+  <button type="button" class="fx" id="fBulanX" hidden title="Hapus filter tanggal" aria-label="Hapus filter tanggal"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Hapus filter tanggal</button>
   <select class="sel" id="fRek" aria-label="Rekanan"></select>
   <select class="sel" id="fKat" aria-label="Kategori"></select>
  </div>
@@ -461,7 +463,7 @@ function thSort(){$('thr').querySelectorAll('th[data-k]').forEach(th=>{const k=t
 function setSort(k){srt=!srt||srt.k!==k?{k,d:1}:srt.d>0?{k,d:-1}:null;table()}
 const srcTxt=r=>{const dc=dueCls(r);return[r.rekanan,r.no_kontrak,r.no_invoice,r.no_bap,r.uraian,r.no_kwitansi,r.status||'Diterima',isPaid(r)?'lunas':isOpen(r)?'belum bayar outstanding':'',needDoc(r)?'lengkapi dokumen':'',dc==='late'?'terlambat sudah jatuh tempo':dc==='soon'?'segera jatuh tempo':'',kat(r)].join(' ').toLowerCase()};
 const srcOk=(r,q)=>{const st=(r.status||'Diterima').toLowerCase();if(STATUS.some(x=>x.toLowerCase()===q))return st===q;if(/^belum (di)?bayar$/.test(q))return isOpen(r);if(/^siap (di)?bayar$/.test(q))return isSiap(r);if(/^sudah (di)?bayar$/.test(q))return isPaid(r);return srcTxt(r).includes(q)};
-function table(){thSort();
+function table(){{const x=$('fBulanX');if(x)x.hidden=!($('fBulan').value||wkTo)}thSort();
  const q=$('q').value.trim().toLowerCase(),b=$('fBulan').value,rk=$('fRek').value,st=stTab,kt=$('fKat').value;
  const base=rows.filter(r=>(!onlyDue||dueCls(r)==='late')&&(!b||bulanOf(r)===b)&&(!rk||r.rekanan===rk)&&(!kt||kat(r)===kt)&&(!wkTo||(isOpen(r)&&r.tgl_jatuh_tempo&&r.tgl_jatuh_tempo<=wkTo))&&(!q||srcOk(r,q)));
  $('tabs').querySelectorAll('.tab').forEach(t=>{const c=t.querySelector('.ct2');if(c)c.textContent=base.filter(r=>tabOk(r,t.dataset.st)).length});
@@ -684,6 +686,7 @@ function chip(){$('fchip').innerHTML=wkTo?'<span class="chip">Jatuh tempo s.d. J
 function kAct(a){if(a==='wk'){wkTo=friISO;setTab('')}else if(a==='paid'){wkTo=null;setTab('Dibayar')}chip();table();$('reg').scrollIntoView({behavior:'smooth',block:'start'})}
 $('kpis').addEventListener('click',e=>{const m=e.target.closest('[data-act]');if(m)kAct(m.dataset.act)});
 $('kpis').addEventListener('keydown',e=>{const m=e.target.closest('[data-act]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();kAct(m.dataset.act)}});
+$('fBulanX').addEventListener('click',()=>{$('fBulan').value='';wkTo=null;chip();table()});
 $('fchip').addEventListener('click',e=>{if(e.target.id==='chipX'){wkTo=null;chip();table()}});
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;stTab=t.dataset.st;$('tabs').querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));table()});
 document.addEventListener('click',e=>{
