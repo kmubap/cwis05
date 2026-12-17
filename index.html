@@ -1650,7 +1650,7 @@ async function pdfBuild(o0){const cl=v=>typeof v==='string'?v.replace(/[−‒]/
    d.setFontSize(7);d.text(o.sub||'',PW/2,19.5,{align:'center',maxWidth:PW-110});
    d.setFontSize(6.5);d.setTextColor(90);d.text(o.title,M,205)}});
  if(o.note){let y=d.lastAutoTable.finalY+4;if(y>190){d.addPage();y=TOP}d.setFont('helvetica','italic');d.setFontSize(6.5);d.setTextColor(80);d.text(o.note,M,y,{maxWidth:PW-2*M})}
- const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(6.5);d.setTextColor(90);d.text('Halaman '+i+' dari '+n,PW-M,205,{align:'right'})}
+ const n=d.getNumberOfPages(),WT='UNCONTROLLED COPY',AN=Math.atan(210/297)*180/Math.PI,ra=AN*Math.PI/180;for(let i=1;i<=n;i++){d.setPage(i);d.saveGraphicsState();try{d.setGState(new d.GState({opacity:0.1,'stroke-opacity':0.1}))}catch(_){}d.setFont('helvetica','bold');d.setFontSize(64);d.setTextColor(220,0,0);{const w=d.getTextWidth(WT),hc=64*0.3528*0.36,cx=PW/2,cy=105;d.text(WT,cx-w/2*Math.cos(ra)+hc*Math.sin(ra),cy+w/2*Math.sin(ra)+hc*Math.cos(ra),{angle:AN})}d.restoreGraphicsState();d.setFont('helvetica','normal');d.setFontSize(6.5);d.setTextColor(90);d.text('Halaman '+i+' dari '+n,PW-M,205,{align:'right'})}
  return d.output('arraybuffer')}
 const xlDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const xlDateL=()=>new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
