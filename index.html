@@ -1277,6 +1277,42 @@ table.dpen th .dpr,table.dpen th small{white-space:normal!important}
 .dpa .xlb{width:40px;height:40px}.dpa .xlb>svg:not(.s){width:19px;height:19px;stroke-width:1.9}.xlb.prt{color:#60a5fa}.xlb.fsb{color:var(--hd)}.xlb.prt:hover,.xlb.fsb:hover{border-color:currentColor}
 tr.lvh td{font-weight:700;color:var(--hd)}tr.lvh.lv4 td,tr.lvh.lv5 td,tr.lvh.lv6 td{font-style:italic}tr.lv1 td{background:color-mix(in srgb,var(--pr) 42%,transparent)}tr.lv2 td{background:color-mix(in srgb,var(--pr) 22%,transparent)}tr.lv3 td{background:color-mix(in srgb,var(--pr) 16%,transparent)}tr.lv4 td{background:color-mix(in srgb,var(--pr) 16%,transparent)}tr.lv5 td{background:color-mix(in srgb,var(--pr) 10%,transparent)}tr.lv6 td{background:color-mix(in srgb,var(--pr) 6%,transparent)}@media print{tr.lv1 td{background:#9DC3E6!important}tr.lv2 td{background:#B4D1EC!important}tr.lv3 td{background:#CADFF2!important}tr.lv4 td{background:#DCE9F7!important}tr.lv5 td{background:#EAF2FA!important}tr.lv6 td{background:#F5F9FD!important}tr.lvh td{color:#1f3864!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
+/* ==== audit 17 Des: mobile & konsistensi ==== */
+tr.lv1{background:color-mix(in srgb,var(--pr) 42%,transparent)}tr.lv2{background:color-mix(in srgb,var(--pr) 32%,transparent)}tr.lv3{background:color-mix(in srgb,var(--pr) 23%,transparent)}tr.lv4{background:color-mix(in srgb,var(--pr) 16%,transparent)}tr.lv5{background:color-mix(in srgb,var(--pr) 10%,transparent)}tr.lv6{background:color-mix(in srgb,var(--pr) 6%,transparent)}
+@media(max-width:760px){#pg_ovl table.bq.pkit tr.lvh{display:flex!important;gap:10px;align-items:baseline;padding:7px 12px}#pg_ovl table.bq.pkit tr.lvh td{background:none!important;display:inline!important;padding:0!important;grid-column:auto!important}#pg_ovl table.bq.pkit tr.lvh td:first-child{flex:none}}
+@media(max-width:980px){#pg_root .pg_two>.card:first-child #pg_plc{flex:none;display:block}}
+@media(max-width:600px){
+ #pg_plc .plw{max-height:none!important;overflow:visible!important}
+ #pg_plc table.pll thead{display:none}#pg_plc table.pll,#pg_plc table.pll tbody{display:block;width:100%}
+ #pg_plc table.pll tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:11px 12px;border-bottom:1px solid var(--bd)}
+ #pg_plc table.pll td{display:block;padding:0;border:0;text-align:left!important;min-width:0!important;white-space:normal}
+ #pg_plc table.pll td:nth-child(1){grid-column:1/-1}
+ #pg_plc table.pll td:nth-child(n+2)::before{display:block;color:var(--mu);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:1px}
+ #pg_plc table.pll td:nth-child(2)::before{content:"Budget digunakan"}#pg_plc table.pll td:nth-child(3)::before{content:"Tahap terakhir"}#pg_plc table.pll td:nth-child(4)::before{content:"Harga terendah"}#pg_plc table.pll td:nth-child(5)::before{content:"Kontrak"}#pg_plc table.pll td:nth-child(6)::before{content:"CAB"}
+ #pg_plc table.pll tr.ft td:empty{display:none}
+ .vnav{flex-wrap:wrap}.vnav a{flex:1 1 0;justify-content:center;padding:0 8px;font-size:13px;gap:6px;min-width:0}.vnav .ghx{flex:1 1 100%;margin-left:0!important;order:9}
+ .xlg{gap:8px}
+}
+.dib{width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid var(--bd);border-radius:12px;background:var(--sb);color:var(--hd);cursor:pointer}.dib:hover{border-color:currentColor}.dib svg{width:19px;height:19px}
+@media(max-width:760px){
+ #pg_root .tbl tr td:nth-child(5)::before{content:"Nilai kontrak BOQ"}
+ #pg_root .tbl tr td:nth-child(6)::before{content:"Total budget"}
+ #pg_root .tbl tr td:nth-child(7)::before{content:"Budget digunakan"}
+ #pg_root .tbl tr td:nth-child(8)::before{content:"Sisa budget"}
+ #pg_root .tbl tr td:nth-child(9)::before{content:"Penawaran"}
+ #pg_root .tbl tr td:nth-child(10)::before{content:"Tahap"}
+ #pg_root .tbl tr td:nth-child(11)::before{content:"Nilai kontrak rekanan"}
+ #pg_root .tbl tr td:nth-child(12)::before{content:"Efisiensi"}
+ #pg_root .tbl tr.row td:nth-child(n+5)::before,#pg_root .tbl tr.sub td:nth-child(n+5)::before{display:block;color:var(--mu);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+ #pg_root .tbl tr.row td:nth-child(odd),#pg_root .tbl tr.sub td:nth-child(odd){text-align:left}
+ #pg_root .tbl tr.row td:nth-child(6),#pg_root .tbl tr.row td:nth-child(8),#pg_root .tbl tr.row td:nth-child(12),#pg_root .tbl tr.sub td:nth-child(6),#pg_root .tbl tr.sub td:nth-child(8),#pg_root .tbl tr.sub td:nth-child(12){text-align:right}
+ #pg_root .tbl tr.row td:nth-child(10),#pg_root .tbl tr.sub td:nth-child(10){grid-column:1/-1;text-align:left}
+ #pg_root .tbl tr.row td:nth-child(11),#pg_root .tbl tr.sub td:nth-child(11){text-align:left}
+ #pg_root .tbl tr.row td:nth-child(10) .dots{max-width:220px}
+ #pg_root .tbl td .m{display:block}
+}
+#pg_ovl table.rkt td.kt2{white-space:normal!important;min-width:200px}
+
 </style>
 <style>
 #ev_root[hidden],#ev_pbar[hidden]{display:none!important}
@@ -1430,6 +1466,9 @@ table.ev_rk tr.ft td.sd{background:color-mix(in srgb,var(--pr) 12%,transparent)}
 #ev_root td.sr small{display:inline-block;min-width:44px;text-align:right}
 #ev_root .ev_bd .bqw{max-height:560px;overflow:auto}
 #ev_root .ev_bd thead th{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--sf) 60%,var(--sb))}
+
+#ev_root{overflow-x:clip}.ev_bd .bqw{contain:paint}
+@media(max-width:760px){.ev_pbar{position:static;box-shadow:none}}
 
 </style>
 <script>
