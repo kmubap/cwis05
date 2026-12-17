@@ -1599,32 +1599,37 @@ async function xlSave(name,buf){let dl=null;try{dl=window.claude&&window.claude.
  if(dl){await dl.save({filename:name,data:new Blob([buf])});return}
  const u=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 async function xlBuild(o){const X=await xlLoad(),wb=new X.Workbook();wb.creator='KMU-Abipraya JO CWIS-05';wb.created=new Date();
- const ws=wb.addWorksheet(o.sheet||'Data',{views:[{state:'frozen',ySplit:6}]}),N=o.cols.length,F='Arial',bd={style:'thin',color:{argb:'FF9AA5B1'}},B={top:bd,left:bd,bottom:bd,right:bd};
+ const G2=o.cols.some(c=>c.g),HR=G2?7:6,ws=wb.addWorksheet(o.sheet||'Data',{views:[{state:'frozen',ySplit:HR,xSplit:o.xs||0}]}),N=o.cols.length,F='Arial',bd={style:'thin',color:{argb:'FF9AA5B1'}},B={top:bd,left:bd,bottom:bd,right:bd};
  ws.columns=o.cols.map(c=>({width:c.w}));
- const tl=(r,t,sz,b)=>{ws.mergeCells(r,1,r,N);const c=ws.getCell(r,1);c.value=t;c.font={name:F,size:sz,bold:!!b};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}};
+ const TW=o.tw||N,tl=(r,t,sz,b)=>{ws.mergeCells(r,1,r,TW);const c=ws.getCell(r,1);c.value=t;c.font={name:F,size:sz,bold:!!b};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}};
  tl(1,o.title,14,true);tl(2,'Proyek Sewerage Pipe Installation Genuk A – CWIS-05 · KMU–Abipraya Joint Operation',10);tl(3,o.sub||'',9);
  ws.getRow(1).height=24;ws.getRow(2).height=17;ws.getRow(3).height=16;ws.getRow(4).height=6;
  try{const im=wb.addImage({base64:XLOGO,extension:'png'});ws.addImage(im,{tl:{col:0.05,row:0.1},ext:{width:150,height:60},editAs:'oneCell'})}catch(_){}
- const hr=ws.getRow(6);hr.values=o.cols.map(c=>c.h);hr.height=30;hr.eachCell(c=>{c.font={name:F,size:9,bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F3864'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=B});
+ const hst=c=>{c.font={name:F,size:9,bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F3864'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=B};
+ if(G2){const r6=ws.getRow(6),r7=ws.getRow(7);r6.height=18;r7.height=26;let k=0;while(k<N){const c=o.cols[k];if(c.g){let e=k;while(e+1<N&&o.cols[e+1].g===c.g)e++;r6.getCell(k+1).value=c.g;for(let j=k;j<=e;j++){r7.getCell(j+1).value=o.cols[j].h;hst(r7.getCell(j+1));hst(r6.getCell(j+1))}if(e>k)ws.mergeCells(6,k+1,6,e+1);k=e+1}else{r6.getCell(k+1).value=c.h;hst(r6.getCell(k+1));hst(r7.getCell(k+1));ws.mergeCells(6,k+1,7,k+1);k++}}}
+ else{const hr=ws.getRow(6);hr.values=o.cols.map(c=>c.h);hr.height=30;hr.eachCell(hst)}
  ws.getRow(5).height=4;
  const fm={n:'#,##0;[Red]-#,##0;"-"',q:'#,##0.##;[Red]-#,##0.##;"-"',p:'0.0%;[Red]-0.0%;"-"',i:'0;-0;"-"'};
- let r=7;o.rows.forEach(x=>{const row=ws.getRow(r),t=x.t||'item';
+ let r=HR+1;o.rows.forEach(x=>{const row=ws.getRow(r),t=x.t||'item';
   if(t==='bill'||t==='hd'){ws.mergeCells(r,1,r,N);const c=row.getCell(1);c.value=x.v;c.font={name:F,size:9,bold:true,italic:t==='hd',color:{argb:t==='bill'?'FF1F3864':'FF333333'}};c.alignment={vertical:'middle',wrapText:true,indent:t==='hd'?1:0};if(t==='bill')c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFDCE6F2'}};for(let k=1;k<=N;k++)row.getCell(k).border=B;row.height=t==='bill'?18:15}
   else{o.cols.forEach((cd,k)=>{const c=row.getCell(k+1),v=x.v[k];c.value=v==null||v===''?null:v;c.font={name:F,size:9,bold:t!=='item'};c.border=B;
     c.alignment={vertical:'top',wrapText:cd.f==='t',horizontal:cd.f==='c'?'center':cd.f==='t'?'left':'right'};if(fm[cd.f])c.numFmt=fm[cd.f];
     if(t!=='item')c.fill={type:'pattern',pattern:'solid',fgColor:{argb:t==='tot'?'FFFCE4D6':'FFF2F2F2'}}});
-   const lw=o.cols.reduce((a,cd,k)=>cd.f==='t'&&typeof x.v[k]==='string'?Math.max(a,Math.ceil(x.v[k].length*1.08/Math.max(4,cd.w-1))):a,1);row.height=Math.max(14,lw*12.5)}
+   const lw=o.cols.reduce((a,cd,k)=>cd.f==='t'&&typeof x.v[k]==='string'?Math.max(a,x.v[k].split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length*0.86/Math.max(4,cd.w-1))),0)):a,1);row.height=Math.max(14,lw*11.6+2)}
   r++});
  if(o.note){r++;ws.mergeCells(r,1,r,N);const c=ws.getCell(r,1);c.value=o.note;c.font={name:F,size:8,italic:true,color:{argb:'FF555555'}};c.alignment={wrapText:true,vertical:'top'};ws.getRow(r).height=Math.max(24,Math.ceil(o.note.length/(o.cols.reduce((a,c)=>a+c.w,0)*1.1))*11.5)}
- ws.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,printTitlesRow:'6:6',margins:{left:0.35,right:0.35,top:0.45,bottom:0.55,header:0.25,footer:0.25}};
+ ws.pageSetup={paperSize:9,orientation:'landscape',...(o.scale?{scale:o.scale,fitToPage:false,pageOrder:'overThenDown'}:{fitToPage:true,fitToWidth:1,fitToHeight:0}),horizontalCentered:!o.scale,printTitlesRow:'6:'+HR,...(o.tcol?{printTitlesColumn:o.tcol}:{}),margins:{left:0.35,right:0.35,top:0.45,bottom:0.55,header:0.25,footer:0.25}};
  ws.headerFooter={oddFooter:'&L&"Arial"&8'+o.title.replace(/&/g,'&&')+'&R&"Arial"&8Halaman &P dari &N'};
  ws.pageSetup.printArea='A1:'+ws.getColumn(N).letter+(r);
  return wb.xlsx.writeBuffer()}
 const xlDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const xlDateL=()=>new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const XNR=5;
+function xlOff(x){return L_(x).flatMap(({p})=>pOff(p).map(o=>{const it=(o.items||[]).find(i=>i.no===x.no);const v=it?+it.nilai:((p.items||[]).length===1?+o.nilai:null);if(!v)return null;const h=it&&+it.h?+it.h:(x.q?v/x.q:null);return{r:o.rekanan,h,v}}).filter(Boolean)).sort((a,b)=>a.v-b.v)}
 function xlRegister(){const S=window.__pgx||{R:[],sf:false,all:false},R=S.R,rows=[],
-  it=x=>{const z=!x.T,o=offers(x),e=eff(x),hp=hasPk(x);return{v:[x.no,nm(x)||'',x.s||'',x.q??null,x.K||null,x.T||null,hp?pagu(x):null,hp?x.T-pagu(x):null,o.length||null,z?'':stLbl(x)[0],kontrak(x)||null,e!=null?e:null]}},
-  sub=(lb,G,t)=>{const W=G.filter(kontrak);return{t,v:['',lb,'',null,sum(G,x=>x.K||0),sum(G,x=>x.T),sum(G,pagu),sum(G.filter(hasPk),x=>x.T-pagu(x)),sum(G,x=>offers(x).length),G.filter(isKon).length+' kontrak',sum(W,kontrak),W.length?sum(W,eff):null]}};
+  it=x=>{const z=!x.T,o=xlOff(x),e=eff(x),hp=hasPk(x),rk=[];for(let i=0;i<XNR;i++){const a=o[i];rk.push(a?a.h:null,a?a.v:null)}
+   return{v:[x.no,nm(x)||'',x.s||'',x.q??null,x.K||null,x.T||null,hp?pagu(x):null,hp?x.T-pagu(x):null,o.length?o.slice(0,XNR).map((a,i)=>(i+1)+'. '+a.r).join('\n')+(o.length>XNR?'\n(+'+(o.length-XNR)+' lainnya)':''):null,z?'':stLbl(x)[0],kontrak(x)||null,e!=null?e:null,...rk]}},
+  sub=(lb,G,t)=>{const W=G.filter(kontrak);return{t,v:['',lb,'',null,sum(G,x=>x.K||0),sum(G,x=>x.T),sum(G,pagu),sum(G.filter(hasPk),x=>x.T-pagu(x)),sum(G,x=>offers(x).length)+' penawaran',G.filter(isKon).length+' kontrak',sum(W,kontrak),W.length?sum(W,eff):null,...Array(XNR*2).fill(null)]}};
  if(!S.sf){const RS=new Set(R.map(x=>x.id)),byId={};IT.forEach(x=>byId[x.id]=x);
   BILLS.forEach(b=>{const G=R.filter(x=>x.bill===b);if(!G.length&&!S.all)return;rows.push({t:'bill',v:b+' · '+((G[0]||IT.find(x=>x.bill===b)).billn)+' · '+G.length+' item'});
    if(ROWS){ROWS.forEach(rr=>{if(rr.h){if(rr.bill===b&&(S.all||G.some(x=>x.no.startsWith(rr.no+'.'))))rows.push({t:'hd',v:rr.no+'  '+rr.u})}else if(RS.has(rr.i)&&byId[rr.i].bill===b)rows.push(it(byId[rr.i]))})}else G.forEach(x=>rows.push(it(x)));
@@ -1633,8 +1638,8 @@ function xlRegister(){const S=window.__pgx||{R:[],sf:false,all:false},R=S.R,rows
  if(R.length)rows.push(sub('TOTAL '+R.length+' item',R,'tot'));
  const fl=[];const g=$('fGrp'),m=$('fMet'),q=$('q').value.trim(),tb=document.querySelector('#pg_tabs [aria-selected="true"]');if(tb&&tb.dataset.ptab)fl.push('Tab: '+tb.firstChild.textContent);if(g.value)fl.push(g.options[g.selectedIndex].text);if(m.value)fl.push(m.options[m.selectedIndex].text);if(q)fl.push('Cari: "'+q+'"');
  return{file:'Register Item Pekerjaan CWIS-05 '+xlDate()+'.xlsx',sheet:'Register Item',title:'REGISTER ITEM PEKERJAAN & BUDGET PENGADAAN',sub:'Per '+xlDateL()+' · '+R.length+' dari '+IT.length+' item'+(fl.length?' · Filter: '+fl.join('; '):'')+' · nilai dalam Rupiah, DPP (tanpa PPN)',
-  cols:[{h:'No',w:11,f:'t'},{h:'Item pekerjaan',w:44,f:'t'},{h:'Sat',w:6,f:'c'},{h:'Volume',w:10,f:'q'},{h:'Nilai kontrak BOQ',w:16,f:'n'},{h:'Total budget',w:16,f:'n'},{h:'Budget digunakan',w:16,f:'n'},{h:'Sisa budget',w:15,f:'n'},{h:'Penawaran (rekanan)',w:10,f:'i'},{h:'Tahap',w:16,f:'t'},{h:'Nilai kontrak rekanan',w:16,f:'n'},{h:'Efisiensi',w:15,f:'n'}],
-  rows,note:'Sumber budget: Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Budget digunakan = pagu pengadaan item (bila belum diatur sama dengan total budget). Sisa budget = total budget − budget digunakan. Efisiensi = budget digunakan − nilai kontrak rekanan, hanya item berkontrak.'}}
+  cols:[{h:'No',w:10,f:'t'},{h:'Item pekerjaan',w:36,f:'t'},{h:'Sat',w:6,f:'c'},{h:'Volume',w:10,f:'q'},{h:'Nilai kontrak BOQ',w:15,f:'n'},{h:'Total budget',w:15,f:'n'},{h:'Budget digunakan',w:15,f:'n'},{h:'Sisa budget',w:14,f:'n'},{h:'Rekanan penawar (urut harga terendah)',w:26,f:'t'},{h:'Tahap',w:13,f:'t'},{h:'Nilai kontrak rekanan',w:15,f:'n'},{h:'Efisiensi',w:14,f:'n'},...[1,2,3,4,5].flatMap(i=>[{g:'Rekanan '+i,h:'Harga Satuan',w:13,f:'n'},{g:'Rekanan '+i,h:'Total',w:15,f:'n'}])],scale:72,tcol:'A:B',xs:2,tw:12,
+  rows,note:'Sumber budget: Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Budget digunakan = pagu pengadaan item (bila belum diatur sama dengan total budget). Sisa budget = total budget − budget digunakan. Efisiensi = budget digunakan − nilai kontrak rekanan, hanya item berkontrak. Rekanan 1–5 = penawaran per item diurutkan dari total terendah (nama sesuai urutan di kolom Rekanan penawar); harga satuan dan total adalah harga penawaran (hasil nego bila sudah ada) per item. Halaman dicetak dua bagian ke samping: kolom No dan Item pekerjaan diulang di setiap halaman.'}}
 function xlPaket(){const L=plData(),T=k=>sum(L,r=>r[k]||0),kP=sum(L.filter(r=>r.kn!=null),r=>r.pg||0),cT=T('cab');
  const rows=L.map((r,i)=>({v:[i+1,r.p.nama||'',r.p.no_proc||'Belum ada PROC',(r.p.items||[]).length,pOff(r.p).length,r.pg??null,r.l||'',r.ht??null,r.hl||'',r.kn??null,r.cab??null,r.cab!=null&&r.pg?r.cab/r.pg:null]}));
  rows.push({t:'tot',v:['','TOTAL '+L.length+' paket','',sum(L,r=>(r.p.items||[]).length),sum(L,r=>pOff(r.p).length),T('pg'),'',T('ht'),'',T('kn'),cT,kP?cT/kP:null]});
