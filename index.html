@@ -1438,6 +1438,20 @@ table.rnt td.ros b{color:var(--hd)}table.rnt td.ros.lt2 b{color:var(--badt)}
 .ntt{font-style:normal;font-size:10px;font-weight:600;color:#e3a008;background:rgba(227,160,8,.13);border-radius:4px;padding:0 4px;white-space:nowrap}
 .tto{font-style:normal;font-size:10px;font-weight:600;color:var(--ok);white-space:nowrap}
 #pg_rnt small.ntt{display:inline-block;margin-top:2px}
+.rsd{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:8px}
+.rsd .ds.bad b,.rsd .ds.bad em{color:var(--bad,#dc2626)}
+.rsd .ds.wr b{color:#d97706}
+.rsd .ds.ok b{color:var(--ok)}
+.rsd .ds em .ldb{margin-top:3px}
+.rst td{white-space:nowrap}
+.rst tr.nx td{background:rgba(59,130,246,.08)}
+.rst tr.lt0 td{color:var(--mu);font-size:11.5px;background:var(--sb)}
+.rss{font-size:11.5px;font-weight:600;color:var(--mu)}
+.rss.dn{color:var(--ok)}.rss.lt{color:#d97706}.rss.wr{color:#d97706}.rss.bad{color:var(--bad,#dc2626)}
+@media(max-width:560px){.rsd{grid-template-columns:repeat(2,minmax(0,1fr))}.rst td,.rst th{padding:6px 5px;font-size:11px}}
+.rst td:last-child{white-space:normal!important;min-width:110px}
+.rst td:first-child{white-space:normal}
+@media(max-width:560px){.rst td:last-child{min-width:0}.rst td:first-child{min-width:84px}}
 
 </style>
 <style>
@@ -1765,11 +1779,30 @@ async function ldSave(act){const p=document.getElementById('pg_ldp');if(!p)retur
  const N=JSON.parse(JSON.stringify(LD||{}));N.L=N.L||{};
  if(act==='def')delete N.L[k];else{const g=i=>Math.round(+document.getElementById('pg_lx'+i).value),P=g('p'),DL=g('dl'),B=g('b');if(![P,DL,B].every(x=>isFinite(x)&&x>=0&&x<=365)){m.textContent='Isi angka 0–365 hari.';return}N.L[k]={p:P,dl:DL,b:B,d:P+DL+B,n:p.dataset.n,t:new Date().toISOString()}}
  N.diubah=new Date().toISOString();m.textContent='Menyimpan…';
- try{await db.doc('pengadaan/rn-lead').set(N);LDok=true;LD=N;ldClose();rnRender()}catch(x){m.textContent='Gagal menyimpan: '+String(x&&(x.message||x.code)||x).slice(0,80)}}
+ try{await db.doc('pengadaan/rn-lead').set(N);LDok=true;LD=N;ldClose();rnRender();try{if(view2&&$('ovl').classList.contains('on')){view2.t==='paket'?pSheet(view2.k,view2.from,true):view2.t==='item'?sheet(view2.k,true):0}}catch(_){}}catch(x){m.textContent='Gagal menyimpan: '+String(x&&(x.message||x.code)||x).slice(0,80)}}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-ldk]');if(b){e.stopImmediatePropagation();e.preventDefault();ldOpen(b);return}
  const a=t.closest('#pg_ldp [data-lda]');if(a){e.stopImmediatePropagation();ldSave(a.dataset.lda);return}
  if(document.getElementById('pg_ldp')&&!t.closest('#pg_ldp'))ldClose()},true);
 document.addEventListener('keydown',e=>{const p=document.getElementById('pg_ldp');if(!p)return;if(e.key==='Escape'){ldClose();e.stopPropagation()}else if(e.key==='Enter'&&e.target.closest&&e.target.closest('#pg_ldp')){e.preventDefault();ldSave('ok')}},true);
+function rnFind(f){try{return(window.__rn&&window.__rn.length?window.__rn:rnData()).find(f)||null}catch(x){return null}}
+function rnSchH(r,nm){if(!SC)return'<p class="dsec">Schedule procurement</p><p class="empty" style="margin:0 0 8px">Memuat schedule…</p>';if(!r)return'';
+ const rd=r.ros?dd0(r.ros):null,dl=v=>v==null?'':v<0?(-v)+' hari lewat':v===0?'hari ini':'H-'+v;
+ let h='<p class="dsec">Schedule procurement'+(SC.src?' · '+esc(SC.src):'')+'</p>';
+ if(!r.need){return h+'<p class="ddesc">Item paket ini tidak ada di schedule mingguan, jadi target tahapan belum bisa dihitung.</p>'}
+ const st=r.swk?['Swakelola','pengadaan dianggap selesai','ok']:r.kon?['Kontrak',r.tel!=null?(r.tel>0?r.tel+' hari setelah target':r.tel<0?(-r.tel)+' hari lebih awal':'tepat target'):'','ok']:[rnLbl(r.nx),dl(r.nd)+' · target '+fds(r.nT),r.st==='bad'?'bad':r.st==='wr'?'wr':''];
+ h+='<div class="dg rsd">'+[
+  ['Mulai pekerjaan',fdl(r.need),'W'+r.wk+(r.wend?' · s.d. '+fds(r.wend):'')],
+  ['Lead time',r.lead+' hari','produksi '+r.LT.p+' + delivery '+r.LT.dl+' + buffer '+r.LT.b+(window.__ghGate?'':' · <button type="button" class="ldb'+(r.ledt?' ed':'')+'"'+ldA(r,nm||r.nama)+' title="Ubah lead time">ubah</button>'),'',1],
+  ['Target kontrak',fdl(r.T.kontrak),r.A.kontrak&&r.D.has('kontrak')?'realisasi '+fds(r.A.kontrak):'mulai − lead time'],
+  ['Target ROS',fdl(r.ros),r.kon?'ready on site':dl(rd),!r.kon&&rd<0?'bad':''],
+  ['Status',st[0],st[1],st[2]]
+ ].map(([k,v,e,c,raw])=>'<div class="ds'+(c?' '+c:'')+'"><small>'+k+'</small><b>'+esc(v)+'</b><em>'+(raw?e:esc(e))+'</em></div>').join('')+'</div>';
+ const rows=RNS.map(([k,l])=>{const t=r.T[k],dn=r.D.has(k)||(k==='dok'&&r.D.has('spph')&&!(r.X||[]).includes('dok')),a=r.A[k]||(k==='dok'&&r.A.spph),nt=(r.X||[]).includes(k)||(k==='dok'&&(r.X||[]).includes('spph')),d=dd0(t);
+  let s,c='';if(dn){const sl=a&&t?Math.round((a-t)/864e5):null;s='✓ Selesai'+(sl!=null?(sl>0?' · '+sl+' hari terlambat':sl<0?' · '+(-sl)+' hari lebih awal':' · tepat target'):'');c=sl>0?'lt':'dn'}
+  else if(nt){s='Dokumen belum ttd/paraf';c='wr'}else if(t==null){s='–'}else{s=k===r.nx||(k==='dok'&&r.nx==='spph')?'Berikutnya · '+dl(d):d<0?dl(d):'Rencana';c=d<0?'bad':(k===r.nx&&d<=7)?'wr':''}
+  return'<tr class="'+(k===r.nx||(k==='dok'&&r.nx==='spph')?'nx':'')+'"><td class="l">'+l+'</td><td>'+(t?fds(t):'–')+'</td><td>'+(a?fds(a):'–')+'</td><td class="l"><span class="rss '+c+'">'+esc(s)+'</span></td></tr>'}).join('');
+ const ex=[['Produksi / pabrikasi',r.LT.p+' hari',r.LT.p?'selesai '+fdl(r.dlS):'–'],['Delivery',r.LT.dl+' hari','tiba '+fdl(r.ros)],['Buffer',r.LT.b+' hari','ROS → mulai pekerjaan '+fdl(r.need)]].map(([l,a,b])=>'<tr class="lt0"><td class="l">'+l+'</td><td>'+a+'</td><td colspan="2" class="l">'+esc(b)+'</td></tr>').join('');
+ return h+'<div class="bqw"><table class="bq rst"><thead><tr><th class="l">Tahap</th><th>Target</th><th>Realisasi</th><th class="l">Status</th></tr></thead><tbody>'+rows+ex+'</tbody></table></div>'}
 function rnRender(){const g=$('gt'),tb=$('rnt');if(!g||!tb)return;if(!SC){g.innerHTML='<p class="empty">Memuat schedule…</p>';return}
  const L=rnData();window.__rn=L;const act=rnAct(L),late=act.filter(r=>r.nd<0),nk=L.filter(r=>!r.kon&&r.need);
  const nC=AH?sum(L,r=>(rnComp(r)||[]).length):0;
@@ -2087,6 +2120,7 @@ function sheet(k,keep){
  const x=IT.find(i=>i.id===k);if(!x)return;openK=k;view2={t:'item',k};const Lp=L_(x),pg=pagu(x),e=eff(x),[sl]=stLbl(x);
  let h=head(esc(x.no)+' · '+esc(x.bill)+' '+esc(x.billn)+' · '+esc(sl),nm(x));
  h+='<p class="ddesc">'+(x.path?esc(x.path)+'<br>':'')+'Volume <b style="color:var(--hd)">'+fv(x.q)+' '+esc(x.s||'')+'</b>'+'</p>';
+ {const rr=rnFind(r=>!r.pk&&r.nos.includes(x.no));if(rr)h+=rnSchH(rr,rr.nama)}
  h+='<p class="dsec">Rincian budget RBP</p><div class="dg">'+CK.map(c=>'<div class="ds"><small>'+LBL[c]+'</small><b style="color:'+(x[c]?'var(--hd)':'var(--mu)')+'">'+rp(x[c])+'</b><em>'+(x.T?pct(x[c]/x.T):'')+(x[c]&&x.q?' · '+rp(x[c]/x.q)+'/'+esc(x.s||'sat'):'')+'</em></div>').join('')+'<div class="ds" style="background:var(--prs)"><small>Total budget</small><b>'+rp(x.T)+'</b><em>'+(x.q?rp(x.T/x.q)+' / '+esc(x.s||'sat'):'')+'</em></div></div>';
  h+=ahspH(x);
  h+='<p class="dsec">Budget digunakan (pagu pengadaan)</p><div class="pg"><div style="flex:1;min-width:200px"><small>Budget digunakan</small><span class="pv">'+rp(pg)+'</span><small>'+(Lp.length?'Jumlah pagu '+Lp.length+' paket pengadaan · '+pct(x.T?pg/x.T:0)+' dari total budget · sisa '+rp(x.T-pg):'Belum ada paket pengadaan yang memakai budget item ini')+'</small></div>'+(e!=null?'<div><small>Efisiensi</small><span class="pv '+(e>=0?'pos':'neg')+'">'+rp(e)+'</span><small>'+pct(paguW(x)?e/paguW(x):0)+'</small></div>':'')+'</div>';
@@ -2109,6 +2143,7 @@ function pSheet(id,from,keep){
  if(p.ket)h+='<p class="ddesc">'+esc(p.ket)+'</p>';
  h+='<div class="pills" style="margin:4px 0 12px"><span class="pill">Jenis pengadaan: '+esc(p.metode||'belum diisi')+'</span>'+(p.jenis?'<span class="pill">Kategori biaya: '+esc(p.jenis)+'</span>':'')+'</div>';
  h+=stats([['Budget digunakan (pagu)',esc(rp(pg)),its.length+' item BOQ'],['Penawaran terendah',lo?esc(rp(lo.nilai)):'–',lo?esc(lo.rekanan):O.length+' penawaran'],['Nilai kontrak / usulan',pKon(p)?esc(rp(pKon(p))):'–',esc(p.pemenang||'belum ada pemenang')],['Efisiensi',e!=null?esc(rp(e)):'–',e!=null?pct(pg?e/pg:0):'',e==null?'':e>=0?'ok':'bad']]);
+ h+=rnSchH(rnFind(r=>r.pk===p._id),p.nama);
  h+='<p class="dsec">Item BOQ &amp; pagu dalam paket</p><div class="bqw"><table class="bq pkit"><thead><tr><th class="l">No</th><th class="l">Item pekerjaan</th><th class="l">Sat</th><th>Volume</th><th>Total budget</th><th>Pagu paket</th><th>Nilai kontrak</th><th>Efisiensi</th></tr></thead><tbody>'+(S0=>its.map(a=>{const x=IT.find(i=>i.no===a.no)||{};const ef=p.pemenang&&a.kontrak!=null?a.pagu-a.kontrak:null;return hdTr(a.no,S0,8)+'<tr><td class="l">'+(x.id?'<button type="button" class="lnk" data-popen="'+esc(x.id)+'">'+esc(a.no)+'</button>':esc(a.no))+'</td><td class="l u">'+esc(x.u?nm(x):'')+(a.ket?'<span style="display:block;color:var(--mu);font-size:11px">'+esc(a.ket)+'</span>':'')+'</td><td class="l">'+esc(x.s||'')+'</td><td>'+fv(x.q)+'</td><td>'+fv(Math.round(x.T||0))+'</td><td>'+(a.pagu0!=null?'<span title="Belum ada penawaran untuk item ini, pagu tidak dihitung" style="color:var(--mu)">0<small style="display:block;text-decoration:line-through">'+fv(Math.round(a.pagu0))+'</small></span>':fv(Math.round(a.pagu)))+'</td><td>'+(a.kontrak!=null&&p.pemenang?fv(Math.round(a.kontrak)):'–')+'</td><td class="'+(ef==null?'':ef>=0?'lo':'hi2')+'">'+(ef!=null?fv(Math.round(ef)):'–')+'</td></tr>'}).join(''))(new Set())+'<tr class="ft"><td></td><td class="l">TOTAL</td><td></td><td></td><td>'+fv(Math.round(sum(its,a=>(IT.find(i=>i.no===a.no)||{}).T)))+'</td><td>'+fv(Math.round(pg))+'</td><td>'+(pKon(p)?fv(Math.round(pKon(p))):'–')+'</td><td>'+(e!=null?fv(Math.round(e)):'–')+'</td></tr></tbody></table></div>'+(p.pagu_ket?'<p class="bqs">'+esc(p.pagu_ket)+'</p>':'');
  const dk=Array.isArray(p.dokumen)?p.dokumen:[];
  const dS=f=>{if(f.tahap&&STG.some(([k])=>k===f.tahap))return f.tahap;const z=(f.nama||'')+' '+(f.nomor||'');return /PTAP|Penunjukan Pemenang/i.test(z)?'tetap':/SPEN|REKP|Persetujuan/i.test(z)?'setuju':/\/SP-|\/SPK-|\/SPB-|kontrak/i.test(z)?'kontrak':/DPEN|SLIST|evaluasi/i.test(z)?'eval':/KLANEG|negosiasi/i.test(z)?'nego':/\bAAN\b|aanwijzing|pemberian penjelasan/i.test(z)?'aan':/SPPH|undangan/i.test(z)?'spph':/DTEN|dokumen pemilihan/i.test(z)?'dok':/\bRUP\b/.test(z)?'rup':/penawaran|proposal|\bSPH\b|quotation/i.test(z)?'pnw':(STG[Math.max(0,n-1)]||STG[0])[0]};
