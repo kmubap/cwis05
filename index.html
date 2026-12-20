@@ -18,6 +18,7 @@
     if(/(^|\/)boq\.json(\?|$)/.test(s))return P.then(function(){return new Response(JSON.stringify(DATA.boq),{headers:{'content-type':'application/json'}})});
     if(/(^|\/)eva\.json(\?|$)/.test(s))return P.then(function(){return DATA.eva?new Response(JSON.stringify(DATA.eva),{headers:{'content-type':'application/json'}}):new Response('{}',{status:404})});
     if(/(^|\/)sched\.json(\?|$)/.test(s))return P.then(function(){return DATA.sched?new Response(JSON.stringify(DATA.sched),{headers:{'content-type':'application/json'}}):new Response('{}',{status:404})});
+    if(/(^|\/)spek\.json(\?|$)/.test(s))return P.then(function(){return DATA.spek?new Response(JSON.stringify(DATA.spek),{headers:{'content-type':'application/json'}}):new Response('{}',{status:404})});
     if(/(^|\/)ahsp\.json(\?|$)/.test(s))return P.then(function(){return new Response(JSON.stringify(DATA.ahsp||{}),{headers:{'content-type':'application/json'}})});
     return of.apply(window,arguments)};
   var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
@@ -1479,7 +1480,7 @@ table.rnt td.ros b{color:var(--hd)}table.rnt td.ros.lt2 b{color:var(--badt)}
 .prb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;margin-right:6px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pr) 55%,transparent);background:color-mix(in srgb,var(--pr) 16%,transparent);color:var(--tx);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .prb:hover{background:color-mix(in srgb,var(--pr) 28%,transparent)}.prb .s{width:16px;height:16px}
 #pg_pres{position:fixed;inset:0;z-index:9999;background:#0b1530;overflow:hidden;cursor:pointer;color:#0f1b3d;font-family:inherit}
-#pg_pres .prs{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:#fff;box-sizing:border-box;padding:44px 64px 60px;display:none;transform-origin:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#pg_pres .prs{position:absolute;left:50%;top:50%;width:1280px;height:800px;background:#fff;box-sizing:border-box;padding:44px 64px 60px;display:none;transform-origin:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 #pg_pres .prs.on{display:block}
 #pg_pres .prh{display:flex;align-items:center;gap:22px;border-bottom:3px solid #1d3a8a;padding-bottom:14px;margin-bottom:22px}
 #pg_pres .prl{display:flex;gap:10px;align-items:center}#pg_pres .prl img{height:52px;width:auto}
@@ -1547,6 +1548,16 @@ table.rnt td.ros b{color:var(--hd)}table.rnt td.ros.lt2 b{color:var(--badt)}
 #pg_pres .prtb th:nth-child(1){width:118px}#pg_pres .prtb th:nth-child(3){width:96px}#pg_pres .prtb th:nth-child(4){width:108px}#pg_pres .prtb th:nth-child(5){width:150px}#pg_pres .prtb th:nth-child(6){width:340px}
 #pg_pres .prsch th:nth-child(n){width:auto}#pg_pres .prsch{table-layout:auto}
 #pg_pres .prtb td:nth-child(5){white-space:normal}
+
+#pg_pres .prtb td.prket span.prsp{margin-top:3px;color:#6b21a8;font-size:12.5px}#pg_pres .prtb td.prket span.prsp b{color:#6b21a8}
+#pg_pres .prspg{display:flex;gap:18px;align-items:flex-start}#pg_pres .prcol{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+#pg_pres .prspc{border:1px solid #dfe4ef;border-top:4px solid #1d3a8a;border-radius:12px;padding:12px 16px 10px;background:#fff}
+#pg_pres .prsph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+#pg_pres .prsph em{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:#1d3a8a;border-radius:6px;padding:2px 8px}
+#pg_pres .prsph b{font-size:18px;color:#0f1b3d;flex:1}#pg_pres .prsph small{font-size:12px;color:#8a93ab}
+#pg_pres .prspc ul{margin:0;padding-left:18px}#pg_pres .prspc li{font-size:14px;line-height:1.4;color:#33405e;margin:2px 0}
+#pg_pres .prspi{margin:6px 0 0;font-size:12.5px;color:#6b21a8}
+#pg_pres .prspr{border-top-color:#8a93ab}#pg_pres .prspr em{background:#8a93ab}
 
 </style>
 <style>
@@ -2397,14 +2408,20 @@ function prKet(p,a){const x=IT.find(i=>i.no===a.no);const L=AH&&x?(AH[a.no]||[])
   if(z[0]==='M')add('m',own?'material pekerjaan':n);else if(z[0]==='U')add('u',n);else if(z[0]==='A')add('a',own?'peralatan pekerjaan':n);else{if(PRL.test(n))add('u',n);else if(PRA.test(n))add('a',n);else add('s',own?'pemasangan / pelaksanaan':n)}});
  const f=(t,L)=>L.length?'<span><b>'+t+'</b> '+esc(L.slice(0,6).join(', ')+(L.length>6?' +'+(L.length-6)+' lainnya':''))+'</span>':'';
  return f('Material',G.m)+f('Tenaga',G.u)+f('Alat',G.a)+f('Subkon',G.s)}
+let SP=null,SPp=null;const spLoad=()=>SPp||(SPp=fetch('spek.json').then(r=>r.ok?r.json():null).then(j=>SP=j).catch(()=>null));
+function spOf(a){if(!SP)return[];const x=IT.find(i=>i.no===a.no)||{},u=(x.u||'')+' '+(a.ket||'');for(const m of SP.M){if(new RegExp(m[0]).test(a.no)){let L=m[1].slice();(m[2]||[]).forEach(([re,k])=>{if(new RegExp(re,'i').test(u)&&!L.includes(k))L.push(k)});return L.filter(k=>SP.S[k])}}return[]}
 function prSlides(p){const its=(p.items||[]).filter(a=>IT.some(i=>i.no===a.no)),r=rnFind(z=>z.pk===p._id),S=[],lg=[...document.querySelectorAll('header img.blg')].map(i=>'<img src="'+i.src+'" alt="">').join('');
  const hd=(t,s)=>'<div class="prh"><div class="prl">'+lg+'</div><div class="prt"><small>'+esc((p.no_proc?p.no_proc+' · ':'')+p.nama)+'</small><b>'+t+'</b>'+(s?'<span>'+s+'</span>':'')+'</div></div>';
  const ft='<div class="prf"><span>Sewerage Pipe Installation Genuk A – CWIS-05 · KMU–Abipraya Joint Operation</span><span class="prn"></span></div>';
  const cats=its.map(a=>prCat(p,a)),cn={};cats.forEach(c=>c.forEach(k=>cn[k]=(cn[k]||0)+1));
  const chip=k=>'<em class="prc c'+k+'">'+PRC[k]+'</em>';
  S.push('<div class="prs prcov"><div class="prl">'+lg+'</div><small class="prk">'+esc(p.no_proc||'Paket pengadaan')+'</small><h1>'+esc(p.nama)+'</h1><p>Penjelasan lingkup pekerjaan, kategori item dan jadwal</p><div class="prm"><div><small>Jumlah item pekerjaan</small><b>'+its.length+' item</b></div><div><small>Kategori</small><b>'+(CK.filter(k=>cn[k]).map(chip).join(' ')||'–')+'</b></div>'+(r&&r.need?'<div><small>Mulai pekerjaan</small><b>'+fdl(r.need)+'</b></div>':'')+'</div><div class="prd">Proyek Sewerage Pipe Installation Genuk A – CWIS-05 · Semarang, '+fdl(today)+'</div></div>');
- const rows=[];const seen=new Set();its.forEach((a,i)=>{const x=IT.find(z=>z.no===a.no)||{};xlHd(a.no,seen).forEach(h=>rows.push({h:h.v}));rows.push({no:a.no,u:x.u?nm(x):'',s:x.s||'',q:x.q,c:cats[i],k:prKet(p,a)})});
+ const rows=[];const seen=new Set();its.forEach((a,i)=>{const x=IT.find(z=>z.no===a.no)||{};xlHd(a.no,seen).forEach(h=>rows.push({h:h.v}));{const sp=spOf(a);rows.push({no:a.no,u:x.u?nm(x):'',s:x.s||'',q:x.q,c:cats[i],k:prKet(p,a)+(sp.length?'<span class="prsp"><b>Spek.</b> pasal '+sp.map(k=>esc(SP.S[k].r)).join(', ')+'</span>':'')})}});
  S.push('<div class="prs" data-lk="1">'+hd('Lingkup Pekerjaan','')+'<table class="prtb"><thead><tr><th class="l">No. item</th><th class="l">Uraian pekerjaan</th><th>Satuan</th><th class="n">Volume</th><th class="l">Kategori</th><th class="l">Keterangan (termasuk)</th></tr></thead><tbody>'+rows.map(o=>o.h?'<tr class="prg"><td colspan="6">'+esc(o.h)+'</td></tr>':'<tr><td class="l nw">'+esc(o.no)+'</td><td class="l">'+esc(o.u)+'</td><td>'+esc(o.s)+'</td><td class="n">'+fv(o.q)+'</td><td class="l">'+o.c.map(chip).join(' ')+'</td><td class="l prket">'+(o.k||'–')+'</td></tr>').join('')+'</tbody></table><p class="prn2">Kategori dari komponen analisa harga satuan (AHSP) item: <b>Upah</b> tenaga kerja · <b>Material</b> bahan · <b>Alat</b> peralatan · <b>Subkontraktor</b> pekerjaan subkontraktor/borongan. Kategori pertama = komponen terbesar. Keterangan memuat komponen yang termasuk dalam item.</p>'+ft+'</div>');
+ if(SP){const SM=new Map();its.forEach(a=>spOf(a).forEach(k=>{if(!SM.has(k))SM.set(k,[]);SM.get(k).push(a.no)}));
+  const ks=[...SM.keys()].sort((a,b)=>SP.S[a].p-SP.S[b].p),wb=ks.filter(k=>SP.S[k].b.length),rf=ks.filter(k=>!SP.S[k].b.length);
+  const itl=L=>{const u=[...new Set(L)];return u.length>6?u.slice(0,6).join(', ')+' +'+(u.length-6)+' item':u.join(', ')};
+  if(wb.length||rf.length)S.push('<div class="prs" data-sp="1">'+hd('Spesifikasi Teknis','Ketentuan utama yang berlaku untuk item pekerjaan paket ini')+'<div class="prspg">'+wb.map(k=>{const o=SP.S[k];return'<div class="prspc"><div class="prsph"><em>Pasal '+esc(o.r)+'</em><b>'+esc(o.t)+'</b><small>hlm. '+o.p+'</small></div><ul>'+o.b.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><p class="prspi">Berlaku untuk item: '+esc(itl(SM.get(k)))+'</p></div>'}).join('')+(rf.length?'<div class="prspc prspr"><div class="prsph"><em>Acuan lain</em><b>Pasal terkait</b></div><ul>'+rf.map(k=>'<li>Pasal '+esc(SP.S[k].r)+' '+esc(SP.S[k].t)+' (hlm. '+SP.S[k].p+')</li>').join('')+'</ul></div>':'')+'</div><p class="prn2">Sumber: '+esc(SP.src)+'. Ringkasan; ketentuan lengkap mengikuti dokumen spesifikasi teknis.</p>'+ft+'</div>')}
  const sm=CK.filter(k=>cn[k]).map(k=>'<div class="prk2 c'+k+'"><b>'+cn[k]+'</b><span>item '+(k==='S'?'pekerjaan subkontraktor':'mengandung '+PRC[k].toLowerCase())+'</span>'+'</div>').join('');
  if(sm)S.push('<div class="prs">'+hd('Kategori Item','Pengelompokan item pekerjaan menurut jenis sumber daya')+'<div class="prk2w">'+sm+'</div><div class="prlst'+(its.length>60?' sm':'')+'">'+CK.filter(k=>cn[k]).map(k=>'<div><h4>'+chip(k)+'</h4><p>'+its.filter((a,i)=>cats[i].includes(k)).map(a=>esc(a.no)).join(', ')+'</p></div>').join('')+'</div>'+ft+'</div>');
  if(r&&r.need){const st=RNS.map(([k,l])=>{const dn=r.D.has(k)||(k==='dok'&&r.D.has('spph')),a=r.A[k]||(k==='dok'&&r.A.spph)||null;return{l,d:dn?a:r.T[k],dn}});
@@ -2415,11 +2432,11 @@ function prSlides(p){const its=(p.items||[]).filter(a=>IT.some(i=>i.no===a.no)),
  S.push('<div class="prs prcov prend"><div class="prl">'+lg+'</div><h1>Terima kasih</h1><p>Sesi tanya jawab</p><div class="prd">'+esc((p.no_proc?p.no_proc+' · ':'')+p.nama)+'</div></div>');
  return S}
 let PRI=0;
-function prOpen(id){const p=PK.find(q=>q._id===id);if(!p)return;const S=prSlides(p);let o=document.getElementById('pg_pres');if(o)o.remove();
+function prOpen(id){const p=PK.find(q=>q._id===id);if(!p)return;if(!SP&&!window.__spTry){window.__spTry=1;spLoad().then(()=>prOpen(id));return}const S=prSlides(p);let o=document.getElementById('pg_pres');if(o)o.remove();
  document.body.insertAdjacentHTML('beforeend','<div id="pg_pres" role="dialog" aria-label="Presentasi paket"><div class="prst">'+S.join('')+'</div><div class="prnav"><button type="button" data-prv="-1" aria-label="Sebelumnya">‹</button><span id="pg_prc"></span><button type="button" data-prv="1" aria-label="Berikutnya">›</button><button type="button" data-prx aria-label="Keluar">✕</button></div></div>');
- o=document.getElementById('pg_pres');prPage(o);PRI=0;prGo(0);prFit();try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
+ o=document.getElementById('pg_pres');prPage(o);prPageSp(o);PRI=0;prGo(0);prFit();try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
 function prPage(o){const sl=o.querySelector('.prs[data-lk]');if(!sl)return;sl.classList.add('on');sl.style.visibility='hidden';
- sl.querySelector('.prt').insertAdjacentHTML('beforeend','<span class="prpg">Bagian 1 dari 1</span>');const tb=sl.querySelector('tbody'),note=sl.querySelector('.prn2'),R=[...tb.children],LIM=720-64,pages=[];note.remove();tb.innerHTML='';const tab=sl.querySelector('table');
+ sl.querySelector('.prt').insertAdjacentHTML('beforeend','<span class="prpg">Bagian 1 dari 1</span>');const tb=sl.querySelector('tbody'),note=sl.querySelector('.prn2'),R=[...tb.children],LIM=800-64,pages=[];note.remove();tb.innerHTML='';const tab=sl.querySelector('table');
  const bot=()=>tab.offsetTop+tab.offsetHeight;let cur=[];
  R.forEach(r=>{tb.appendChild(r);if(bot()>LIM&&cur.some(z=>!z.classList.contains('prg'))){tb.removeChild(r);const tl=[];while(cur.length&&cur[cur.length-1].classList.contains('prg'))tl.unshift(cur.pop());pages.push(cur);cur=tl.concat([r]);tb.innerHTML='';cur.forEach(z=>tb.appendChild(z))}else cur.push(r)});
  sl.querySelector('.prf').before(note);const nb=()=>note.offsetTop+note.offsetHeight;const carry=[];
@@ -2428,7 +2445,14 @@ function prPage(o){const sl=o.querySelector('.prs[data-lk]');if(!sl)return;sl.cl
  const tpl=sl.cloneNode(true);tpl.querySelector('tbody').innerHTML='';sl.classList.remove('on');sl.style.visibility='';
  const out=pages.filter(L=>L.length).map((L,i,A)=>{const e=tpl.cloneNode(true);e.removeAttribute('data-lk');e.style.visibility='';e.classList.remove('on');const t=e.querySelector('tbody');L.forEach(z=>t.appendChild(z));const pp=e.querySelector('.prpg');if(A.length>1)pp.textContent='Bagian '+(i+1)+' dari '+A.length;else pp.remove();if(i===A.length-1)e.querySelector('.prf').before(note);return e});
  out.forEach(e=>sl.before(e));sl.remove()}
-function prFit(){const o=document.getElementById('pg_pres');if(!o)return;const s=Math.min(o.clientWidth/1280,o.clientHeight/720);o.querySelectorAll('.prs').forEach(e=>e.style.transform='translate(-50%,-50%) scale('+s+')')}
+function prPageSp(o){const sl=o.querySelector('.prs[data-sp]');if(!sl)return;sl.classList.add('on');sl.style.visibility='hidden';sl.querySelector('.prt').insertAdjacentHTML('beforeend','<span class="prpg">Bagian 1 dari 2</span>');
+ const g=sl.querySelector('.prspg'),note=sl.querySelector('.prn2'),C=[...g.children],LIM=800-64,pages=[];g.innerHTML='';
+ const mk=()=>{g.innerHTML='<div class="prcol"></div><div class="prcol"></div>';return[...g.children]};let cols=mk(),cur=[];
+ const bot=()=>note.offsetTop+note.offsetHeight;
+ C.forEach(c=>{const col=cols[0].offsetHeight<=cols[1].offsetHeight?0:1;cols[col].appendChild(c);if(bot()>LIM&&cur.length){c.remove();pages.push(cur);cols=mk();cur=[];cols[0].appendChild(c)}cur.push([c,c.parentNode===cols[0]?0:1])});pages.push(cur);
+ const tpl=sl.cloneNode(true);tpl.querySelector('.prspg').innerHTML='';sl.classList.remove('on');sl.style.visibility='';
+ pages.filter(L=>L.length).forEach((L,i,A)=>{const e=tpl.cloneNode(true);e.removeAttribute('data-sp');e.style.visibility='';e.classList.remove('on');const gg=e.querySelector('.prspg');gg.innerHTML='<div class="prcol"></div><div class="prcol"></div>';L.forEach(([c,k])=>gg.children[k].appendChild(c));const pp=e.querySelector('.prpg');if(A.length>1)pp.textContent='Bagian '+(i+1)+' dari '+A.length;else pp.remove();sl.before(e)});sl.remove()}
+function prFit(){const o=document.getElementById('pg_pres');if(!o)return;const s=Math.min(o.clientWidth/1280,o.clientHeight/800);o.querySelectorAll('.prs').forEach(e=>e.style.transform='translate(-50%,-50%) scale('+s+')')}
 function prGo(d){const o=document.getElementById('pg_pres');if(!o)return;const L=o.querySelectorAll('.prs');PRI=Math.max(0,Math.min(L.length-1,PRI+d));L.forEach((e,i)=>e.classList.toggle('on',i===PRI));L.forEach((e,i)=>{const n=e.querySelector('.prn');if(n)n.textContent=(i+1)+' / '+L.length});document.getElementById('pg_prc').textContent=(PRI+1)+' / '+L.length}
 function prClose(){const o=document.getElementById('pg_pres');if(!o)return;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});o.remove()}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-pres]');if(b){e.stopImmediatePropagation();e.preventDefault();prOpen(b.dataset.pres);return}
