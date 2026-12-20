@@ -1475,6 +1475,70 @@ table.rnt td.ros b{color:var(--hd)}table.rnt td.ros.lt2 b{color:var(--badt)}
 #pg_ks .kslg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mu);margin-top:6px}
 #pg_ks .kslg i{display:inline-block;width:18px;height:0;vertical-align:middle;margin-right:6px;border-top:3px solid var(--ok)}
 #pg_ks .kslg i.lp{border-top:2.5px dashed var(--pr)}#pg_ks .kslg i.ln{border-top:1.5px dashed var(--wr)}
+/* Present */
+.prb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;margin-right:6px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pr) 55%,transparent);background:color-mix(in srgb,var(--pr) 16%,transparent);color:var(--tx);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.prb:hover{background:color-mix(in srgb,var(--pr) 28%,transparent)}.prb .s{width:16px;height:16px}
+#pg_pres{position:fixed;inset:0;z-index:9999;background:#0b1530;overflow:hidden;cursor:pointer;color:#0f1b3d;font-family:inherit}
+#pg_pres .prs{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:#fff;box-sizing:border-box;padding:44px 64px 60px;display:none;transform-origin:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#pg_pres .prs.on{display:block}
+#pg_pres .prh{display:flex;align-items:center;gap:22px;border-bottom:3px solid #1d3a8a;padding-bottom:14px;margin-bottom:22px}
+#pg_pres .prl{display:flex;gap:10px;align-items:center}#pg_pres .prl img{height:52px;width:auto}
+#pg_pres .prt{display:flex;flex-direction:column}#pg_pres .prt small{font-size:15px;color:#5b6785;font-weight:600}
+#pg_pres .prt b{font-size:34px;line-height:1.15;color:#0f1b3d}#pg_pres .prt span{font-size:16px;color:#5b6785;margin-top:2px}
+#pg_pres .prf{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;font-size:13px;color:#8a93ab;border-top:1px solid #e3e7f0;padding-top:8px}
+#pg_pres .prcov{display:none;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#fff 55%,#eef2fb)}
+#pg_pres .prcov.on{display:flex}
+#pg_pres .prcov .prl img{height:80px}#pg_pres .prcov .prl{margin-bottom:40px}
+#pg_pres .prk{font-size:20px;font-weight:700;letter-spacing:.12em;color:#1d3a8a;text-transform:uppercase}
+#pg_pres .prcov h1{font-size:58px;line-height:1.1;margin:10px 0 14px;color:#0f1b3d;max-width:1100px}
+#pg_pres .prcov>p{font-size:22px;color:#5b6785;margin:0 0 34px}
+#pg_pres .prm{display:flex;gap:18px}#pg_pres .prm>div{background:#fff;border:1px solid #dfe4ef;border-radius:14px;padding:14px 20px;min-width:200px}
+#pg_pres .prm small{display:block;font-size:14px;color:#5b6785;margin-bottom:4px}#pg_pres .prm b{font-size:24px;color:#0f1b3d}
+#pg_pres .prd{position:absolute;left:64px;bottom:34px;font-size:15px;color:#5b6785}
+#pg_pres .prtb{width:100%;border-collapse:collapse;font-size:19px}
+#pg_pres .prtb th{background:#1d3a8a;color:#fff;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;text-align:center}
+#pg_pres .prtb td{padding:9px 12px;border-bottom:1px solid #e3e7f0;text-align:center;vertical-align:top}
+#pg_pres .prtb .l{text-align:left}#pg_pres .prtb .n{text-align:right;font-variant-numeric:tabular-nums}#pg_pres .prtb .nw{white-space:nowrap;font-weight:700;color:#1d3a8a}
+#pg_pres .prtb tr.prg td{background:#eef2fb;color:#1d3a8a;font-weight:700;font-size:15px;text-align:left;padding:6px 12px}
+#pg_pres .prc{display:inline-block;font-style:normal;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;margin:1px 2px 1px 0;color:#fff}
+#pg_pres .prc.cU{background:#c2410c}#pg_pres .prc.cM{background:#1d4ed8}#pg_pres .prc.cA{background:#047857}#pg_pres .prc.cS{background:#6b21a8}
+#pg_pres .prn2{font-size:14px;color:#5b6785;margin-top:14px}
+#pg_pres .prk2w{display:flex;gap:18px;margin:10px 0 26px}#pg_pres .prk2{flex:1;border-radius:16px;padding:22px 24px;color:#fff}
+#pg_pres .prk2.cU{background:#c2410c}#pg_pres .prk2.cM{background:#1d4ed8}#pg_pres .prk2.cA{background:#047857}#pg_pres .prk2.cS{background:#6b21a8}
+#pg_pres .prk2 b{display:block;font-size:56px;line-height:1}#pg_pres .prk2 span{font-size:18px}
+#pg_pres .prlst{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 30px}#pg_pres .prlst h4{margin:0 0 4px}#pg_pres .prlst p{margin:0;font-size:16px;color:#33405e;line-height:1.5}
+#pg_pres .prtl{position:relative;height:170px;margin:6px 10px 18px}
+#pg_pres .prax{position:absolute;left:0;right:0;top:85px;height:4px;background:#c8d1e6;border-radius:2px}
+#pg_pres .prev{position:absolute;top:0;height:170px;width:0}
+#pg_pres .prev b{position:absolute;left:-8px;top:79px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #1d3a8a;box-sizing:border-box}
+#pg_pres .prev.dn b{background:#1d3a8a}#pg_pres .prev.x b{border-color:#c2410c;background:#c2410c}
+#pg_pres .prev span{position:absolute;left:-60px;width:120px;text-align:center;font-size:13px;line-height:1.2;color:#0f1b3d;bottom:100px}
+#pg_pres .prev.dw span{bottom:auto;top:102px}#pg_pres .prev span small{display:block;font-weight:700;color:#1d3a8a}
+#pg_pres .prtd{position:absolute;top:60px;height:54px;border-left:2px dashed #d97706}#pg_pres .prtd em{position:absolute;top:-18px;left:-30px;width:60px;text-align:center;font-size:12px;font-style:normal;color:#d97706;font-weight:700}
+#pg_pres .prsch{font-size:16px}#pg_pres .prsch td{padding:5px 12px}
+#pg_pres .prend{align-items:center;text-align:center}#pg_pres .prend .prd{left:0;right:0}
+#pg_pres .prnav{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;opacity:.35;transition:opacity .2s;cursor:default}
+#pg_pres:hover .prnav{opacity:1}
+#pg_pres .prnav button{width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
+#pg_pres .prnav span{color:#fff;font-size:13px;min-width:50px;text-align:center}
+@media print{#pg_pres{display:none}}
+#pg_pres .prtb td:last-child{white-space:nowrap}
+#pg_pres .prtb td{padding:8px 12px}
+#pg_pres .prsh{font-size:18px;color:#1d3a8a;text-transform:uppercase;letter-spacing:.06em;margin:6px 0 14px}
+#pg_pres .prstp{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(9,1fr);position:relative}
+#pg_pres .prstp li{position:relative;text-align:center;padding:0 4px}
+#pg_pres .prstp li:before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:#c8d1e6;z-index:0}
+#pg_pres .prstp li:first-child:before{display:none}
+#pg_pres .prstp li.dn:before,#pg_pres .prstp li.nx:before{background:#1d3a8a}
+#pg_pres .prstp b{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid #c8d1e6;color:#5b6785;font-size:18px;box-sizing:border-box}
+#pg_pres .prstp li.dn b{background:#1d3a8a;border-color:#1d3a8a;color:#fff}
+#pg_pres .prstp li.nx b{border-color:#d97706;color:#d97706}
+#pg_pres .prstp span{display:block;font-size:15px;font-weight:700;margin-top:10px;line-height:1.2;color:#0f1b3d}
+#pg_pres .prstp small{display:block;font-size:14px;color:#5b6785;margin-top:4px}
+#pg_pres .prpl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#pg_pres .prpl>div{border:1px solid #dfe4ef;border-left:5px solid #c2410c;border-radius:12px;padding:14px 18px}
+#pg_pres .prpl small{display:block;font-size:14px;color:#5b6785}#pg_pres .prpl b{font-size:24px;color:#0f1b3d}
+#pg_pres .prlst.sm p{font-size:12.5px;line-height:1.4}
 
 </style>
 <style>
@@ -2192,7 +2256,7 @@ function pList(keep){view2={t:'plist'};openK='plist';const L=plData();
 function pSheet(id,from,keep){
  const p=PK.find(q=>q._id===id);if(!p)return;window.__pkC=[];const hdTr=(no,S,n)=>xlHd(no,S).map(x=>'<tr class="lvh lv'+lvc(x)+'"><td class="l">'+esc(x.no||'')+'</td><td class="l" colspan="'+(n-1)+'">'+esc(x.v||'')+'</td></tr>').join('');openK=from||null;view2={t:'paket',k:id,from};const t=p.tahap||{},O=[...pOff(p)].sort((a,b)=>a.nilai-b.nilai),lo=O[0],pg=pPagu(p),e=pEff(p),[sl]=pSt(p),n=pLvl(p),its=p.items||[];
  const back=from?'<button type="button" class="lnk" style="margin-bottom:8px;display:inline-block" data-popen="'+esc(from)+'">← Kembali ke item '+esc((IT.find(i=>i.id===from)||{}).no||'')+'</button>':'';
- window.__pkx={p,its,pg,e,sl};let h=head('Paket pengadaan'+(p.no_proc?' · '+esc(p.no_proc):'')+' · '+esc(sl),p.nama,back).replace('<button class="ib" id="pg_shX"',XBD+'<button class="ib" id="pg_shX"');
+ window.__pkx={p,its,pg,e,sl};let h=head('Paket pengadaan'+(p.no_proc?' · '+esc(p.no_proc):'')+' · '+esc(sl),p.nama,back).replace('<button class="ib" id="pg_shX"','<button type="button" class="prb" data-pres="'+esc(p._id)+'" title="Tampilkan presentasi paket (tanpa nilai pagu/budget)"><svg viewBox="0 0 24 24" class="s"><path d="M3 4h18v12H3zM12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>Present</button>'+XBD+'<button class="ib" id="pg_shX"');
  if(p.ket)h+='<p class="ddesc">'+esc(p.ket)+'</p>';
  h+='<div class="pills" style="margin:4px 0 12px"><span class="pill">Jenis pengadaan: '+esc(p.metode||'belum diisi')+'</span>'+(p.jenis?'<span class="pill">Kategori biaya: '+esc(p.jenis)+'</span>':'')+'</div>';
  h+=stats([['Budget digunakan (pagu)',esc(rp(pg)),its.length+' item BOQ'],['Penawaran terendah',lo?esc(rp(lo.nilai)):'–',lo?esc(lo.rekanan):O.length+' penawaran'],['Nilai kontrak / usulan',pKon(p)?esc(rp(pKon(p))):'–',esc(p.pemenang||'belum ada pemenang')],[e!=null&&e<0?'Budget Fail':'Efisiensi',e!=null?esc(rp(Math.abs(e))):'–',e!=null?pct(pg?Math.abs(e)/pg:0):'',e==null?'':e>=0?'ok':'bad']]);
@@ -2313,6 +2377,42 @@ async function swkClick(b){const box=b.closest('#pg_swk'),c=box.querySelector('.
 document.addEventListener('change',async e=>{const inp=e.target;if(!(inp&&inp.type==='file'&&inp.closest))return;const box=inp.closest('.upl');if(!box)return;const f=inp.files&&inp.files[0];if(!f)return;const m=box.querySelector('.um'),id=box.dataset.upk,st=box.dataset.ust,raw=RAW.find(q=>q._id===id);if(!raw||!ASX||!db){m.textContent='Unggah tidak tersedia.';return}
  m.textContent='Mengunggah '+f.name+'…';try{const r=await ASX.upload(f);const nm=f.name.replace(/\.[^.]+$/,'');const dk=(Array.isArray(raw.dokumen)?raw.dokumen:[]).concat([{nama:nm,tahap:st,tgl:iso(today),url:'/_blob/'+r.id,asset_id:r.id,file:'Unggahan dashboard: '+f.name,diunggah:new Date().toISOString()}]);await db.doc('pengadaan/'+id).update({dokumen:dk});m.textContent='Tersimpan.'}catch(err){m.textContent='Gagal: '+(err&&err.message||err);inp.value=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#pg_swk .swkc')){e.preventDefault();const b=e.target.closest('#pg_swk').querySelector('[data-swk=ok]');b&&b.click()}});
+/* ===== Present mode (tanpa nilai) ===== */
+const PRC={U:'Upah',M:'Material',A:'Alat',S:'Lainnya'},PRJ={Upah:'U',Material:'M',Alat:'A'};
+function prCat(p,a){const x=IT.find(i=>i.no===a.no);const L=AH&&x?(AH[a.no]||[]).filter(z=>+z[5]):[];
+ if(L.length){let ix=null;try{ix=wIdx(x,L,a)}catch(_){ix=null}if(!ix||!ix.length)ix=L.map((_,i)=>i);const M={};ix.forEach(i=>{const z=L[i];if(z){const c=PRC[z[0]]?z[0]:'S';M[c]=(M[c]||0)+(+z[5]||0)}});const k=Object.keys(M).sort((a,b)=>M[b]-M[a]);if(k.length)return k}
+ return[PRJ[p.jenis]||'S']}
+function prSlides(p){const its=(p.items||[]).filter(a=>IT.some(i=>i.no===a.no)),r=rnFind(z=>z.pk===p._id),S=[],lg=[...document.querySelectorAll('header img.blg')].map(i=>'<img src="'+i.src+'" alt="">').join('');
+ const hd=(t,s)=>'<div class="prh"><div class="prl">'+lg+'</div><div class="prt"><small>'+esc((p.no_proc?p.no_proc+' · ':'')+p.nama)+'</small><b>'+t+'</b>'+(s?'<span>'+s+'</span>':'')+'</div></div>';
+ const ft='<div class="prf"><span>Sewerage Pipe Installation Genuk A – CWIS-05 · KMU–Abipraya Joint Operation</span><span class="prn"></span></div>';
+ const cats=its.map(a=>prCat(p,a)),cn={};cats.forEach(c=>c.forEach(k=>cn[k]=(cn[k]||0)+1));
+ const chip=k=>'<em class="prc c'+k+'">'+PRC[k]+'</em>';
+ S.push('<div class="prs prcov"><div class="prl">'+lg+'</div><small class="prk">'+esc(p.no_proc||'Paket pengadaan')+'</small><h1>'+esc(p.nama)+'</h1><p>Penjelasan lingkup pekerjaan, kategori item dan jadwal</p><div class="prm"><div><small>Jumlah item pekerjaan</small><b>'+its.length+' item</b></div><div><small>Kategori</small><b>'+(CK.filter(k=>cn[k]).map(chip).join(' ')||'–')+'</b></div>'+(r&&r.need?'<div><small>Mulai pekerjaan</small><b>'+fdl(r.need)+'</b></div>':'')+'</div><div class="prd">Proyek Sewerage Pipe Installation Genuk A – CWIS-05 · Semarang, '+fdl(today)+'</div></div>');
+ const rows=[];const seen=new Set();its.forEach((a,i)=>{const x=IT.find(z=>z.no===a.no)||{};xlHd(a.no,seen).forEach(h=>rows.push({h:h.v}));rows.push({no:a.no,u:x.u?nm(x):'',s:x.s||'',q:x.q,c:cats[i]})});
+ const PER=372,pg=[];let cur=[],nn=0;rows.forEach(o=>{const hh=o.h?28:(o.u.length>58?58:36);if(nn+hh>PER&&cur.some(z=>!z.h)){const tl=[];while(cur.length&&cur[cur.length-1].h)tl.unshift(cur.pop());pg.push(cur);cur=tl;nn=sum(tl,()=>28)}cur.push(o);nn+=hh});if(cur.length)pg.push(cur);
+ pg.forEach((L,i)=>{S.push('<div class="prs">'+hd('Lingkup Pekerjaan',pg.length>1?'Bagian '+(i+1)+' dari '+pg.length:'')+'<table class="prtb"><thead><tr><th class="l">No. item</th><th class="l">Uraian pekerjaan</th><th>Satuan</th><th class="n">Volume</th><th class="l">Kategori</th></tr></thead><tbody>'+L.map(o=>o.h?'<tr class="prg"><td colspan="5">'+esc(o.h)+'</td></tr>':'<tr><td class="l nw">'+esc(o.no)+'</td><td class="l">'+esc(o.u)+'</td><td>'+esc(o.s)+'</td><td class="n">'+fv(o.q)+'</td><td class="l">'+o.c.map(chip).join(' ')+'</td></tr>').join('')+'</tbody></table>'+(i===pg.length-1?'<p class="prn2">Kategori dari komponen analisa harga satuan (AHSP) item: <b>Upah</b> tenaga kerja · <b>Material</b> bahan · <b>Alat</b> peralatan · <b>Lainnya</b> pekerjaan subkontraktor/borongan dan lain-lain. Kategori pertama = komponen terbesar.</p>':'')+ft+'</div>')});
+ const sm=CK.filter(k=>cn[k]).map(k=>'<div class="prk2 c'+k+'"><b>'+cn[k]+'</b><span>item mengandung '+PRC[k].toLowerCase()+'</span>'+'</div>').join('');
+ if(sm)S.push('<div class="prs">'+hd('Kategori Item','Pengelompokan item pekerjaan menurut jenis sumber daya')+'<div class="prk2w">'+sm+'</div><div class="prlst'+(its.length>60?' sm':'')+'">'+CK.filter(k=>cn[k]).map(k=>'<div><h4>'+chip(k)+'</h4><p>'+its.filter((a,i)=>cats[i].includes(k)).map(a=>esc(a.no)).join(', ')+'</p></div>').join('')+'</div>'+ft+'</div>');
+ if(r&&r.need){const st=RNS.map(([k,l])=>{const dn=r.D.has(k)||(k==='dok'&&r.D.has('spph')),a=r.A[k]||(k==='dok'&&r.A.spph)||null;return{l,d:dn?a:r.T[k],dn}});
+  const nx=st.findIndex(o=>!o.dn);
+  const stp='<ol class="prstp">'+st.map((o,i)=>'<li class="'+(o.dn?'dn':i===nx?'nx':'')+'"><b>'+(o.dn?'✓':i+1)+'</b><span>'+esc(o.l)+'</span><small>'+(o.d?fds(o.d):o.dn?'selesai':'–')+'</small></li>').join('')+'</ol>';
+  const pl=[['Target kontrak',r.T.kontrak],['Barang / tenaga siap di lokasi',r.ros],['Mulai pekerjaan',r.need]].concat(r.wend?[['Selesai pekerjaan',r.wend]]:[]);
+  S.push('<div class="prs">'+hd('Jadwal','Tahapan pengadaan dan pelaksanaan pekerjaan')+'<h3 class="prsh">Tahapan pengadaan</h3>'+stp+'<h3 class="prsh">Pelaksanaan</h3><div class="prpl">'+pl.map(([l,d])=>'<div><small>'+l+'</small><b>'+fdl(d)+'</b></div>').join('')+'</div>'+(r.need&&r.wend?'<p class="prn2">Masa pelaksanaan '+Math.round((r.wend-r.need)/864e5+1).toLocaleString('id-ID')+' hari kalender, mengikuti jadwal mingguan proyek.</p>':'')+ft+'</div>')}
+ S.push('<div class="prs prcov prend"><div class="prl">'+lg+'</div><h1>Terima kasih</h1><p>Sesi tanya jawab</p><div class="prd">'+esc((p.no_proc?p.no_proc+' · ':'')+p.nama)+'</div></div>');
+ return S}
+let PRI=0;
+function prOpen(id){const p=PK.find(q=>q._id===id);if(!p)return;const S=prSlides(p);let o=document.getElementById('pg_pres');if(o)o.remove();
+ document.body.insertAdjacentHTML('beforeend','<div id="pg_pres" role="dialog" aria-label="Presentasi paket"><div class="prst">'+S.join('')+'</div><div class="prnav"><button type="button" data-prv="-1" aria-label="Sebelumnya">‹</button><span id="pg_prc"></span><button type="button" data-prv="1" aria-label="Berikutnya">›</button><button type="button" data-prx aria-label="Keluar">✕</button></div></div>');
+ o=document.getElementById('pg_pres');PRI=0;prGo(0);prFit();try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
+function prFit(){const o=document.getElementById('pg_pres');if(!o)return;const s=Math.min(o.clientWidth/1280,o.clientHeight/720);o.querySelectorAll('.prs').forEach(e=>e.style.transform='translate(-50%,-50%) scale('+s+')')}
+function prGo(d){const o=document.getElementById('pg_pres');if(!o)return;const L=o.querySelectorAll('.prs');PRI=Math.max(0,Math.min(L.length-1,PRI+d));L.forEach((e,i)=>e.classList.toggle('on',i===PRI));L.forEach((e,i)=>{const n=e.querySelector('.prn');if(n)n.textContent=(i+1)+' / '+L.length});document.getElementById('pg_prc').textContent=(PRI+1)+' / '+L.length}
+function prClose(){const o=document.getElementById('pg_pres');if(!o)return;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});o.remove()}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-pres]');if(b){e.stopImmediatePropagation();e.preventDefault();prOpen(b.dataset.pres);return}
+ if(!t.closest('#pg_pres'))return;e.stopImmediatePropagation();if(t.closest('[data-prx]')){prClose();return}const v=t.closest('[data-prv]');if(v){prGo(+v.dataset.prv);return}if(!t.closest('.prnav'))prGo(1)},true);
+document.addEventListener('keydown',e=>{if(!document.getElementById('pg_pres'))return;const k=e.key;if(['ArrowRight','PageDown',' ','Enter'].includes(k)){prGo(1)}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){prGo(-1)}else if(k==='Home'){PRI=0;prGo(0)}else if(k==='End'){PRI=1e9;prGo(0)}else if(k==='Escape'){prClose()}else return;e.preventDefault();e.stopPropagation()},true);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.getElementById('pg_pres')&&window.__prFs)prClose();window.__prFs=!!document.fullscreenElement;setTimeout(prFit,50)});
+window.addEventListener('resize',prFit);
+
 }
 
 /* Ekspor data terenkripsi untuk versi GitHub (hanya tampil di Claude) */
