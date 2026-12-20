@@ -1558,6 +1558,8 @@ table.rnt td.ros b{color:var(--hd)}table.rnt td.ros.lt2 b{color:var(--badt)}
 #pg_pres .prspc ul{margin:0;padding-left:18px}#pg_pres .prspc li{font-size:14px;line-height:1.4;color:#33405e;margin:2px 0}
 #pg_pres .prspi{margin:6px 0 0;font-size:12.5px;color:#6b21a8}
 #pg_pres .prspr{border-top-color:#8a93ab}#pg_pres .prspr em{background:#8a93ab}
+#pg_pres .prnav button.prex{width:auto;padding:0 10px;font-size:13px;font-weight:700;min-width:52px}
+#pg_pres .prs.prcap{left:0;top:0;z-index:-1;box-shadow:none}
 
 </style>
 <style>
@@ -2432,8 +2434,8 @@ function prSlides(p){const its=(p.items||[]).filter(a=>IT.some(i=>i.no===a.no)),
  S.push('<div class="prs prcov prend"><div class="prl">'+lg+'</div><h1>Terima kasih</h1><p>Sesi tanya jawab</p><div class="prd">'+esc((p.no_proc?p.no_proc+' · ':'')+p.nama)+'</div></div>');
  return S}
 let PRI=0;
-function prOpen(id){const p=PK.find(q=>q._id===id);if(!p)return;if(!SP&&!window.__spTry){window.__spTry=1;spLoad().then(()=>prOpen(id));return}const S=prSlides(p);let o=document.getElementById('pg_pres');if(o)o.remove();
- document.body.insertAdjacentHTML('beforeend','<div id="pg_pres" role="dialog" aria-label="Presentasi paket"><div class="prst">'+S.join('')+'</div><div class="prnav"><button type="button" data-prv="-1" aria-label="Sebelumnya">‹</button><span id="pg_prc"></span><button type="button" data-prv="1" aria-label="Berikutnya">›</button><button type="button" data-prx aria-label="Keluar">✕</button></div></div>');
+function prOpen(id){const p=PK.find(q=>q._id===id);if(!p)return;PRP=p;if(!SP&&!window.__spTry){window.__spTry=1;spLoad().then(()=>prOpen(id));return}const S=prSlides(p);let o=document.getElementById('pg_pres');if(o)o.remove();
+ document.body.insertAdjacentHTML('beforeend','<div id="pg_pres" role="dialog" aria-label="Presentasi paket"><div class="prst">'+S.join('')+'</div><div class="prnav"><button type="button" data-prv="-1" aria-label="Sebelumnya">‹</button><span id="pg_prc"></span><button type="button" data-prv="1" aria-label="Berikutnya">›</button><button type="button" class="prex" data-prex="pdf" title="Export PDF">PDF</button><button type="button" class="prex" data-prex="pptx" title="Export PowerPoint">PPTX</button><button type="button" data-prx aria-label="Keluar">✕</button></div></div>');
  o=document.getElementById('pg_pres');prPage(o);prPageSp(o);PRI=0;prGo(0);prFit();try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
 function prPage(o){const sl=o.querySelector('.prs[data-lk]');if(!sl)return;sl.classList.add('on');sl.style.visibility='hidden';
  sl.querySelector('.prt').insertAdjacentHTML('beforeend','<span class="prpg">Bagian 1 dari 1</span>');const tb=sl.querySelector('tbody'),note=sl.querySelector('.prn2'),R=[...tb.children],LIM=800-64,pages=[];note.remove();tb.innerHTML='';const tab=sl.querySelector('table');
@@ -2454,9 +2456,19 @@ function prPageSp(o){const sl=o.querySelector('.prs[data-sp]');if(!sl)return;sl.
  pages.filter(L=>L.length).forEach((L,i,A)=>{const e=tpl.cloneNode(true);e.removeAttribute('data-sp');e.style.visibility='';e.classList.remove('on');const gg=e.querySelector('.prspg');gg.innerHTML='<div class="prcol"></div><div class="prcol"></div>';L.forEach(([c,k])=>gg.children[k].appendChild(c));const pp=e.querySelector('.prpg');if(A.length>1)pp.textContent='Bagian '+(i+1)+' dari '+A.length;else pp.remove();sl.before(e)});sl.remove()}
 function prFit(){const o=document.getElementById('pg_pres');if(!o)return;const s=Math.min(o.clientWidth/1280,o.clientHeight/800);o.querySelectorAll('.prs').forEach(e=>e.style.transform='translate(-50%,-50%) scale('+s+')')}
 function prGo(d){const o=document.getElementById('pg_pres');if(!o)return;const L=o.querySelectorAll('.prs');PRI=Math.max(0,Math.min(L.length-1,PRI+d));L.forEach((e,i)=>e.classList.toggle('on',i===PRI));L.forEach((e,i)=>{const n=e.querySelector('.prn');if(n)n.textContent=(i+1)+' / '+L.length});document.getElementById('pg_prc').textContent=(PRI+1)+' / '+L.length}
+let PRP=null;
+async function prShots(o,msg){await jsLoad('html2canvas.min.js','html2canvas');if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+ const L=[...o.querySelectorAll('.prs')],out=[];for(let i=0;i<L.length;i++){msg('Slide '+(i+1)+'/'+L.length);const c=L[i].cloneNode(true);c.classList.add('on','prcap');c.style.transform='none';o.appendChild(c);
+  try{const cv=await html2canvas(c,{scale:2,backgroundColor:'#ffffff',width:1280,height:800,windowWidth:1280,windowHeight:800,logging:false});out.push(cv.toDataURL('image/jpeg',0.92))}finally{c.remove()}}return out}
+async function prExport(fmt,btn){const o=document.getElementById('pg_pres');if(!o||o.dataset.busy)return;o.dataset.busy='1';const p=PRP,lbl=btn.textContent,msg=t=>btn.textContent=t;
+ const nm=((p&&p.no_proc?p.no_proc+' - ':'')+(p?p.nama:'Paket')).replace(/[^\w .\-]+/g,' ').replace(/\s+/g,' ').trim();
+ try{const im=await prShots(o,msg);msg('Menyusun…');
+  if(fmt==='pdf'){const J=await jsLoad('jspdf.umd.min.js','jspdf');const d=new J.jsPDF({orientation:'landscape',unit:'px',format:[1280,800],hotfixes:['px_scaling'],compress:true});im.forEach((u,i)=>{if(i)d.addPage([1280,800],'landscape');d.addImage(u,'JPEG',0,0,1280,800)});await xlSave('Present '+nm+'.pdf',d.output('arraybuffer'))}
+  else{await jsLoad('jszip.min.js','JSZip');const P=await jsLoad('pptxgen.min.js','PptxGenJS');const x=new P();x.defineLayout({name:'W1610',width:10,height:6.25});x.layout='W1610';x.title=nm;x.company='KMU-Abipraya JO';im.forEach(u=>{const sl=x.addSlide();sl.addImage({data:u,x:0,y:0,w:10,h:6.25})});const buf=await x.write({outputType:'arraybuffer'});await xlSave('Present '+nm+'.pptx',buf)}
+  msg('✓');setTimeout(()=>msg(lbl),1500)}catch(e){console.error(e);msg('Gagal');setTimeout(()=>msg(lbl),2500)}finally{delete o.dataset.busy}}
 function prClose(){const o=document.getElementById('pg_pres');if(!o)return;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});o.remove()}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-pres]');if(b){e.stopImmediatePropagation();e.preventDefault();prOpen(b.dataset.pres);return}
- if(!t.closest('#pg_pres'))return;e.stopImmediatePropagation();if(t.closest('[data-prx]')){prClose();return}const v=t.closest('[data-prv]');if(v){prGo(+v.dataset.prv);return}if(!t.closest('.prnav'))prGo(1)},true);
+ if(!t.closest('#pg_pres'))return;e.stopImmediatePropagation();if(t.closest('[data-prx]')){prClose();return}{const x=t.closest('[data-prex]');if(x){prExport(x.dataset.prex,x);return}}const v=t.closest('[data-prv]');if(v){prGo(+v.dataset.prv);return}if(!t.closest('.prnav'))prGo(1)},true);
 document.addEventListener('keydown',e=>{if(!document.getElementById('pg_pres'))return;const k=e.key;if(['ArrowRight','PageDown',' ','Enter'].includes(k)){prGo(1)}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){prGo(-1)}else if(k==='Home'){PRI=0;prGo(0)}else if(k==='End'){PRI=1e9;prGo(0)}else if(k==='Escape'){prClose()}else return;e.preventDefault();e.stopPropagation()},true);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.getElementById('pg_pres')&&window.__prFs)prClose();window.__prFs=!!document.fullscreenElement;setTimeout(prFit,50)});
 window.addEventListener('resize',prFit);
