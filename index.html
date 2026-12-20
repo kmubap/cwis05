@@ -1539,6 +1539,14 @@ table.rnt td.ros b{color:var(--hd)}table.rnt td.ros.lt2 b{color:var(--badt)}
 #pg_pres .prpl>div{border:1px solid #dfe4ef;border-left:5px solid #c2410c;border-radius:12px;padding:14px 18px}
 #pg_pres .prpl small{display:block;font-size:14px;color:#5b6785}#pg_pres .prpl b{font-size:24px;color:#0f1b3d}
 #pg_pres .prlst.sm p{font-size:12.5px;line-height:1.4}
+#pg_pres .prtb{font-size:17px}
+#pg_pres .prtb td.prket{white-space:normal;font-size:13.5px;line-height:1.35;color:#33405e;max-width:330px}
+#pg_pres .prtb td.prket span{display:block}#pg_pres .prtb td.prket b{color:#1d3a8a}
+#pg_pres .prtb td:nth-child(5){white-space:nowrap}
+#pg_pres .prtb{table-layout:fixed}
+#pg_pres .prtb th:nth-child(1){width:118px}#pg_pres .prtb th:nth-child(3){width:96px}#pg_pres .prtb th:nth-child(4){width:108px}#pg_pres .prtb th:nth-child(5){width:150px}#pg_pres .prtb th:nth-child(6){width:340px}
+#pg_pres .prsch th:nth-child(n){width:auto}#pg_pres .prsch{table-layout:auto}
+#pg_pres .prtb td:nth-child(5){white-space:normal}
 
 </style>
 <style>
@@ -2382,15 +2390,21 @@ const PRC={U:'Upah',M:'Material',A:'Alat',S:'Subkontraktor'},PRJ={Upah:'U',Mater
 function prCat(p,a){const x=IT.find(i=>i.no===a.no);const L=AH&&x?(AH[a.no]||[]).filter(z=>+z[5]):[];
  if(L.length){let ix=null;try{ix=wIdx(x,L,a)}catch(_){ix=null}if(!ix||!ix.length)ix=L.map((_,i)=>i);const M={};ix.forEach(i=>{const z=L[i];if(z){const c=PRC[z[0]]?z[0]:'S';M[c]=(M[c]||0)+(+z[5]||0)}});const k=Object.keys(M).sort((a,b)=>M[b]-M[a]);if(k.length)return k}
  return[PRJ[p.jenis]||'S']}
+const PRL=/\b(worker|foreman|mandor|pekerja|tukang|kepala tukang|operator|helper|labou?r|skilled|unskilled|driver|sopir)\b/i,PRA=/\b(roller|tank|excavator|dozz?er|truck|crane|compactor|stamper|pump|pompa|vibro|genset|generator|loader|grader|backhoe|breaker|jack|mixer|concrete pump|alat)\b/i;
+function prKet(p,a){const x=IT.find(i=>i.no===a.no);const L=AH&&x?(AH[a.no]||[]).filter(z=>+z[5]):[];if(!L.length)return'';let ix=null;try{ix=wIdx(x,L,a)}catch(_){ix=null}if(!ix||!ix.length)ix=L.map((_,i)=>i);
+ const un=nm(x).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,18),G={m:[],u:[],a:[],s:[]},add=(k,v)=>{if(v&&!G[k].includes(v))G[k].push(v)};
+ ix.forEach(i=>{const z=L[i];if(!z)return;let n=String(z[1]).replace(/^\s*-\s*/,'').replace(/^worker$/i,'Pekerja').replace(/^foreman$/i,'Mandor').replace(/^skilled worker$/i,'Tukang').replace(/^operator$/i,'Operator').replace(/^(material|alat|upah|subkontraktor|sub\.?)\s*[-:.]?\s*/i,'').trim();const own=n.toLowerCase().replace(/[^a-z0-9]/g,'').startsWith(un);
+  if(z[0]==='M')add('m',own?'material pekerjaan':n);else if(z[0]==='U')add('u',n);else if(z[0]==='A')add('a',own?'peralatan pekerjaan':n);else{if(PRL.test(n))add('u',n);else if(PRA.test(n))add('a',n);else add('s',own?'pemasangan / pelaksanaan':n)}});
+ const f=(t,L)=>L.length?'<span><b>'+t+'</b> '+esc(L.slice(0,6).join(', ')+(L.length>6?' +'+(L.length-6)+' lainnya':''))+'</span>':'';
+ return f('Material',G.m)+f('Tenaga',G.u)+f('Alat',G.a)+f('Subkon',G.s)}
 function prSlides(p){const its=(p.items||[]).filter(a=>IT.some(i=>i.no===a.no)),r=rnFind(z=>z.pk===p._id),S=[],lg=[...document.querySelectorAll('header img.blg')].map(i=>'<img src="'+i.src+'" alt="">').join('');
  const hd=(t,s)=>'<div class="prh"><div class="prl">'+lg+'</div><div class="prt"><small>'+esc((p.no_proc?p.no_proc+' · ':'')+p.nama)+'</small><b>'+t+'</b>'+(s?'<span>'+s+'</span>':'')+'</div></div>';
  const ft='<div class="prf"><span>Sewerage Pipe Installation Genuk A – CWIS-05 · KMU–Abipraya Joint Operation</span><span class="prn"></span></div>';
  const cats=its.map(a=>prCat(p,a)),cn={};cats.forEach(c=>c.forEach(k=>cn[k]=(cn[k]||0)+1));
  const chip=k=>'<em class="prc c'+k+'">'+PRC[k]+'</em>';
  S.push('<div class="prs prcov"><div class="prl">'+lg+'</div><small class="prk">'+esc(p.no_proc||'Paket pengadaan')+'</small><h1>'+esc(p.nama)+'</h1><p>Penjelasan lingkup pekerjaan, kategori item dan jadwal</p><div class="prm"><div><small>Jumlah item pekerjaan</small><b>'+its.length+' item</b></div><div><small>Kategori</small><b>'+(CK.filter(k=>cn[k]).map(chip).join(' ')||'–')+'</b></div>'+(r&&r.need?'<div><small>Mulai pekerjaan</small><b>'+fdl(r.need)+'</b></div>':'')+'</div><div class="prd">Proyek Sewerage Pipe Installation Genuk A – CWIS-05 · Semarang, '+fdl(today)+'</div></div>');
- const rows=[];const seen=new Set();its.forEach((a,i)=>{const x=IT.find(z=>z.no===a.no)||{};xlHd(a.no,seen).forEach(h=>rows.push({h:h.v}));rows.push({no:a.no,u:x.u?nm(x):'',s:x.s||'',q:x.q,c:cats[i]})});
- const PER=345,pg=[];let cur=[],nn=0;rows.forEach(o=>{const hh=o.h?28:(o.u.length>58?58:36);if(nn+hh>PER&&cur.some(z=>!z.h)){const tl=[];while(cur.length&&cur[cur.length-1].h)tl.unshift(cur.pop());pg.push(cur);cur=tl;nn=sum(tl,()=>28)}cur.push(o);nn+=hh});if(cur.length)pg.push(cur);
- pg.forEach((L,i)=>{S.push('<div class="prs">'+hd('Lingkup Pekerjaan',pg.length>1?'Bagian '+(i+1)+' dari '+pg.length:'')+'<table class="prtb"><thead><tr><th class="l">No. item</th><th class="l">Uraian pekerjaan</th><th>Satuan</th><th class="n">Volume</th><th class="l">Kategori</th></tr></thead><tbody>'+L.map(o=>o.h?'<tr class="prg"><td colspan="5">'+esc(o.h)+'</td></tr>':'<tr><td class="l nw">'+esc(o.no)+'</td><td class="l">'+esc(o.u)+'</td><td>'+esc(o.s)+'</td><td class="n">'+fv(o.q)+'</td><td class="l">'+o.c.map(chip).join(' ')+'</td></tr>').join('')+'</tbody></table>'+(i===pg.length-1?'<p class="prn2">Kategori dari komponen analisa harga satuan (AHSP) item: <b>Upah</b> tenaga kerja · <b>Material</b> bahan · <b>Alat</b> peralatan · <b>Subkontraktor</b> pekerjaan subkontraktor/borongan. Kategori pertama = komponen terbesar.</p>':'')+ft+'</div>')});
+ const rows=[];const seen=new Set();its.forEach((a,i)=>{const x=IT.find(z=>z.no===a.no)||{};xlHd(a.no,seen).forEach(h=>rows.push({h:h.v}));rows.push({no:a.no,u:x.u?nm(x):'',s:x.s||'',q:x.q,c:cats[i],k:prKet(p,a)})});
+ S.push('<div class="prs" data-lk="1">'+hd('Lingkup Pekerjaan','')+'<table class="prtb"><thead><tr><th class="l">No. item</th><th class="l">Uraian pekerjaan</th><th>Satuan</th><th class="n">Volume</th><th class="l">Kategori</th><th class="l">Keterangan (termasuk)</th></tr></thead><tbody>'+rows.map(o=>o.h?'<tr class="prg"><td colspan="6">'+esc(o.h)+'</td></tr>':'<tr><td class="l nw">'+esc(o.no)+'</td><td class="l">'+esc(o.u)+'</td><td>'+esc(o.s)+'</td><td class="n">'+fv(o.q)+'</td><td class="l">'+o.c.map(chip).join(' ')+'</td><td class="l prket">'+(o.k||'–')+'</td></tr>').join('')+'</tbody></table><p class="prn2">Kategori dari komponen analisa harga satuan (AHSP) item: <b>Upah</b> tenaga kerja · <b>Material</b> bahan · <b>Alat</b> peralatan · <b>Subkontraktor</b> pekerjaan subkontraktor/borongan. Kategori pertama = komponen terbesar. Keterangan memuat komponen yang termasuk dalam item.</p>'+ft+'</div>');
  const sm=CK.filter(k=>cn[k]).map(k=>'<div class="prk2 c'+k+'"><b>'+cn[k]+'</b><span>item '+(k==='S'?'pekerjaan subkontraktor':'mengandung '+PRC[k].toLowerCase())+'</span>'+'</div>').join('');
  if(sm)S.push('<div class="prs">'+hd('Kategori Item','Pengelompokan item pekerjaan menurut jenis sumber daya')+'<div class="prk2w">'+sm+'</div><div class="prlst'+(its.length>60?' sm':'')+'">'+CK.filter(k=>cn[k]).map(k=>'<div><h4>'+chip(k)+'</h4><p>'+its.filter((a,i)=>cats[i].includes(k)).map(a=>esc(a.no)).join(', ')+'</p></div>').join('')+'</div>'+ft+'</div>');
  if(r&&r.need){const st=RNS.map(([k,l])=>{const dn=r.D.has(k)||(k==='dok'&&r.D.has('spph')),a=r.A[k]||(k==='dok'&&r.A.spph)||null;return{l,d:dn?a:r.T[k],dn}});
@@ -2403,7 +2417,17 @@ function prSlides(p){const its=(p.items||[]).filter(a=>IT.some(i=>i.no===a.no)),
 let PRI=0;
 function prOpen(id){const p=PK.find(q=>q._id===id);if(!p)return;const S=prSlides(p);let o=document.getElementById('pg_pres');if(o)o.remove();
  document.body.insertAdjacentHTML('beforeend','<div id="pg_pres" role="dialog" aria-label="Presentasi paket"><div class="prst">'+S.join('')+'</div><div class="prnav"><button type="button" data-prv="-1" aria-label="Sebelumnya">‹</button><span id="pg_prc"></span><button type="button" data-prv="1" aria-label="Berikutnya">›</button><button type="button" data-prx aria-label="Keluar">✕</button></div></div>');
- o=document.getElementById('pg_pres');PRI=0;prGo(0);prFit();try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
+ o=document.getElementById('pg_pres');prPage(o);PRI=0;prGo(0);prFit();try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
+function prPage(o){const sl=o.querySelector('.prs[data-lk]');if(!sl)return;sl.classList.add('on');sl.style.visibility='hidden';
+ sl.querySelector('.prt').insertAdjacentHTML('beforeend','<span class="prpg">Bagian 1 dari 1</span>');const tb=sl.querySelector('tbody'),note=sl.querySelector('.prn2'),R=[...tb.children],LIM=720-64,pages=[];note.remove();tb.innerHTML='';const tab=sl.querySelector('table');
+ const bot=()=>tab.offsetTop+tab.offsetHeight;let cur=[];
+ R.forEach(r=>{tb.appendChild(r);if(bot()>LIM&&cur.some(z=>!z.classList.contains('prg'))){tb.removeChild(r);const tl=[];while(cur.length&&cur[cur.length-1].classList.contains('prg'))tl.unshift(cur.pop());pages.push(cur);cur=tl.concat([r]);tb.innerHTML='';cur.forEach(z=>tb.appendChild(z))}else cur.push(r)});
+ sl.querySelector('.prf').before(note);const nb=()=>note.offsetTop+note.offsetHeight;const carry=[];
+ while(nb()>LIM&&cur.filter(z=>!z.classList.contains('prg')).length>1){const z=cur.pop();carry.unshift(z);z.remove();while(cur.length&&cur[cur.length-1].classList.contains('prg')){const g=cur.pop();carry.unshift(g);g.remove()}}
+ if(carry.length){pages.push(cur);cur=carry}pages.push(cur);note.remove();
+ const tpl=sl.cloneNode(true);tpl.querySelector('tbody').innerHTML='';sl.classList.remove('on');sl.style.visibility='';
+ const out=pages.filter(L=>L.length).map((L,i,A)=>{const e=tpl.cloneNode(true);e.removeAttribute('data-lk');e.style.visibility='';e.classList.remove('on');const t=e.querySelector('tbody');L.forEach(z=>t.appendChild(z));const pp=e.querySelector('.prpg');if(A.length>1)pp.textContent='Bagian '+(i+1)+' dari '+A.length;else pp.remove();if(i===A.length-1)e.querySelector('.prf').before(note);return e});
+ out.forEach(e=>sl.before(e));sl.remove()}
 function prFit(){const o=document.getElementById('pg_pres');if(!o)return;const s=Math.min(o.clientWidth/1280,o.clientHeight/720);o.querySelectorAll('.prs').forEach(e=>e.style.transform='translate(-50%,-50%) scale('+s+')')}
 function prGo(d){const o=document.getElementById('pg_pres');if(!o)return;const L=o.querySelectorAll('.prs');PRI=Math.max(0,Math.min(L.length-1,PRI+d));L.forEach((e,i)=>e.classList.toggle('on',i===PRI));L.forEach((e,i)=>{const n=e.querySelector('.prn');if(n)n.textContent=(i+1)+' / '+L.length});document.getElementById('pg_prc').textContent=(PRI+1)+' / '+L.length}
 function prClose(){const o=document.getElementById('pg_pres');if(!o)return;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});o.remove()}
