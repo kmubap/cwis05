@@ -1560,6 +1560,14 @@ table.rnt td.ros b{color:var(--hd)}table.rnt td.ros.lt2 b{color:var(--badt)}
 #pg_pres .prspr{border-top-color:#8a93ab}#pg_pres .prspr em{background:#8a93ab}
 #pg_pres .prnav button.prex{width:auto;padding:0 10px;font-size:13px;font-weight:700;min-width:52px}
 #pg_pres .prs.prcap{left:0;top:0;z-index:-1;box-shadow:none}
+.tgw{display:flex;align-items:center;gap:10px;margin:2px 0 8px;flex-wrap:wrap}.tgw small{color:var(--mu);font-size:11.5px}
+.ldb.tgb{padding:4px 10px;border-radius:8px}
+small.ted{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:var(--wrt,#d97706);border:1px solid currentColor;border-radius:6px;padding:0 5px}
+.ldp.tgp .tgl{display:flex;flex-direction:column;gap:2px}
+.ldp.tgp .tgl label{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.ldp.tgp .tgl label>span:first-child{flex:1;min-width:0}.ldp.tgp .tgl label>span:first-child em{font-style:normal;color:var(--ok);font-size:11px;font-weight:600}
+.ldp.tgp .ldi input{width:150px;height:32px;font-size:13px}.ldp.tgp .ldi{flex-direction:column;align-items:flex-end;gap:0}
+.ldp.tgp label.dn{opacity:.75}
 
 </style>
 <style>
@@ -1838,7 +1846,7 @@ const rnGk=no=>{const p=String(no).split('.');return p.length>=4?p.slice(0,3).jo
 const rnJen=nos=>{const t={U:0,M:0,A:0,S:0};nos.forEach(n=>{const x=IT.find(i=>i.no===n);if(x)CK.forEach(k=>t[k]+=+x[k]||0)});const k=CK.reduce((a,b)=>t[b]>t[a]?b:a,'M');return t[k]?RNJ[k]:''};
 function rnMk(r){const nE=r.nos.filter(n=>!SW[n]);if(r.nos.length&&!nE.length)r.sw=true;const nU=r.sw?r.nos:nE,W0=nU.filter(n=>!/^1\./.test(n)).map(n=>SC.w[n]).filter(Boolean),W=W0.length?W0:nU.map(n=>SC.w[n]).filter(Boolean),ws=W.length?Math.min(...W.map(w=>w[0])):null,we=W.length?Math.max(...W.map(w=>w[1])):null;
  r.wk=ws;r.need=ws?wS(ws):null;r.wend=we?wE(we):null;r.lk=lk(r.id);Object.assign(r,ltOf(r.lk,r.jenis));rosOf(r);
- const kt=r.need?dAdd(r.need,-r.lead):null;r.T={};STG.forEach(([k])=>{r.T[k]=kt&&SC.dur[k]!=null?dAdd(kt,SC.dur[k]):null});
+ const kt=r.need?dAdd(r.need,-r.lead):null;r.T={};STG.forEach(([k])=>{r.T[k]=kt&&SC.dur[k]!=null?dAdd(kt,SC.dur[k]):null});r.T0=Object.assign({},r.T);r.tedt=[];{const TO=LD&&LD.T&&LD.T[r.lk];if(TO)Object.keys(TO).forEach(k=>{const d=pd(TO[k]);if(d){r.T[k]=d;if(k==='dok')r.T.spph=d;r.tedt.push(k)}})}
  const A=(r.p&&r.p.tahap)||{};r.A={};STG.forEach(([k])=>{r.A[k]=pd(A[k])});if(r.p&&!r.A.kontrak&&r.p.tgl_kontrak)r.A.kontrak=pd(r.p.tgl_kontrak);
  r.lv=r.p?pLvl(r.p):0;r.kon=!!(r.p&&pLvl(r.p)===NK)||!!r.sw;if(r.kon)r.lv=NK;if(r.sw&&!(r.p&&pLvl(r.p)===NK)){r.kon=true;r.swk=true}r.D=r.p&&!r.p._swk&&!(r.swk&&!pIsKon(r.p))?pDn(r.p):r.kon?new Set(STG.map(z=>z[0])):new Set();r.X=r.p?pTtdX(r.p):[];
  r.nx=r.kon?null:(STG.find(([k])=>!r.D.has(k))||[null])[0];r.nT=r.nx?r.T[r.nx]:null;r.nd=dd0(r.nT);
@@ -1884,7 +1892,19 @@ function ldOpen(b){ldClose();if(window.__ghGate||!db){tip(b,'Ubah lead time hany
  p.innerHTML='<b>Lead time</b><small>'+esc(n)+'</small>'+F('p','Produksi / pabrikasi',v[0],d0[0])+F('dl','Delivery (kirim / mobilisasi)',v[1],d0[1])+F('b','Buffer (ROS → mulai pekerjaan)',v[2],d0[2])+'<small id="pg_ldt"></small>'+(LDok?'':'<label>Kode konfirmasi<input type="password" id="pg_ldc" autocomplete="off"></label>')+'<p class="ldm" id="pg_ldm"></p><div class="ldr">'+(ed?'<button type="button" data-lda="def">Kembali ke default</button>':'')+'<button type="button" data-lda="x">Batal</button><button type="button" class="pri" data-lda="ok">Simpan</button></div>';
  p.dataset.k=k;p.dataset.n=n;document.body.appendChild(p);const sm=()=>{const g=i=>Math.max(0,Math.round(+document.getElementById('pg_lx'+i).value)||0);document.getElementById('pg_ldt').textContent='Total lead time '+(g('p')+g('dl')+g('b'))+' hari · target kontrak = mulai pekerjaan − lead time · target ROS = mulai pekerjaan − buffer'};sm();p.addEventListener('input',sm);
  const r=b.getBoundingClientRect(),W=Math.min(320,innerWidth-16);p.style.width=W+'px';p.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left))+'px';const ph=p.offsetHeight;p.style.top=(r.bottom+6+ph>innerHeight?Math.max(8,r.top-ph-6):r.bottom+6)+'px';p.querySelector('input').focus()}
-async function ldSave(act){const p=document.getElementById('pg_ldp');if(!p)return;const m=document.getElementById('pg_ldm'),k=p.dataset.k;
+const isoD=d=>d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';
+function tgOpen(b){ldClose();if(window.__ghGate||!db){tip(b,'Ubah tanggal target hanya dari dashboard Claude');return}const k=b.dataset.tgk,n=b.dataset.tgn,r=rnFind(z=>z.lk===k);if(!r||!r.T0)return;
+ const p=document.createElement('div');p.id='pg_ldp';p.className='ldp tgp';p.dataset.mode='tg';p.setAttribute('role','dialog');p.setAttribute('aria-label','Ubah tanggal target');p.dataset.k=k;p.dataset.n=n;
+ p.innerHTML='<b>Tanggal target procurement</b><small>'+esc(n)+'</small><div class="tgl">'+RNS.map(([s0,l])=>{const v=r.T[s0],d0=r.T0[s0],dn=r.D.has(s0)||(s0==='dok'&&r.D.has('spph'));return'<label'+(dn?' class="dn"':'')+'><span>'+l+(dn?' <em>selesai</em>':'')+'</span><span class="ldi"><input type="date" data-tgs="'+s0+'" value="'+isoD(v)+'"><em>default '+(d0?fds(d0):'–')+'</em></span></label>'}).join('')+'</div><small>Tanggal yang sama dengan default tidak disimpan sebagai perubahan. Urutan tanggal tidak boleh mundur.</small>'+(LDok?'':'<label>Kode konfirmasi<input type="password" id="pg_ldc" autocomplete="off"></label>')+'<p class="ldm" id="pg_ldm"></p><div class="ldr">'+((r.tedt||[]).length?'<button type="button" data-lda="def">Kembali ke default</button>':'')+'<button type="button" data-lda="x">Batal</button><button type="button" class="pri" data-lda="ok">Simpan</button></div>';
+ document.body.appendChild(p);const rc=b.getBoundingClientRect(),W=Math.min(380,innerWidth-16);p.style.width=W+'px';p.style.left=Math.max(8,Math.min(innerWidth-W-8,rc.left))+'px';const ph=Math.min(p.offsetHeight,innerHeight-16);p.style.maxHeight=(innerHeight-16)+'px';p.style.overflowY='auto';p.style.top=Math.max(8,Math.min(innerHeight-ph-8,rc.bottom+6))+'px';p.querySelector('input').focus()}
+async function tgSave(act,p,m){const k=p.dataset.k;if(act==='x'){ldClose();return}
+ if(!LDok){const ci=document.getElementById('pg_ldc'),hx=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ci.value)))).map(v=>v.toString(16).padStart(2,'0')).join('');if(hx!==SWH){m.textContent='Kode konfirmasi salah.';ci.value='';ci.focus();return}}
+ const r=rnFind(z=>z.lk===k);const N=JSON.parse(JSON.stringify(LD||{}));N.T=N.T||{};
+ if(act==='def')delete N.T[k];else{const O={};let prev=null,bad=null;for(const inp of p.querySelectorAll('[data-tgs]')){const s0=inp.dataset.tgs,v=inp.value;if(!v)continue;const d=pd(v);if(prev&&d<prev[1]){bad=prev[0]+' → '+(RNS.find(z=>z[0]===s0)||[0,s0])[1];break}prev=[(RNS.find(z=>z[0]===s0)||[0,s0])[1],d];if(!r||isoD(r.T0[s0])!==v)O[s0]=v}
+  if(bad){m.textContent='Tanggal mundur: '+bad+'.';return}if(Object.keys(O).length){O.n=p.dataset.n;O.t=new Date().toISOString();N.T[k]=O}else delete N.T[k]}
+ Object.values(N.T||{}).forEach(o=>{});N.diubah=new Date().toISOString();m.textContent='Menyimpan…';
+ try{await db.doc('pengadaan/rn-lead').set(N);LDok=true;LD=N;ldClose();rnRender();try{if(view2&&$('ovl').classList.contains('on')){view2.t==='paket'?pSheet(view2.k,view2.from,true):view2.t==='item'?sheet(view2.k,true):0}}catch(_){}}catch(x){m.textContent='Gagal menyimpan: '+String(x&&(x.message||x.code)||x).slice(0,80)}}
+async function ldSave(act){const p=document.getElementById('pg_ldp');if(!p)return;const m=document.getElementById('pg_ldm'),k=p.dataset.k;if(p.dataset.mode==='tg')return tgSave(act,p,m);
  if(act==='x'){ldClose();return}
  if(!LDok){const ci=document.getElementById('pg_ldc'),hx=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ci.value)))).map(v=>v.toString(16).padStart(2,'0')).join('');if(hx!==SWH){m.textContent='Kode konfirmasi salah.';ci.value='';ci.focus();return}}
  const N=JSON.parse(JSON.stringify(LD||{}));N.L=N.L||{};
@@ -1892,7 +1912,7 @@ async function ldSave(act){const p=document.getElementById('pg_ldp');if(!p)retur
  N.diubah=new Date().toISOString();m.textContent='Menyimpan…';
  try{await db.doc('pengadaan/rn-lead').set(N);LDok=true;LD=N;ldClose();rnRender();try{if(view2&&$('ovl').classList.contains('on')){view2.t==='paket'?pSheet(view2.k,view2.from,true):view2.t==='item'?sheet(view2.k,true):0}}catch(_){}}catch(x){m.textContent='Gagal menyimpan: '+String(x&&(x.message||x.code)||x).slice(0,80)}}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest&&t.closest('#pg_sheet [data-open]'))closeSheet()},true);
-document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-ldk]');if(b){e.stopImmediatePropagation();e.preventDefault();ldOpen(b);return}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const b=t.closest('[data-ldk]');if(b){e.stopImmediatePropagation();e.preventDefault();ldOpen(b);return}{const g=t.closest('[data-tgk]');if(g){e.stopImmediatePropagation();e.preventDefault();tgOpen(g);return}}
  const a=t.closest('#pg_ldp [data-lda]');if(a){e.stopImmediatePropagation();ldSave(a.dataset.lda);return}
  if(document.getElementById('pg_ldp')&&!t.closest('#pg_ldp'))ldClose()},true);
 document.addEventListener('keydown',e=>{const p=document.getElementById('pg_ldp');if(!p)return;if(e.key==='Escape'){ldClose();e.stopPropagation()}else if(e.key==='Enter'&&e.target.closest&&e.target.closest('#pg_ldp')){e.preventDefault();ldSave('ok')}},true);
@@ -1905,16 +1925,17 @@ function rnSchH(r,nm){if(!SC)return'<p class="dsec">Schedule procurement</p><p c
  h+='<div class="dg rsd">'+[
   ['Mulai pekerjaan',fdl(r.need),'W'+r.wk+(r.wend?' · s.d. '+fds(r.wend):'')],
   ['Lead time',r.lead+' hari','produksi '+r.LT.p+' + delivery '+r.LT.dl+' + buffer '+r.LT.b+(window.__ghGate?'':' · <button type="button" class="ldb'+(r.ledt?' ed':'')+'"'+ldA(r,nm||r.nama)+' title="Ubah lead time">ubah</button>'),'',1],
-  ['Target kontrak',fdl(r.T.kontrak),r.A.kontrak&&r.D.has('kontrak')?'realisasi '+fds(r.A.kontrak):'mulai − lead time'],
+  ['Target kontrak',fdl(r.T.kontrak),r.A.kontrak&&r.D.has('kontrak')?'realisasi '+fds(r.A.kontrak):(r.tedt||[]).includes('kontrak')?'diubah manual · default '+fds(r.T0.kontrak):'mulai − lead time'],
   ['Target ROS',fdl(r.ros),r.kon?'ready on site':dl(rd),!r.kon&&rd<0?'bad':''],
   ['Status',st[0],st[1],st[2]]
  ].map(([k,v,e,c,raw])=>'<div class="ds'+(c?' '+c:'')+'"><small>'+k+'</small><b>'+esc(v)+'</b><em>'+(raw?e:esc(e))+'</em></div>').join('')+'</div>';
  const rows=RNS.map(([k,l])=>{const t=r.T[k],dn=r.D.has(k)||(k==='dok'&&r.D.has('spph')&&!(r.X||[]).includes('dok')),a=r.A[k]||(k==='dok'&&r.A.spph),nt=(r.X||[]).includes(k)||(k==='dok'&&(r.X||[]).includes('spph')),d=dd0(t);
   let s,c='';if(dn){const sl=a&&t?Math.round((a-t)/864e5):null;s='✓ Selesai'+(sl!=null?(sl>0?' · '+sl+' hari terlambat':sl<0?' · '+(-sl)+' hari lebih awal':' · tepat target'):'');c=sl>0?'lt':'dn'}
   else if(nt){s='Dokumen belum ttd/paraf';c='wr'}else if(t==null){s='–'}else{s=k===r.nx||(k==='dok'&&r.nx==='spph')?'Berikutnya · '+dl(d):d<0?dl(d):'Rencana';c=d<0?'bad':(k===r.nx&&d<=7)?'wr':''}
-  return'<tr class="'+(k===r.nx||(k==='dok'&&r.nx==='spph')?'nx':'')+'"><td class="l">'+l+'</td><td>'+(t?fds(t):'–')+'</td><td>'+(a?fds(a):'–')+'</td><td class="l"><span class="rss '+c+'">'+esc(s)+'</span></td></tr>'}).join('');
+  return'<tr class="'+(k===r.nx||(k==='dok'&&r.nx==='spph')?'nx':'')+'"><td class="l">'+l+'</td><td>'+(t?fds(t):'–')+((r.tedt||[]).includes(k)?'<small class="ted" title="Target diubah manual · default '+(r.T0&&r.T0[k]?fds(r.T0[k]):'–')+'">diubah</small>':'')+'</td><td>'+(a?fds(a):'–')+'</td><td class="l"><span class="rss '+c+'">'+esc(s)+'</span></td></tr>'}).join('');
  const ex=[['Produksi / pabrikasi',r.LT.p+' hari',r.LT.p?'selesai '+fdl(r.dlS):'–'],['Delivery',r.LT.dl+' hari','tiba '+fdl(r.ros)],['Buffer',r.LT.b+' hari','ROS → mulai pekerjaan '+fdl(r.need)]].map(([l,a,b])=>'<tr class="lt0"><td class="l">'+l+'</td><td>'+a+'</td><td colspan="2" class="l">'+esc(b)+'</td></tr>').join('');
- return h+'<div class="bqw"><table class="bq rst"><thead><tr><th class="l">Tahap</th><th>Target</th><th>Realisasi</th><th class="l">Status</th></tr></thead><tbody>'+rows+ex+'</tbody></table></div>'}
+ const tgb=window.__ghGate||r.swk||r.kon?'':'<div class="tgw"><button type="button" class="ldb tgb'+((r.tedt||[]).length?' ed':'')+'" data-tgk="'+esc(r.lk)+'" data-tgn="'+esc(nm||r.nama)+'">Ubah tanggal target</button>'+((r.tedt||[]).length?'<small>'+r.tedt.length+' tahap memakai tanggal manual</small>':'')+'</div>';
+ return h+tgb+'<div class="bqw"><table class="bq rst"><thead><tr><th class="l">Tahap</th><th>Target</th><th>Realisasi</th><th class="l">Status</th></tr></thead><tbody>'+rows+ex+'</tbody></table></div>'}
 let ksW='bud';
 function ksStg(r){return RNS.map(([k])=>{const dn=r.D.has(k)||(k==='dok'&&r.D.has('spph')&&!(r.X||[]).includes('dok')),a=r.A[k]||(k==='dok'&&r.A.spph)||null;return{k,t:r.T[k],dn,a}})}
 function ksRender(L){const el=$('ksv');if(!el)return;document.querySelectorAll('#pg_ks [data-ksw]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ksw===ksW)));
