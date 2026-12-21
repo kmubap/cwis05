@@ -3182,7 +3182,6 @@ else mount();
 .xht tr.on td{font-weight:700}
 /* ===== highlight & kontras ===== */
 .xhd{border-bottom:3px solid #17325c;position:relative}
-.xhd::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;background:#f2a900}
 .xsub{color:#c27c00}
 .xsq,.xg{position:relative}
 .xsq::before,.xg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#f2a900;border-radius:6px 0 0 6px}
@@ -3403,7 +3402,6 @@ async function pptx(st,FF){const x0=X();await x0.jsLoad('jszip.min.js','JSZip');
  const sl=x.addSlide();sl.background={color:'FFFFFF'};const s=st.s,B=s.getBoundingClientRect(),pos=e=>{const r=e.getBoundingClientRect();return{x:(r.left-B.left)/96,y:(r.top-B.top)/96,w:r.width/96,h:r.height/96}};
  x0.prDomSlide(sl,s,FF);
  s.querySelectorAll('.xsq,.xg').forEach(e=>{const p=pos(e);sl.addShape(x.ShapeType.rect,{x:p.x,y:p.y,w:5/96,h:p.h,fill:{color:'F2A900'},line:{type:'none'}})});
- {const h=s.querySelector('.xhd');if(h){const p=pos(h);sl.addShape(x.ShapeType.rect,{x:p.x,y:p.y+p.h+3/96,w:p.w,h:3/96,fill:{color:'F2A900'},line:{type:'none'}})}}
  s.querySelectorAll('.xg').forEach(e=>{if(getComputedStyle(e).backgroundImage==='none')return;grad(sl,e,B);const p=pos(e),cs=getComputedStyle(e);sl.addText(e.textContent.trim(),{x:p.x,y:p.y,w:p.w,h:p.h,align:'center',valign:'middle',margin:0,fontFace:FF,fontSize:parseFloat(cs.fontSize)*0.75,bold:true,color:'FFFFFF'})});
  const c2=s.querySelector('.xc2');if(c2){const r=c2.getBoundingClientRect();[r.left-8,r.right+8].forEach(xx=>sl.addShape(x.ShapeType.line,{x:(xx-B.left)/96,y:(r.top+4-B.top)/96,w:0,h:(r.height-10)/96,line:{color:'94A3B8',width:1.1,dashType:'dash'}}))}
  const w=st.w;
