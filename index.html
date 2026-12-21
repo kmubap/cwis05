@@ -1755,7 +1755,7 @@ table.ev_rk tr.ft td.sd{background:color-mix(in srgb,var(--pr) 12%,transparent)}
 </style>
 <script>
 window.EVA_OFF=true;
-{const hd=document.querySelector('header.hdr');hd.insertAdjacentHTML('afterend',"<nav class=\"vnav\" aria-label=\"Halaman\"><a href=\"#pengadaan\" data-view=\"pengadaan\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18\"/></svg>Procurement</a><a href=\"#tagihan\" data-view=\"tagihan\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6\"/></svg>Tagihan</a><a href=\"#eva\" data-view=\"eva\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 3v18h18M7 15l4-4 3 3 6-7\"/></svg>EVA</a></nav>");document.querySelector('main.ct').insertAdjacentHTML('afterend',"<div id=\"pg_root\" class=\"ct\" hidden>\n<div>\n <p class=\"crumb\">Dashboard \u203a CWIS-05 \u203a Pengadaan \u203a <b>Monitoring pengadaan</b></p>\n <h1 class=\"ttl\"><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18M10 12v2h4v-2\"/></svg></span>Monitoring Pengadaan<span class=\"tb\">CWIS-05</span></h1>\n <p class=\"tsub\">KMU-Abipraya Joint Operation \u00b7 Sewerage Pipe Installation Genuk A \u00b7 Item pekerjaan BOQ, budget RBP, pagu pengadaan, penawaran, tahapan tender, pemenang dan efisiensi</p>\n <p class=\"fresh\" id=\"pg_fresh\">Memuat data paket\u2026</p>\n</div>\n\n<section class=\"card ov\">\n <div class=\"pills\" id=\"pg_pills\"><span class=\"pill acc\">Monitoring pengadaan</span></div>\n <h2 class=\"hl\" id=\"pg_hl\">Memuat ringkasan\u2026</h2>\n <p class=\"lede\">Item pekerjaan dan budget (upah, material, alat, subkontraktor) dari Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Budget digunakan = pagu pengadaan item; bila belum diatur sama dengan total budget. Efisiensi = budget digunakan \u2212 nilai kontrak/usulan pemenang (DPP, tanpa PPN).</p>\n <div class=\"minis\" id=\"pg_kpis\"></div>\n</section>\n\n\n<div class=\"pg_effw pg_two\">\n <section class=\"card\"><div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18\"/></svg></span>Daftar Paket Pengadaan</h2><p id=\"pg_pls\">Memuat paket\u2026</p></div><span class=\"xlg\"><button type=\"button\" class=\"xlb\" data-xlx=\"pkt\" data-fmt=\"xlsx\" title=\"Export daftar paket ke Excel (A4 siap cetak)\" aria-label=\"Export daftar paket ke Excel\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 12l6 6M15 12l-6 6\"/></svg></button><button type=\"button\" class=\"xlb pdf\" data-xlx=\"pkt\" data-fmt=\"pdf\" title=\"Export daftar paket ke PDF (A4)\" aria-label=\"Export daftar paket ke PDF\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 17v-5h1.6a1.4 1.4 0 0 1 0 2.8H9M13.5 17v-5H15a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 15 17z\"/></svg></button><button type=\"button\" class=\"xlb prt\" data-xlx=\"pkt\" data-fmt=\"print\" title=\"Cetak daftar paket (A4)\" aria-label=\"Cetak daftar paket\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z\"/></svg></button></span></div><div id=\"pg_plc\"></div></section>\n <section class=\"card\"><div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/></svg></span>Efisiensi &amp; CAB</h2><p id=\"pg_efs\">Hanya item yang sudah berkontrak</p></div></div><div class=\"efpie\" id=\"pg_efpie\"></div></section>\n</div>\n\n\n<section class=\"card\" id=\"pg_reg\">\n <div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6\"/></svg></span>Register Item Pekerjaan</h2><p>Item BOQ dengan total budget dan budget digunakan \u00b7 klik baris untuk rincian \u00b7 tampilan saja, input dan perubahan data dilakukan lewat chat Claude</p></div><span class=\"xlg\"><button type=\"button\" class=\"xlb\" data-xlx=\"reg\" data-fmt=\"xlsx\" title=\"Export register ke Excel (A4 siap cetak)\" aria-label=\"Export register ke Excel\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 12l6 6M15 12l-6 6\"/></svg></button><button type=\"button\" class=\"xlb pdf\" data-xlx=\"reg\" data-fmt=\"pdf\" title=\"Export register ke PDF (A4)\" aria-label=\"Export register ke PDF\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 17v-5h1.6a1.4 1.4 0 0 1 0 2.8H9M13.5 17v-5H15a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 15 17z\"/></svg></button><button type=\"button\" class=\"xlb prt\" data-xlx=\"reg\" data-fmt=\"print\" title=\"Cetak register (A4)\" aria-label=\"Cetak register\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z\"/></svg></button></span></div>\n <div class=\"tabs\" id=\"pg_tabs\" role=\"tablist\"></div>\n <div id=\"pg_fchip\"></div>\n <div class=\"tools\">\n  <input class=\"sel\" id=\"pg_q\" type=\"search\" placeholder=\"Cari item, nomor BOQ, rekanan\u2026\" aria-label=\"Cari item\" style=\"background-image:none;padding-right:12px;min-width:240px\">\n  <select class=\"sel\" id=\"pg_fGrp\" aria-label=\"Bill\"></select>\n  <select class=\"sel\" id=\"pg_fMet\" aria-label=\"Tampilkan\"><option value=\"\">Semua item</option><option value=\"act\">Hanya item yang sudah ada aktivitas pengadaan</option><option value=\"nz\">Hanya item bernilai budget</option></select>\n  <select class=\"sel\" id=\"pg_fSort\" aria-label=\"Urutkan\"><option value=\"no\">Urut: nomor BOQ</option><option value=\"bud\">Urut: budget terbesar</option><option value=\"eff\">Urut: efisiensi terbesar</option></select>\n </div>\n <div class=\"tw\"><table class=\"tbl\" id=\"pg_tbl\">\n  <thead><tr><th>No</th><th>Item pekerjaan</th><th class=\"hm\">Sat</th><th class=\"n hm\">Volume</th><th class=\"n\">Nilai kontrak BOQ</th><th class=\"n\">Total budget</th><th class=\"n\">Budget digunakan</th><th class=\"n\">Sisa budget</th><th class=\"hm\">Penawaran</th><th>Tahap</th><th class=\"n\">Nilai kontrak / usulan</th><th class=\"n\">Efisiensi / Budget Fail</th></tr></thead>\n  <tbody id=\"pg_tb\"></tbody>\n </table></div>\n <p class=\"foot\" id=\"pg_foot\"></p>\n</section>\n<p class=\"foot\">Sumber budget: Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Penawaran awal disalin dari sheet \"rekanan\" di file yang sama; tanggal penawaran di sana tidak tercatat.</p>\n<div hidden><button id=\"pg_ltb\"></button><b id=\"pg_ltn\"></b><small id=\"pg_ltv\"></small><small id=\"pg_lts\"></small><div id=\"pg_ltp\"></div><ul id=\"pg_ltl\"></ul></div></div>\n<div class=\"ovl\" id=\"pg_ovl\" aria-hidden=\"true\"><div class=\"sheet\" id=\"pg_sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"pg_shT\"></div></div>\n")}
+{const hd=document.querySelector('header.hdr');hd.insertAdjacentHTML('afterend',"<nav class=\"vnav\" aria-label=\"Halaman\"><a href=\"#pengadaan\" data-view=\"pengadaan\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18\"/></svg>Procurement</a><a href=\"#tagihan\" data-view=\"tagihan\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6\"/></svg>Tagihan</a><a href=\"#exsum\" data-view=\"exsum\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-3 2 2 4-4\"/></svg>Exsum</a><a href=\"#eva\" data-view=\"eva\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 3v18h18M7 15l4-4 3 3 6-7\"/></svg>EVA</a></nav>");document.querySelector('main.ct').insertAdjacentHTML('afterend',"<div id=\"pg_root\" class=\"ct\" hidden>\n<div>\n <p class=\"crumb\">Dashboard \u203a CWIS-05 \u203a Pengadaan \u203a <b>Monitoring pengadaan</b></p>\n <h1 class=\"ttl\"><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18M10 12v2h4v-2\"/></svg></span>Monitoring Pengadaan<span class=\"tb\">CWIS-05</span></h1>\n <p class=\"tsub\">KMU-Abipraya Joint Operation \u00b7 Sewerage Pipe Installation Genuk A \u00b7 Item pekerjaan BOQ, budget RBP, pagu pengadaan, penawaran, tahapan tender, pemenang dan efisiensi</p>\n <p class=\"fresh\" id=\"pg_fresh\">Memuat data paket\u2026</p>\n</div>\n\n<section class=\"card ov\">\n <div class=\"pills\" id=\"pg_pills\"><span class=\"pill acc\">Monitoring pengadaan</span></div>\n <h2 class=\"hl\" id=\"pg_hl\">Memuat ringkasan\u2026</h2>\n <p class=\"lede\">Item pekerjaan dan budget (upah, material, alat, subkontraktor) dari Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Budget digunakan = pagu pengadaan item; bila belum diatur sama dengan total budget. Efisiensi = budget digunakan \u2212 nilai kontrak/usulan pemenang (DPP, tanpa PPN).</p>\n <div class=\"minis\" id=\"pg_kpis\"></div>\n</section>\n\n\n<div class=\"pg_effw pg_two\">\n <section class=\"card\"><div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 7h18v13H3zM8 7V4h8v3M3 12h18\"/></svg></span>Daftar Paket Pengadaan</h2><p id=\"pg_pls\">Memuat paket\u2026</p></div><span class=\"xlg\"><button type=\"button\" class=\"xlb\" data-xlx=\"pkt\" data-fmt=\"xlsx\" title=\"Export daftar paket ke Excel (A4 siap cetak)\" aria-label=\"Export daftar paket ke Excel\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 12l6 6M15 12l-6 6\"/></svg></button><button type=\"button\" class=\"xlb pdf\" data-xlx=\"pkt\" data-fmt=\"pdf\" title=\"Export daftar paket ke PDF (A4)\" aria-label=\"Export daftar paket ke PDF\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 17v-5h1.6a1.4 1.4 0 0 1 0 2.8H9M13.5 17v-5H15a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 15 17z\"/></svg></button><button type=\"button\" class=\"xlb prt\" data-xlx=\"pkt\" data-fmt=\"print\" title=\"Cetak daftar paket (A4)\" aria-label=\"Cetak daftar paket\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z\"/></svg></button></span></div><div id=\"pg_plc\"></div></section>\n <section class=\"card\"><div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/></svg></span>Efisiensi &amp; CAB</h2><p id=\"pg_efs\">Hanya item yang sudah berkontrak</p></div></div><div class=\"efpie\" id=\"pg_efpie\"></div></section>\n</div>\n\n\n<section class=\"card\" id=\"pg_reg\">\n <div class=\"ch\"><div><h2><span class=\"hic\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6\"/></svg></span>Register Item Pekerjaan</h2><p>Item BOQ dengan total budget dan budget digunakan \u00b7 klik baris untuk rincian \u00b7 tampilan saja, input dan perubahan data dilakukan lewat chat Claude</p></div><span class=\"xlg\"><button type=\"button\" class=\"xlb\" data-xlx=\"reg\" data-fmt=\"xlsx\" title=\"Export register ke Excel (A4 siap cetak)\" aria-label=\"Export register ke Excel\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 12l6 6M15 12l-6 6\"/></svg></button><button type=\"button\" class=\"xlb pdf\" data-xlx=\"reg\" data-fmt=\"pdf\" title=\"Export register ke PDF (A4)\" aria-label=\"Export register ke PDF\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M14 3H6v18h12V7zM14 3v4h4M9 17v-5h1.6a1.4 1.4 0 0 1 0 2.8H9M13.5 17v-5H15a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 15 17z\"/></svg></button><button type=\"button\" class=\"xlb prt\" data-xlx=\"reg\" data-fmt=\"print\" title=\"Cetak register (A4)\" aria-label=\"Cetak register\"><svg viewBox=\"0 0 24 24\" class=\"s\"><path d=\"M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z\"/></svg></button></span></div>\n <div class=\"tabs\" id=\"pg_tabs\" role=\"tablist\"></div>\n <div id=\"pg_fchip\"></div>\n <div class=\"tools\">\n  <input class=\"sel\" id=\"pg_q\" type=\"search\" placeholder=\"Cari item, nomor BOQ, rekanan\u2026\" aria-label=\"Cari item\" style=\"background-image:none;padding-right:12px;min-width:240px\">\n  <select class=\"sel\" id=\"pg_fGrp\" aria-label=\"Bill\"></select>\n  <select class=\"sel\" id=\"pg_fMet\" aria-label=\"Tampilkan\"><option value=\"\">Semua item</option><option value=\"act\">Hanya item yang sudah ada aktivitas pengadaan</option><option value=\"nz\">Hanya item bernilai budget</option></select>\n  <select class=\"sel\" id=\"pg_fSort\" aria-label=\"Urutkan\"><option value=\"no\">Urut: nomor BOQ</option><option value=\"bud\">Urut: budget terbesar</option><option value=\"eff\">Urut: efisiensi terbesar</option></select>\n </div>\n <div class=\"tw\"><table class=\"tbl\" id=\"pg_tbl\">\n  <thead><tr><th>No</th><th>Item pekerjaan</th><th class=\"hm\">Sat</th><th class=\"n hm\">Volume</th><th class=\"n\">Nilai kontrak BOQ</th><th class=\"n\">Total budget</th><th class=\"n\">Budget digunakan</th><th class=\"n\">Sisa budget</th><th class=\"hm\">Penawaran</th><th>Tahap</th><th class=\"n\">Nilai kontrak / usulan</th><th class=\"n\">Efisiensi / Budget Fail</th></tr></thead>\n  <tbody id=\"pg_tb\"></tbody>\n </table></div>\n <p class=\"foot\" id=\"pg_foot\"></p>\n</section>\n<p class=\"foot\">Sumber budget: Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Penawaran awal disalin dari sheet \"rekanan\" di file yang sama; tanggal penawaran di sana tidak tercatat.</p>\n<div hidden><button id=\"pg_ltb\"></button><b id=\"pg_ltn\"></b><small id=\"pg_ltv\"></small><small id=\"pg_lts\"></small><div id=\"pg_ltp\"></div><ul id=\"pg_ltl\"></ul></div></div>\n<div class=\"ovl\" id=\"pg_ovl\" aria-hidden=\"true\"><div class=\"sheet\" id=\"pg_sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"pg_shT\"></div></div>\n")}
 {
 
 const $=id=>document.getElementById('pg_'+id);
@@ -2430,19 +2430,19 @@ document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closes
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openK)closeSheet()}else if(e.key==='Enter'&&e.target.matches('[data-popen],[data-pact],[data-pstage],[data-plist]'))e.target.click()});
 
-let loaded=false;window.SCMX={get IT(){return IT},get PK(){return PK},get BY(){return BY},get TG(){return TG},get KON(){return KON},get SW(){return SW},get RAW(){return RAW},sheet:id=>sheet(id),pSheet:id=>pSheet(id),openOv:(h,k)=>openOv(h,k),konK,pIsKon,fd,rp,rpS,esc,nm,pct,fv,onData:[]};
+let loaded=false;window.SCMX={get IT(){return IT},get PK(){return PK},get BY(){return BY},get TG(){return TG},get KON(){return KON},get SW(){return SW},get RAW(){return RAW},sheet:id=>sheet(id),pSheet:id=>pSheet(id),openOv:(h,k)=>openOv(h,k),prDomSlide:(a,b,c)=>prDomSlide(a,b,c),jsLoad:(a,b)=>jsLoad(a,b),xlSave:(a,b)=>xlSave(a,b),konK,pIsKon,fd,rp,rpS,esc,nm,pct,fv,onData:[]};
 window.pgLoad=()=>{if(loaded)return;loaded=true;fetch('boq.json').then(r=>r.json()).then(j=>{IT=j.items;ROWS=Array.isArray(j.rows)?j.rows:null;BILLS=[...new Set(IT.map(x=>x.bill))];render();fetch('sched.json').then(r=>r.json()).then(s=>{SC=s;rnRender()}).catch(()=>{const g=$('gt');if(g)g.innerHTML='<p class="empty">Schedule tidak bisa dimuat.</p>'});fetch('ahsp.json').then(r=>r.json()).then(a=>{AH=a;try{rnRender()}catch(_){}if(view2&&view2.t==='item'&&$('ovl').classList.contains('on'))sheet(view2.k,true)}).catch(()=>{AH={}});
  const timer=setTimeout(()=>{if(!db)$('fresh').textContent=IT.length+' item dari RBP · data pengadaan belum termuat (masuk ke akun Claude untuk melihat dan mengisi).'},10000);
  (async()=>{db=await window.claude?.use?.('db');clearTimeout(timer);if(db&&!window.__ghGate){window.claude.use('assets').then(a=>{ASX=a;UPOK=!!a;if(UPOK&&view2&&view2.t==='paket')pSheet(view2.k,view2.from,true)}).catch(()=>{})}
   if(!db){$('fresh').textContent=IT.length+' item dari RBP · data pengadaan hanya tampil untuk pengguna yang masuk ke akun Claude.';return}
   db.collection('tagihan').onSnapshot(s=>{const M={};RZ={};TG={};s.docs.forEach(d=>{const r=d.data();const k=konK(r.no_kontrak);if(k)RZ[k]=(RZ[k]||0)+(+r.dpp||0);if(k)(TG[k]=TG[k]||[]).push({...r,_id:d.id});if(k&&r.rekanan&&!M[k])M[k]=r.rekanan});KON=M;render();(window.SCMX.onData||[]).forEach(f=>{try{f()}catch(e){console.error(e)}});},()=>{});
-  db.collection('pengadaan').onSnapshot(s=>{SW={};{const ld=s.docs.find(d=>d.id==='rn-lead');LD=ld?(ld.data()||{}):{}}s.docs.forEach(d=>{const v=d.data();if(v&&v.swakelola&&v.no)SW[v.no]={tgl:v.tgl}});RAW=s.docs.map(d=>({...d.data(),_id:d.id})).filter(p=>Array.isArray(p.items));buildPK();index();render();(window.SCMX.onData||[]).forEach(f=>{try{f()}catch(e){console.error(e)}});try{if(view2&&view2.t==='paket'&&$('ovl').classList.contains('on'))pSheet(view2.k,view2.from,true)}catch(_){}},()=>{$('fresh').textContent='Data pengadaan tidak bisa dimuat.'})})();
+  db.collection('pengadaan').onSnapshot(s=>{SW={};{const ld=s.docs.find(d=>d.id==='rn-lead');LD=ld?(ld.data()||{}):{}}s.docs.forEach(d=>{const v=d.data();if(v&&v.swakelola&&v.no)SW[v.no]={tgl:v.tgl}});{const xd=s.docs.find(d=>d.id==='exsum');window.SCMX.XS=xd?(xd.data()||null):null}RAW=s.docs.map(d=>({...d.data(),_id:d.id})).filter(p=>Array.isArray(p.items));buildPK();index();render();(window.SCMX.onData||[]).forEach(f=>{try{f()}catch(e){console.error(e)}});try{if(view2&&view2.t==='paket'&&$('ovl').classList.contains('on'))pSheet(view2.k,view2.from,true)}catch(_){}},()=>{$('fresh').textContent='Data pengadaan tidak bisa dimuat.'})})();
 }).catch(()=>{$('fresh').textContent='Data item tidak bisa dimuat.'});
 };
 
 {const mainT=document.querySelector('main.ct'),pgR=document.getElementById('pg_root');
 let view=function(){const p=location.hash==='#pengadaan';mainT.hidden=p;pgR.hidden=!p;document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===(p?'pengadaan':'tagihan')?'page':'false'));document.title=p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';if(p&&window.pgLoad)window.pgLoad()}
-const EVA_OFF=true;const H2V=()=>location.hash==='#pengadaan'?'pengadaan':location.hash==='#eva'&&!EVA_OFF?'eva':'tagihan';let cur=H2V();const _v=view;view=function(){const p=cur==='pengadaan',ev=cur==='eva',evR=document.getElementById('ev_root');document.body.dataset.view=cur;mainT.hidden=p||ev;pgR.hidden=!p;if(evR)evR.hidden=!ev;if(ev){window.pgLoad&&window.pgLoad();window.evLoad&&window.evLoad()}document.title=ev?'Earned Value Analysis CWIS-05':p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===cur?'page':'false'));if(p&&window.pgLoad)window.pgLoad();scrollTo(0,0)};
+const EVA_OFF=true;const H2V=()=>location.hash==='#pengadaan'?'pengadaan':location.hash==='#exsum'?'exsum':location.hash==='#eva'&&!EVA_OFF?'eva':'tagihan';let cur=H2V();const _v=view;view=function(){const p=cur==='pengadaan',ev=cur==='eva',xs=cur==='exsum',evR=document.getElementById('ev_root'),xsR=document.getElementById('xs_root');document.body.dataset.view=cur;mainT.hidden=p||ev||xs;pgR.hidden=!p;if(evR)evR.hidden=!ev;if(xsR)xsR.hidden=!xs;if(xs&&window.xsLoad)window.xsLoad();if(ev){window.pgLoad&&window.pgLoad();window.evLoad&&window.evLoad()}document.title=xs?'Executive Summary CWIS-05':ev?'Earned Value Analysis CWIS-05':p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===cur?'page':'false'));if(p&&window.pgLoad)window.pgLoad();scrollTo(0,0)};
 document.querySelectorAll('.vnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cur=a.dataset.view;try{history.replaceState(null,'','#'+cur)}catch(_){}view()}));
 const tq=document.getElementById('q'),pq=$('q'),PH0=tq?tq.placeholder:'',PH1='Cari item BOQ, paket, no. PROC, rekanan, pemenang…';if(tq){tq.addEventListener('input',()=>{if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}});tq.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur==='pengadaan'){e.preventDefault();$('reg').scrollIntoView({behavior:'smooth'})}});pq.addEventListener('input',()=>{if(tq.value!==pq.value){tq.value=pq.value;tq.dispatchEvent(new Event('input'))}});const _w=view;view=function(){_w();tq.placeholder=cur==='pengadaan'?PH1:PH0;tq.setAttribute('aria-label',cur==='pengadaan'?'Cari pengadaan':'Cari tagihan');if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}}}
 addEventListener('hashchange',()=>{cur=H2V();view()});view()}
@@ -2525,12 +2525,12 @@ const pxIn=v=>v/96;
 function pCol(s){const m=String(s||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;const a=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);const al=a.length>3?a[3]:1;if(!(al>0))return null;return{c:a.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase(),t:Math.round((1-al)*100)}}
 function prDomSlide(sl,c,FF){const B=c.getBoundingClientRect(),X=v=>pxIn(v-B.left),Y=v=>pxIn(v-B.top);
  const shape=(x,y,w,h,o)=>{if(w<=0.2||h<=0.2)return;const fill=o.fill,ln=o.line,ex=fill&&!o.r?0.6:0;const so={x:X(x),y:Y(y),w:pxIn(w+ex),h:pxIn(h+ex),fill:fill?{color:fill.c,transparency:fill.t}:{type:'none'},line:ln?{color:ln.c,width:ln.w*0.75,transparency:ln.t}:{type:'none'}};let t='rect';if(o.r>0){if(o.r>=Math.min(w,h)/2-0.5&&Math.abs(w-h)<1)t='ellipse';else{t='roundRect';so.rectRadius=pxIn(Math.min(o.r,Math.min(w,h)/2))}}sl.addShape(t,so)};
- const tst=(cs)=>{const tc=pCol(cs.color)||{c:'000000',t:0};const o={fontFace:FF,fontSize:Math.round(parseFloat(cs.fontSize)*7.5)/10,color:tc.c,bold:(+cs.fontWeight||400)>=600,italic:cs.fontStyle==='italic'};const ls=parseFloat(cs.letterSpacing)||0;if(ls)o.charSpacing=ls*0.75;return o};
+ const tst=(cs)=>{const tc=pCol(cs.color)||{c:'000000',t:0};const o={fontFace:/Cambria/.test(cs.fontFamily)?'Cambria':FF,fontSize:Math.round(parseFloat(cs.fontSize)*7.5)/10,color:tc.c,bold:(+cs.fontWeight||400)>=600,italic:cs.fontStyle==='italic'};const ls=parseFloat(cs.letterSpacing)||0;if(ls)o.charSpacing=ls*0.75;return o};
  const els=[c,...c.querySelectorAll('*')],inTbl=e=>!!e.closest('table')&&e.tagName!=='TABLE';
  for(const e of els){const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')continue;const r=e.getBoundingClientRect();
   for(const ps of ['::before','::after']){const q=getComputedStyle(e,ps);if(!q.content||q.content==='none'||q.display==='none')continue;const bg=pCol(q.backgroundColor);if(!bg)continue;let l=parseFloat(q.left),t=parseFloat(q.top),w=parseFloat(q.width),h=parseFloat(q.height);if(q.position==='absolute'&&!isNaN(l)&&!isNaN(t)&&w>0&&h>0){const bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;shape(r.left+bl+l,r.top+bt+t,w,h,{fill:bg})}}}
  const chipLater=[];
- for(const e of els){if(e.closest('.prnav'))continue;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;const r=e.getBoundingClientRect();
+ for(const e of els){if(e.closest('.prnav,[data-xskip]'))continue;const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;const r=e.getBoundingClientRect();
   if(e.tagName==='TABLE'){prTable(sl,e,X,Y,FF,tst);continue}
   if(inTbl(e)){if(e.classList.contains('prc'))chipLater.push(e);continue}
   if(e.tagName==='LI'&&cs.display==='list-item'&&cs.listStyleType==='disc'){const q=pCol(cs.color)||{c:'000000'};const fz=parseFloat(cs.fontSize);sl.addText('•',{x:X(r.left-fz*0.9),y:Y(r.top),w:pxIn(fz),h:pxIn(fz*1.4),fontFace:FF,fontSize:fz*0.75,color:q.c,margin:0,valign:'middle',align:'left'})}
@@ -2932,6 +2932,294 @@ function itemSheet(no){
 }
 if(location.hash==='#eva'&&!window.EVA_OFF)setTimeout(()=>{mount();const r=$('root');if(r){r.hidden=false;const m=document.querySelector('main.ct');if(m)m.hidden=true}window.evLoad()},0);
 else mount();
+})();
+
+</script>
+<style>
+/* Tab Exsum — slide 1280×720 mengikuti Exsum_CWIS-05 */
+.xtb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 12px}
+.xtb .xsp{flex:1}
+.xwk{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mu)}
+.xwk select{min-height:40px;border-radius:12px;border:1px solid var(--bd2);background:var(--sf);color:var(--hd);padding:0 12px;font:600 13px/1 inherit}
+.xwrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--bd)}
+.xscale .xsl{transform-origin:0 0}
+.xhist{margin-top:16px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
+.xhist h3{margin:0 0 10px;font-size:14px;color:var(--hd)}
+.xht{width:100%;border-collapse:collapse;font-size:13px}
+.xht th,.xht td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+.xht th{font-size:11.5px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.xht .num{text-align:right;font-variant-numeric:tabular-nums}
+.xht tr.on td{background:var(--prs)}
+.xht .neg{color:var(--bad)}.xht .pos{color:var(--okt)}
+.xhw{overflow-x:auto}
+.xnote{margin:12px 0 0;font-size:12px;color:var(--mu)}
+
+/* slide */
+.xsl{position:relative;width:1280px;height:720px;box-sizing:border-box;background:#fff;color:#111;padding:0 28px 0 31px;font-family:Inter,system-ui,"Segoe UI",sans-serif;font-size:12px;line-height:1.2;overflow:hidden;text-align:left}
+.xsl *{box-sizing:border-box}
+.xsl p{margin:0}.xsl img{display:block}
+.xhd{height:86px;display:grid;grid-template-columns:240px 1fr 144px;align-items:center;border-bottom:3px solid #16365e}
+.xhd .xlpu{width:234px;height:auto}
+.xhd .xljo{width:134px;height:auto;justify-self:end}
+.xhd h2{margin:0;text-align:center;font:700 33px/1.1 Cambria,Georgia,"Times New Roman",serif;color:#0d0d0d;letter-spacing:.005em}
+.xbd{display:grid;grid-template-columns:288px 576px 325px;column-gap:16px;padding-top:6px;height:631px}
+.xc2{position:relative}
+.xc2::before,.xc2::after{content:"";position:absolute;top:4px;bottom:6px;border-left:2px dashed #16365e}
+.xc2::before{left:-9px}.xc2::after{right:-9px}
+.xsq{background:#16365e;color:#fff;font-weight:700;font-size:14px;text-align:center;height:26px;line-height:26px;letter-spacing:.01em}
+.xsqr{background:#16365e;color:#fff;font-weight:700;font-size:14px;text-align:center;height:23px;line-height:23px;border-radius:12px}
+.xg{background-color:transparent;background-image:linear-gradient(90deg,#16365e 0%,#16365e 55%,#a9c6f5 100%);color:#fff;font-weight:700;font-size:14px;text-align:center;height:22px;line-height:22px;border-radius:11px}
+/* kolom 1 */
+.xmap{width:283px;height:176px;object-fit:cover;margin-left:2px}
+.xloc{font-weight:700;font-size:12.5px;text-align:center;margin:6px 0 4px!important}
+.xih{display:grid;grid-template-columns:34px 1fr;gap:7px;align-items:center}
+.xih img{width:34px;height:33px}
+.xol{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;margin:9px 0 10px 8px;min-height:108px}
+.xol ol{list-style:none;margin:0;padding:0}
+.xol li{display:grid;grid-template-columns:13px 1fr;font-size:10.6px;line-height:13.5px;margin-bottom:6px;letter-spacing:-.005em}
+.xol li .xn{text-align:left}
+.xgw{margin-top:2px}
+/* kolom 2 */
+.xinf{display:grid;grid-template-columns:296px 1fr;grid-template-rows:104px 76px 96px;column-gap:29px;row-gap:4px}
+.xi{display:grid;grid-template-columns:38px 1fr;gap:11px;align-items:start}
+.xi>img{width:38px;height:38px;object-fit:contain}
+.xi.xin{display:block}
+.xtx{font-size:12.6px;line-height:14.4px;margin:12px 6px 0 14px!important}
+.xkso{display:grid;grid-template-columns:31px 1fr;gap:12px;align-items:center;margin-top:10px;padding-left:2px}
+.xkso img{width:31px;height:auto}
+.xkso b{display:block;font-size:20px;font-weight:800;line-height:24px}
+.xkso em{display:block;font-size:15px;line-height:20px;font-style:italic}
+.xkso em.xms0{font-size:14px;margin-top:-6px}
+.xnk{font-size:16px;margin:16px 0 0 10px!important}.xnk b{font-weight:800}.xnk small{font-size:10px;font-weight:700}
+.xnk2{font-size:12px;margin:3px 0 0 12px!important}.xnk2 small{font-size:9px;font-style:italic}
+.xsw{background:#e8e8e8;border-radius:12px;height:92px;overflow:hidden}
+.xswv{display:flex;align-items:center;gap:20px;padding:8px 0 0 28px}
+.xswv b{font-size:40px;font-weight:800;line-height:48px}
+.xswv span{font-size:12.5px;line-height:17px}
+.xmsh{margin-top:6px;height:21px;line-height:21px}
+.xmsl{margin-top:5px}
+.xmr{position:relative;height:20px;margin-bottom:3.7px}
+.xmr i{position:absolute;top:0;bottom:0;border-radius:10px;font-style:normal;font-weight:700;font-size:8.6px;display:flex;align-items:center}
+.xmr i span{white-space:nowrap}
+.xmr .o{left:0;width:calc(64% + var(--e)*36%);background:#c55a11;color:#fff;justify-content:flex-end;padding-right:12px}
+.xmr .y{left:18%;width:27.6%;background:#ffc000;color:#1a1972}
+.xmr .y span{position:absolute;left:22%;right:0;text-align:center}
+.xmr .n{left:0;width:24%;background:#1a1972;color:#fff;justify-content:center;text-align:center;line-height:9.5px;font-size:8.2px;padding:0 6px}
+.xmr .n span{white-space:normal}
+.xft{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:5px}
+.xft img{width:100%;height:108px;object-fit:cover}
+/* kolom 4 */
+.xchf{position:relative;height:77px;padding:6px 10px 0 4px}
+.xbr{display:flex;align-items:center;gap:4px;height:22px;margin-bottom:5px;border-left:1px solid #bfbfbf}
+.xbr i{display:block;height:14px}
+.xbr b{font-size:11px;font-weight:700}
+.xchf .y,.xlg .y{background:#ffc000}.xchf .b,.xlg .b{background:#0068ff}
+.xax{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#404040;margin-top:2px}
+.xlg{display:flex;align-items:center;gap:4px;font-style:italic}
+.xlg i{display:inline-block;width:6px;height:6px}
+.xlg i.b{margin-left:10px}
+.xkt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;margin-bottom:31px}
+.xkt th,.xkt td{border:1px solid #fff;height:22.5px;padding:0 4px;text-align:center}
+.xkt th:first-child,.xkt td:first-child{width:86px}
+.xkt th{background:#44546a;color:#fff;font-weight:700}
+.xkt tbody tr td{background:#d9d9d9}
+.xkt tbody tr:nth-child(even) td{background:#ececec}
+.xkt tr.tot td{background:#0068ff;color:#fff;font-weight:700}
+.xbt{display:grid;grid-template-columns:72px 1fr;gap:6px;align-items:center;height:78px;margin-bottom:29px}
+.xdn svg{display:block;width:72px;height:72px}
+.xbtb{background:#e8e8e8;border-radius:12px;height:78px;overflow:hidden}
+.xg.xgc{background-image:none;background-color:#16365e;height:23px;line-height:23px;border-radius:12px;font-size:14px}
+.xbtv{text-align:center;padding-top:6px}
+.xbtv b{display:block;font-size:20px;font-weight:500;line-height:24px}
+.xbtv span{display:block;font-size:14px;line-height:20px;letter-spacing:.03em}
+.xit{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}
+.xit th{text-align:center;background:#f2f2f2;font-size:12px;font-weight:700;height:24px;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f}
+.xit td{height:30px;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f;padding:2px 4px;vertical-align:top;line-height:12px}
+.xit th:first-child,.xit td:first-child{border-left:0;width:28%}
+.xit th:nth-child(2),.xit td:nth-child(2){width:36%}
+/* tampilan sempit: slide disusun bertumpuk */
+.xwrap.flow{height:auto!important}
+.xwrap.flow .xsl{width:auto;height:auto;padding:0 12px 14px;overflow:visible}
+.xwrap.flow .xhd{height:auto;grid-template-columns:1fr 1fr;padding:10px 0;row-gap:8px}
+.xwrap.flow .xhd h2{grid-column:1/-1;grid-row:2;font-size:20px}
+.xwrap.flow .xhd .xlpu{width:150px}.xwrap.flow .xhd .xljo{width:90px}
+.xwrap.flow .xbd{grid-template-columns:1fr;height:auto;row-gap:14px}
+.xwrap.flow .xc2::before,.xwrap.flow .xc2::after{display:none}
+.xwrap.flow .xmap{width:100%;height:auto;aspect-ratio:283/176;margin:0}
+.xwrap.flow .xinf{grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}
+.xwrap.flow .xtx{margin:8px 0 0 4px!important}
+.xwrap.flow .xmr .o{width:calc(76% + var(--e)*24%);padding-right:8px}.xwrap.flow .xmr .n{width:30%}.xwrap.flow .xmr .y{left:25%;width:35%}.xwrap.flow .xmr .y span{left:14%}
+.xwrap.flow .xmr i{font-size:7px}
+.xwrap.flow .xmr .n{font-size:7px;line-height:8px;padding:0 3px}
+.xwrap.flow .xft{grid-template-columns:1fr 1fr}
+.xwrap.flow .xft img{height:110px}
+.xwrap.flow .xkt,.xwrap.flow .xbt{margin-bottom:14px}
+/* present & capture */
+#xs_pres{position:fixed;inset:0;z-index:9999;background:#0b1530;overflow:hidden}
+#xs_pres .xsl{position:absolute;left:50%;top:50%;transform-origin:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#xs_pres .prnav{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:2}
+#xs_pres .prnav button{height:38px;min-width:38px;border-radius:10px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer;padding:0 10px}
+#xs_pres .prnav button.prex{font-size:13px;font-weight:700;min-width:52px}
+.xcap{position:fixed;left:0;top:0;z-index:-5;pointer-events:none;width:1280px;height:720px}
+@media (max-width:760px){.xtb .xsp{display:none}.xtb .btn{flex:1 1 auto;justify-content:center}.xwk{flex:1 1 100%}.xwk select{flex:1}}
+
+</style>
+<script>
+/* Tab Exsum (Executive Summary progress lapangan) — dashboard SCM CWIS-05.
+   Tampilan mengikuti materi "Exsum_CWIS-05" (1 slide 16:9). Data proyek tetap ada di D0;
+   data mingguan (progress fisik, keuangan, belum ditagihkan, sisa pekerjaan, isu, foto)
+   dibaca dari dokumen db pengadaan/exsum → weeks{tgl:{…}} dan diisi dari data progress pekerjaan weekly. */
+(function(){
+'use strict';
+const X=()=>window.SCMX||{};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>v==null||v===''||!isFinite(v)?'':(+v).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=v=>v==null||v===''||!isFinite(v)?'':'$'+nf(v,2);
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const BL3=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fdS=s=>{const d=pd(s);return d?String(d.getDate()).padStart(2,'0')+' '+BL3[d.getMonth()]+' '+d.getFullYear():''};
+const fdL=s=>{const d=pd(s);return d?d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear():''};
+const ymL=s=>{const m=/^(\d{4})-(\d{2})/.exec(s||'');return m?BLN[m[2]-1].toUpperCase()+' '+m[1]:esc(s)};
+const $=id=>document.getElementById('xs_'+id);
+
+/* ---------- data dasar (dari Exsum_CWIS-05_07_Des_26.pptx) ---------- */
+const D0={
+ info:{judul:'Sewerage Pipe Installation Genuk A - CWIS-05',lokasi:'Kec. Genuk, Kota Semarang, Jawa Tengah',
+  pengguna:'Kementerian PU - PPK Sanitasi II, Satuan Kerja Pelaksanaan Cipta Karya Wilayah III Provinsi Jawa Tengah',
+  kso:'KMU-ABIPRAYA JO',porsi:'KMU (55%) -  Abipraya 45%',
+  pengawas:'PT Arkonin Engineering Manggala Pratama – CEST Inc. - PT Bemaco Rekaprima – PT Pola Teknik Konsultan',
+  mulai:'2026-10-19',selesai:'2029-10-03',nilai_usd:16444193,nilai_idr:282800000000,kurs:17197.56,sumber_dana:'Loan ADB'},
+ lingkup:['Pipe Procurement','Precast Manhole Procurement','Pipe Installation (Open Trench & Jacking)','Vertical Shaft','Precast Manhole Installation','Pumping Station','House Inlet','Reinstatement Works'],
+ milestone:[
+  {n:'Pipe Procurement',v:19820267374,p:7.0,t:'2027-03'},
+  {n:'Precast Manhole Procurement',v:4902706366,p:1.7,t:'2027-04'},
+  {n:'House Inlet',v:63864497634,p:22.6,t:'2027-05'},
+  {n:'Pipe Installation',v:57738574281,p:20.4,t:'2027-11'},
+  {n:'Vertical Shaft',v:22259563219,p:7.9,t:'2027-12'},
+  {n:'Manhole Installation',v:17011722934,p:6.0,t:'2027-12'},
+  {n:'Reinstatement Works',v:53842686190,p:19.0,t:'2028-02'},
+  {n:'Pumping Station',v:8438539834,p:3.0,t:'2028-09'}],
+ weeks:{'2026-12-07':{minggu:6,tgl:'2026-12-07',rencana:0.12,realisasi:0.264,
+  keu:{'2026':{ra:2466628.95,ri:2466628.95},'2027':{},'2028':{},'2029':{}},ra_total:16444193,
+  belum:{nilai:43288.80,persen:0.264,cur:'USD'},
+  sisa:null,isu:[],foto:['xs/f1.jpg','xs/f2.jpg','xs/f3.jpg','xs/f4.jpg'],sumber:'Exsum_CWIS-05_07_Des_26.pptx'}}
+};
+let DB=null,SEL=null;
+function data(){const d=DB||{},o={info:Object.assign({},D0.info,d.info||{}),lingkup:d.lingkup||D0.lingkup,milestone:d.milestone||D0.milestone,weeks:Object.assign({},D0.weeks,d.weeks||{})};
+ Object.keys(o.weeks).forEach(k=>{if(!o.weeks[k]||o.weeks[k].__delete__)delete o.weeks[k]});return o}
+const wkeys=D=>Object.keys(D.weeks).sort();
+function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];return D.weeks[SEL]}
+
+/* ---------- slide ---------- */
+function ol(arr){const L=arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'.</span><span>'+esc(String(t).toUpperCase())+'</span></li>');const h=Math.max(1,Math.round(L.length*0.375));
+ return '<div class="xol"><ol>'+L.slice(0,h).join('')+'</ol><ol>'+L.slice(h).join('')+'</ol></div>'}
+function fisik(w){const r=+w.rencana||0,x=+w.realisasi||0,bw=v=>Math.max(0.4,Math.min(100,v))+'%';
+ return '<div class="xchf"><div class="xbr"><i class="y" style="width:'+bw(r)+'"></i><b>'+nf(r,2)+'%</b></div><div class="xbr"><i class="b" style="width:'+bw(x)+'"></i><b>'+nf(x,2)+'%</b></div>'
+ +'<div class="xax"><span>0,00%</span><span class="xlg"><i class="y"></i>Rencana<i class="b"></i>Realisasi</span><span>100,00%</span></div></div>'}
+function donut(p){const f=Math.max(0,Math.min(100,+p||0))/100,R=34,C=2*Math.PI*R;
+ return '<div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#d9d9d9" stroke-width="22"/>'
+ +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#0068ff" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div>'}
+function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2})/.exec(s||'');return m?(+m[1])*12+(+m[2]-1):0};
+ const a=Math.min(...ms.map(m=>ym(m.t))),b=Math.max(...ms.map(m=>ym(m.t)));
+ const sisaW=Math.max(0,Math.round((pd(I.selesai)-pd(w.tgl))/864e5));
+ const yrs=['2026','2027','2028','2029'],K=w.keu||{};let riT=0;yrs.forEach(y=>riT+=+((K[y]||{}).ri)||0);
+ const isu=(w.isu||[]).slice();while(isu.length<5)isu.push({});
+ const ft=(w.foto&&w.foto.length?w.foto:D0.weeks['2026-12-07'].foto).slice(0,4);
+ const bel=w.belum||{},bcur=bel.cur==='IDR'?'Rp':'$',bnil=bel.nilai==null?'':bcur+nf(bel.nilai,bcur==='$'?2:0);
+ return '<div class="xsl">'
+ +'<div class="xhd"><img src="xs/logo_pu.png" alt="Kementerian PU" class="xlpu"><h2>'+esc(I.judul)+'</h2><img src="xs/logo_jo.png" alt="KMU – Abipraya" class="xljo"></div>'
+ +'<div class="xbd">'
+ // kolom 1
+ +'<div class="xc1"><div class="xsq">LOKASI PROYEK</div><img class="xmap" src="xs/map.jpg" alt="Peta lokasi"><p class="xloc">'+esc(I.lokasi)+'</p>'
+ +'<div class="xih"><img src="xs/ic_list.png" alt=""><div class="xg">LINGKUP PEKERJAAN</div></div>'+ol(D.lingkup)
+ +'<div class="xg xgw">SISA PEKERJAAN</div>'+ol(w.sisa||D.lingkup)+'</div>'
+ // kolom 2
+ +'<div class="xc2"><div class="xinf">'
+ +'<div class="xi"><img src="xs/ic_pj.png" alt=""><div><div class="xg">PENGGUNA JASA</div><p class="xtx">'+esc(I.pengguna)+'</p></div></div>'
+ +'<div class="xi xin"><div class="xg">PENYEDIA JASA KSO</div><div class="xkso"><img src="xs/ic_kso.png" alt=""><div><b>'+esc(I.kso)+'</b><em>'+esc(I.porsi)+'</em></div></div></div>'
+ +'<div class="xi"><img src="xs/ic_pw.png" alt=""><div><div class="xg">PENGAWAS</div><p class="xtx">'+esc(I.pengawas)+'</p></div></div>'
+ +'<div class="xi xin"><div class="xg">MASA PELAKSANAAN</div><div class="xkso"><img src="xs/ic_cal.png" alt=""><em class="xms0">'+fdS(I.mulai)+' s/d  '+fdS(I.selesai)+'</em></div></div>'
+ +'<div class="xi"><img src="xs/ic_nk.png" alt=""><div><div class="xg">NILAI KONTRAK</div><p class="xnk"><b>$'+nf(I.nilai_usd)+' USD</b> <small>('+esc(I.sumber_dana)+')</small></p><p class="xnk2">Rp'+nf(I.nilai_idr)+',- <small>(kurs '+nf(I.kurs,2)+')</small></p></div></div>'
+ +'<div class="xi xin"><div class="xsw"><div class="xsqr">SISA WAKTU PELAKSANAAN</div><div class="xswv"><b>'+sisaW+'</b><span>Hari<br>Kalender</span></div></div></div>'
+ +'</div><div class="xg xgw xmsh">MILESTONE PEKERJAAN UTAMA</div><div class="xmsl">'
+ +ms.map(m=>{const e=b>a?(ym(m.t)-a)/(b-a):1;return '<div class="xmr" style="--e:'+e.toFixed(3)+'"><i class="o"><span>'+ymL(m.t)+'</span></i><i class="y"><span>'+nf(m.v)+' ('+nf(m.p,1)+'%)</span></i><i class="n"><span>'+esc(m.n.toUpperCase())+'</span></i></div>'}).join('')
+ +'</div><div class="xft">'+ft.map(u=>'<img src="'+esc(u)+'" alt="Dokumentasi lapangan">').join('')+'</div></div>'
+ // kolom 4
+ +'<div class="xc4"><div class="xsq">PROGRESS FISIK – WEEK '+esc(w.minggu)+'</div>'+fisik(w)
+ +'<div class="xsq">PROGRESS KEUANGAN - WEEK '+esc(w.minggu)+'</div><table class="xkt"><thead><tr><th>DIPA</th><th>RA (USD)</th><th>RI (USD)</th></tr></thead><tbody>'
+ +yrs.map(y=>'<tr><td>'+y+'</td><td>'+usd((K[y]||{}).ra)+'</td><td>'+usd((K[y]||{}).ri)+'</td></tr>').join('')
+ +'<tr class="tot"><td>TOTAL</td><td>'+usd(w.ra_total!=null?w.ra_total:I.nilai_usd)+'</td><td>'+usd(riT)+'</td></tr></tbody></table>'
+ +'<div class="xbt">'+donut(bel.persen)+'<div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(bel.persen,3)+'%)</span></div></div></div>'
+ +'<div class="xsq">ISU STRATEGIS &amp; USULAN</div><table class="xit"><thead><tr><th>ISU</th><th>PERMASALAHAN</th><th>TINDAK LANJUT</th></tr></thead><tbody>'
+ +isu.map(r=>'<tr><td>'+esc(r.isu||'')+'</td><td>'+esc(r.permasalahan||'')+'</td><td>'+esc(r.tindak_lanjut||'')+'</td></tr>').join('')+'</tbody></table></div>'
+ +'</div></div>'}
+
+/* ---------- halaman ---------- */
+const ICS='<svg viewBox="0 0 24 24" class="s"><path d="M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-3 2 2 4-4"/></svg>';
+function mount(){if($('root'))return;const host=document.getElementById('ev_root')||document.getElementById('pg_root')||document.querySelector('main.ct');
+ host.insertAdjacentHTML('afterend','<div id="xs_root" class="ct" hidden><div><p class="crumb">Dashboard › CWIS-05 › Pengendalian › <b>Executive Summary</b></p>'
+ +'<h1 class="ttl"><span class="hic">'+ICS+'</span>Executive Summary</h1><p class="tsub">Ringkasan progress pekerjaan di lapangan per minggu · progress fisik, keuangan, milestone, isu strategis dan dokumentasi</p></div>'
+ +'<div class="xtb"><label class="xwk"><span>Minggu</span><select id="xs_wk" aria-label="Pilih minggu laporan"></select></label><span class="xsp"></span>'
+ +'<button type="button" class="btn pri" data-xs="pres">Present</button><button type="button" class="btn" data-xs="pdf">Export PDF</button><button type="button" class="btn" data-xs="pptx">Export PPTX</button></div>'
+ +'<div class="xwrap" id="xs_wrap"><div class="xscale" id="xs_sc"></div></div>'
+ +'<section class="xhist"><h3>Riwayat progress mingguan</h3><div class="xhw"><table class="xht"><thead><tr><th>Minggu</th><th>Tanggal laporan</th><th class="num">Rencana</th><th class="num">Realisasi</th><th class="num">Deviasi</th><th class="num">RI kumulatif (USD)</th><th class="num">Belum ditagihkan</th></tr></thead><tbody id="xs_hb"></tbody></table></div>'
+ +'<p class="xnote">Data mingguan diisi dari data progress pekerjaan weekly. Kirim data minggu terbaru lewat chat untuk menambah minggu baru.</p></section></div>');
+ $('wk').addEventListener('change',e=>{SEL=e.target.value;render()});
+ $('root').addEventListener('click',e=>{const b=e.target.closest('[data-xs]');if(!b)return;const a=b.dataset.xs;if(a==='pres')present();else exp(a,b)});
+ window.addEventListener('resize',fit);
+ const xo=X();if(xo.onData)xo.onData.push(()=>{const v=xo.XS;if(v!==undefined){DB=v;if(!$('root').hidden)render()}});
+ if(xo.XS!==undefined)DB=xo.XS}
+function render(){mount();const D=data(),w=curW(D),ks=wkeys(D).reverse();
+ $('wk').innerHTML=ks.map(k=>'<option value="'+k+'"'+(k===SEL?' selected':'')+'>Week '+esc(D.weeks[k].minggu)+' · '+fdS(k)+'</option>').join('');
+ $('sc').innerHTML=slide(D,w);fit();
+ $('hb').innerHTML=ks.map(k=>{const v=D.weeks[k],K=v.keu||{};let ri=0;Object.keys(K).forEach(y=>ri+=+K[y].ri||0);const dv=(+v.realisasi||0)-(+v.rencana||0),b=v.belum||{};
+  return '<tr'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+usd(ri)+'</td><td class="num">'+(b.nilai==null?'–':(b.cur==='IDR'?'Rp':'$')+nf(b.nilai,b.cur==='IDR'?0:2))+'</td></tr>'}).join('')}
+function fit(){const wr=$('wrap'),sc=$('sc');if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
+ if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(720*k)+'px'}
+window.xsLoad=function(){mount();try{window.pgLoad&&window.pgLoad()}catch(_){}const xo=X();if(xo.XS!==undefined)DB=xo.XS;render()};
+
+/* ---------- present ---------- */
+function present(){const D=data(),w=curW(D);let o=document.getElementById('xs_pres');if(o)o.remove();
+ document.body.insertAdjacentHTML('beforeend','<div id="xs_pres" role="dialog" aria-label="Presentasi Executive Summary"><div class="xpst">'+slide(D,w)+'</div><div class="prnav"><button type="button" class="prex" data-xpx="pdf" title="Export PDF">PDF</button><button type="button" class="prex" data-xpx="pptx" title="Export PowerPoint">PPTX</button><button type="button" data-xpc aria-label="Keluar">✕</button></div></div>');
+ o=document.getElementById('xs_pres');pfit();
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-xpx]');if(b){e.stopPropagation();exp(b.dataset.xpx,b);return}if(e.target.closest('[data-xpc]'))pclose()});
+ try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
+function pfit(){const o=document.getElementById('xs_pres');if(!o)return;const s=o.querySelector('.xsl'),k=Math.min(innerWidth/1280,innerHeight/720)*0.98;s.style.transform='translate(-50%,-50%) scale('+k+')'}
+function pclose(){const o=document.getElementById('xs_pres');if(!o)return;try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}o.remove()}
+addEventListener('resize',pfit);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.getElementById('xs_pres'))setTimeout(pfit,50)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('xs_pres'))pclose()});
+
+/* ---------- export ---------- */
+async function stage(){const D=data(),w=curW(D),h=document.createElement('div');h.className='xcap';h.innerHTML=slide(D,w);document.body.appendChild(h);const s=h.firstElementChild;
+ await Promise.all([...s.querySelectorAll('img')].map(im=>im.complete&&im.naturalWidth?0:new Promise(r=>{im.onload=im.onerror=r})));
+ if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+ // potong gambar 'cover' sesuai kotak agar tidak gepeng di PDF/PPTX
+ for(const im of s.querySelectorAll('.xmap,.xft img')){try{const r=im.getBoundingClientRect(),k=2,cv=document.createElement('canvas');cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);
+  const nw=im.naturalWidth,nh=im.naturalHeight,ra=r.width/r.height;let sw=nw,sh=nh,sx=0,sy=0;if(nw/nh>ra){sw=nh*ra;sx=(nw-sw)/2}else{sh=nw/ra;sy=(nh-sh)/2}
+  cv.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);const u=cv.toDataURL('image/jpeg',0.9);await new Promise(ok=>{im.onload=ok;im.onerror=ok;im.src=u})}catch(_){}}
+ return {h,s,D,w}}
+function fname(w){const d=pd(w.tgl);return 'Exsum_CWIS-05_'+String(d.getDate()).padStart(2,'0')+'_'+BL3[d.getMonth()]+'_'+String(d.getFullYear()%100).padStart(2,'0')}
+function grad(sl,e,B,o){const r=e.getBoundingClientRect(),cs=getComputedStyle(e),k=3,cv=document.createElement('canvas');cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);const g=cv.getContext('2d');
+ const rad=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.height/2)*k;const gr=g.createLinearGradient(0,0,cv.width,0);gr.addColorStop(0,'#16365e');gr.addColorStop(0.55,'#16365e');gr.addColorStop(1,'#a9c6f5');g.fillStyle=gr;
+ g.beginPath();g.moveTo(rad,0);g.arcTo(cv.width,0,cv.width,cv.height,rad);g.arcTo(cv.width,cv.height,0,cv.height,rad);g.arcTo(0,cv.height,0,0,rad);g.arcTo(0,0,cv.width,0,rad);g.closePath();g.fill();
+ sl.addImage({data:cv.toDataURL('image/png'),x:(r.left-B.left)/96,y:(r.top-B.top)/96,w:r.width/96,h:r.height/96})}
+async function pptx(st,FF){const x0=X();await x0.jsLoad('jszip.min.js','JSZip');const P=await x0.jsLoad('pptxgen.min.js','PptxGenJS');const x=new P();x.defineLayout({name:'W169',width:1280/96,height:720/96});x.layout='W169';x.title=fname(st.w);x.company='KMU-Abipraya JO';
+ const sl=x.addSlide();sl.background={color:'FFFFFF'};const s=st.s,B=s.getBoundingClientRect(),pos=e=>{const r=e.getBoundingClientRect();return{x:(r.left-B.left)/96,y:(r.top-B.top)/96,w:r.width/96,h:r.height/96}};
+ s.querySelectorAll('.xg').forEach(e=>grad(sl,e,B));
+ x0.prDomSlide(sl,s,FF);
+ const c2=s.querySelector('.xc2');if(c2){const r=c2.getBoundingClientRect();[r.left-8,r.right+8].forEach(xx=>sl.addShape(x.ShapeType.line,{x:(xx-B.left)/96,y:(r.top+4-B.top)/96,w:0,h:(r.height-10)/96,line:{color:'16365E',width:1.5,dashType:'dash'}}))}
+ const w=st.w;
+ const d=s.querySelector('[data-xskip=donut]');if(d){const p=pos(d),v=Math.max(0,Math.min(100,+(w.belum||{}).persen||0))/100;sl.addChart(x.ChartType.doughnut,[{name:'%',labels:['Ri','Sisa'],values:[v,1-v]}],{x:p.x,y:p.y,w:p.w,h:p.h,holeSize:45,chartColors:['0068FF','D9D9D9'],showLegend:false,showValue:false,showPercent:false,showLabel:false,dataBorder:{pt:0.5,color:'FFFFFF'}})}
+ return x.write({outputType:'arraybuffer'})}
+async function exp(fmt,btn){if(btn.dataset.busy)return;btn.dataset.busy='1';const lbl=btn.textContent,msg=t=>btn.textContent=t,x0=X();let st=null;
+ try{msg('Menyiapkan…');st=await stage();const nm=fname(st.w);
+  if(fmt==='pptx'){const FF=document.fonts&&document.fonts.check('12px Inter')?'Inter':'Segoe UI';const buf=await pptx(st,FF);await x0.xlSave(nm+'.pptx',buf)}
+  else{const h2c=await x0.jsLoad('html2canvas.min.js','html2canvas');const cv=await h2c(st.s,{scale:2,backgroundColor:'#ffffff',width:1280,height:720,windowWidth:1280,windowHeight:720,logging:false});
+   const J=await x0.jsLoad('jspdf.umd.min.js','jspdf');const doc=new J.jsPDF({orientation:'landscape',unit:'px',format:[1280,720],hotfixes:['px_scaling'],compress:true});doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,1280,720);await x0.xlSave(nm+'.pdf',doc.output('arraybuffer'))}
+  msg('✓');setTimeout(()=>msg(lbl),1500)}catch(e){console.error(e);msg('Gagal');setTimeout(()=>msg(lbl),2500)}finally{if(st)st.h.remove();delete btn.dataset.busy}}
+
+if(location.hash==='#exsum')setTimeout(()=>{window.xsLoad()},0);else mount();
 })();
 
 </script>
