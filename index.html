@@ -3039,7 +3039,7 @@ else mount();
 .xdn svg{display:block;width:74px;height:74px}
 .xbtb{background:#eef2f8;border-radius:11px;overflow:hidden}
 .xg.xgc{background-image:none;background-color:#16365e;height:23px;line-height:23px;border-radius:12px;font-size:14px}
-.xbtv{display:flex;justify-content:center;align-items:baseline;gap:10px;padding:10px 8px 11px}
+.xbtv{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:10px;row-gap:2px;padding:8px 8px 9px}
 .xbtv b{font-size:22px;font-weight:800;line-height:26px}
 .xbtv span{font-size:14px;line-height:20px;color:#374151;font-weight:700}
 .xiw{flex:1;display:flex}
@@ -3163,6 +3163,8 @@ else mount();
 .xem{flex:1;color:var(--bad);font-size:13px}
 @media (max-width:700px){.xeg{display:none}.xer{grid-template-columns:1fr 32px;padding:8px;border:1px solid var(--bd);border-radius:10px}.xer textarea{grid-column:1}.xer .xed{grid-column:2;grid-row:1}.xie span{display:none}}
 
+.xbti{flex-basis:100%;text-align:center;font-style:normal;font-size:13px;font-weight:700;color:#374151}.xbti small{font-size:9.5px;font-weight:400;font-style:italic;color:#64748b}
+
 </style>
 <script>
 /* Tab Exsum (Executive Summary progress lapangan) — dashboard SCM CWIS-05.
@@ -3256,7 +3258,7 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  +'<div class="xsq">PROGRESS KEUANGAN - WEEK '+esc(w.minggu)+'</div><div class="xkw"><table class="xkt"><thead><tr><th>DIPA</th><th>RA (USD)</th><th>RI (USD)</th></tr></thead><tbody>'
  +yrs.map(y=>'<tr><td>'+y+'</td><td>'+usd((K[y]||{}).ra)+'</td><td>'+usd((K[y]||{}).ri)+'</td></tr>').join('')
  +'<tr class="tot"><td>TOTAL</td><td>'+usd(w.ra_total!=null?w.ra_total:I.nilai_usd)+'</td><td>'+usd(riT)+'</td></tr></tbody></table><div class="xkd">'+donut(riT/(+I.nilai_usd||1)*100)+'<span class="xkdc">RI terhadap<br>nilai kontrak</span></div></div>'
- +'<div class="xbt"><div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(TG.bp,3)+'%)</span></div></div></div>'
+ +'<div class="xbt"><div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(TG.bp,3)+'%)</span><i class="xbti">Rp'+nf(TG.bn*(+I.kurs||0))+' <small>(kurs '+nf(I.kurs,2)+')</small></i></div></div></div>'
  +'<div class="xsq">ISU STRATEGIS &amp; USULAN</div><div class="xiw"><table class="xit"><thead><tr><th>ISU</th><th>PERMASALAHAN</th><th>TINDAK LANJUT</th></tr></thead><tbody>'
  +isu.map(r=>'<tr><td>'+esc(r.isu||'')+'</td><td>'+esc(r.permasalahan||'')+'</td><td>'+esc(r.tindak_lanjut||'')+'</td></tr>').join('')+'</tbody></table></div></div>'
  +'</div></div>'}
