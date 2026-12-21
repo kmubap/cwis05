@@ -3178,6 +3178,9 @@ else mount();
 .xsd td.xsn{text-align:left;font-weight:400;font-style:italic;color:#94a3b8}
 .xsd tr.xsg td:last-child{text-align:center;color:#fde68a}
 
+.xht tbody tr[data-xwk]{cursor:pointer}.xht tbody tr[data-xwk]:hover td{background:var(--sb)}.xht tbody tr[data-xwk]:focus-visible{outline:2px solid var(--pr);outline-offset:-2px}
+.xht tr.on td{font-weight:700}
+
 </style>
 <script>
 /* Tab Exsum (Executive Summary progress lapangan) — dashboard SCM CWIS-05.
@@ -3294,6 +3297,9 @@ function mount(){if($('root'))return;const host=document.getElementById('ev_root
  +'<section class="xhist"><h3>Riwayat progress mingguan</h3><div class="xhw"><table class="xht"><thead><tr><th>Minggu</th><th>Tanggal laporan</th><th class="num">Rencana</th><th class="num">Realisasi</th><th class="num">Deviasi</th><th class="num">RI kumulatif (USD)</th><th class="num">Belum ditagihkan</th></tr></thead><tbody id="xs_hb"></tbody></table></div>'
  +'<p class="xnote">Data mingguan diisi dari data progress pekerjaan weekly. Kirim data minggu terbaru lewat chat untuk menambah minggu baru.</p></section></div>');
  $('wk').addEventListener('change',e=>{SEL=e.target.value;SEL_U=true;render()});
+ const pickW=tr=>{SEL=tr.dataset.xwk;SEL_U=true;render();const wr=$('wrap');if(wr)wr.scrollIntoView({behavior:'smooth',block:'start'})};
+ $('hb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-xwk]');if(tr)pickW(tr)});
+ $('hb').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-xwk]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickW(tr)}});
  $('root').addEventListener('click',e=>{const b=e.target.closest('[data-xs]');if(!b)return;const a=b.dataset.xs;if(a==='isu'){isuOpen();return}if(a==='pres')present();else exp(a,b)});
  window.addEventListener('resize',fit);
  const xo=X();if(xo.onData)xo.onData.push(()=>{const v=xo.XS;if(v!==undefined){DB=v;if(!$('root').hidden)render()}});
@@ -3302,7 +3308,7 @@ function render(){mount();const D=data(),w=curW(D),ks=wkeys(D).reverse();
  $('wk').innerHTML=ks.map(k=>'<option value="'+k+'"'+(k===SEL?' selected':'')+'>Week '+esc(D.weeks[k].minggu)+' · '+fdS(k)+'</option>').join('');
  $('sc').innerHTML=slide(D,w);fit();
  $('hb').innerHTML=ks.map(k=>{const v=D.weeks[k],K=v.keu||{};let ri=0;Object.keys(K).forEach(y=>ri+=+K[y].ri||0);const dv=(+v.realisasi||0)-(+v.rencana||0),TB=tag(v,D.info);
-  return '<tr'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+usd(ri)+'</td><td class="num">'+'$'+nf(TB.bn,2)+' ('+nf(TB.bp,3)+'%)'+'</td></tr>'}).join('')}
+  return '<tr data-xwk="'+k+'" tabindex="0" title="Tampilkan Exsum Week '+esc(v.minggu)+'"'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+usd(ri)+'</td><td class="num">'+'$'+nf(TB.bn,2)+' ('+nf(TB.bp,3)+'%)'+'</td></tr>'}).join('')}
 function fit(){const wr=$('wrap'),sc=$('sc');if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
  if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'}
 let SUB=false;
