@@ -3224,6 +3224,39 @@ else mount();
 .xwrap.flow .xht0{grid-column:1/-1;grid-row:2}
 .xwrap.flow .xhd h2{font-size:19px}
 .xwrap.flow .xsub{font-size:10px}
+/* ===== slide 2: kurva S & action plan ===== */
+.xwrap2{margin-top:16px}
+.xbd2{display:grid;grid-template-columns:772px 1fr;column-gap:16px;padding-top:8px;height:711px}
+.xk1,.xk2{display:flex;flex-direction:column;min-width:0}
+.xkl{display:flex;align-items:center;gap:16px;font-size:11px;color:#374151;margin:7px 0 2px;font-weight:700}
+.xkl i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.xkl i.ya{background:#e0a100}.xkl i.bl{background:#1d6fd6}
+.xkl .xkr{margin-left:auto;font-weight:400;color:#64748b;font-size:10.5px}
+.xkc{display:block;max-width:100%;height:auto}
+.xks{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 12px}
+.xks>div{background:#f1f4f8;border:1px solid #dde4ee;border-radius:8px;padding:7px 8px;text-align:center}
+.xks b{display:block;font-size:16px;font-weight:800;color:#17325c;line-height:20px}
+.xks b.pos{color:#15803d}.xks b.neg{color:#dc2626}
+.xks span{display:block;font-size:9.5px;color:#64748b;line-height:12px;margin-top:2px}
+.xk1 .xsq+.xkc{margin-top:6px}
+.xap{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.6px;margin:6px 0 12px}
+.xap th{background:#fdf3d7;color:#17325c;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;height:22px;border-bottom:2px solid #f2a900;text-align:left;padding:0 6px}
+.xap td{border-bottom:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;line-height:13px;color:#1f2937}
+.xap td b{display:block;font-weight:700;color:#17325c}
+.xap td small{display:block;font-size:9.6px;color:#64748b;line-height:12px;margin-top:2px}
+.xap th:first-child,.xap td:first-child{width:30px;text-align:center}
+.xap th:nth-child(3),.xap td:nth-child(3){width:82px;white-space:nowrap;font-size:10px}
+.xap th:nth-child(4),.xap td:nth-child(4){width:58px;text-align:center}
+.xap2 th:nth-child(3),.xap2 td:nth-child(3){width:118px}
+.xap tbody tr:nth-child(even) td{background:#f8fafc}
+.xst{font-size:9.5px;font-weight:800;text-transform:uppercase}
+.xst.op{color:#c27c00}.xst.ok{color:#15803d}
+.xen2{padding:40px;color:#64748b}
+.xwrap.flow .xbd2{grid-template-columns:1fr;height:auto;row-gap:14px}
+.xwrap.flow .xks{grid-template-columns:repeat(3,1fr)}
+.xwrap.flow .xkl .xkr{display:none}
+.xcap{height:auto}
+#xs_pres .prnav span{color:#fff;font-size:13px;min-width:44px;text-align:center}
 
 </style>
 <script>
@@ -3273,7 +3306,7 @@ function schLoad(){if(SCH)return;SCH={};fetch('sched.json').then(r=>r.json()).th
 function msSched(ms){const S=SCH&&SCH.w;if(!S)return ms;const w1=pd(SCH.w1),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  return ms.map(m=>{if(!m.k)return m;let a=1e9,b=0;Object.keys(S).forEach(k=>{if(m.k.some(p=>k===p||k.startsWith(p+'.'))){a=Math.min(a,S[k][0]);b=Math.max(b,S[k][1])}});if(!b)return m;
   return Object.assign({},m,{s:iso(new Date(w1.getTime()+(a-1)*7*864e5)),t:iso(new Date(w1.getTime()+(b*7-1)*864e5))})})}
-function data(){const d=DB||{},o={info:Object.assign({},D0.info,d.info||{}),lingkup:d.lingkup||D0.lingkup,milestone:d.milestone||D0.milestone,weeks:Object.assign({},D0.weeks,d.weeks||{})};
+function data(){const d=DB||{},o={info:Object.assign({},D0.info,d.info||{}),lingkup:d.lingkup||D0.lingkup,milestone:d.milestone||D0.milestone,weeks:Object.assign({},D0.weeks,d.weeks||{}),kurva:d.kurva||null};
  Object.keys(o.weeks).forEach(k=>{if(!o.weeks[k]||o.weeks[k].__delete__)delete o.weeks[k]});return o}
 const wkeys=D=>Object.keys(D.weeks).sort();
 function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];return D.weeks[SEL]}
@@ -3328,6 +3361,50 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  +isu.map(r=>'<tr><td>'+esc(r.isu||'')+'</td><td>'+esc(r.permasalahan||'')+'</td><td>'+esc(r.tindak_lanjut||'')+'</td></tr>').join('')+'</tbody></table></div></div>'
  +'</div></div>'}
 
+/* ---------- slide 2: kurva S & action plan ---------- */
+function hdr(I,sub){return '<div class="xhd"><img src="xs/logo_pu.png" alt="Kementerian PU" class="xlpu"><div class="xht0"><h2>'+esc(I.judul)+'</h2><p class="xsub">'+sub+'</p></div><img src="xs/logo_jo.png" alt="KMU – Abipraya" class="xljo"></div>'}
+function wIdx(K,tgl){const a=pd(K.w1end),b=pd(tgl);if(!a||!b)return 0;const d=Math.round((b-a)/864e5);return Math.max(1,Math.ceil(d/7)+1)}
+const CH=new Map();
+/* bangun grafik sebagai daftar primitif → dipakai untuk SVG di layar dan PDF vektor */
+function kChart(id,o){const W=o.W,H=o.H,L=48,R=16,T=14,B=30,n=o.n,ym=o.ym,X=i=>L+(i-o.i0)*(W-L-R)/Math.max(1,o.i1-o.i0),Y=v=>T+(H-T-B)*(1-v/ym),P=[];
+ o.yt.forEach(v=>{P.push({t:'l',x1:L,y1:Y(v),x2:W-R,y2:Y(v),c:'#e2e8f0',w:1});P.push({t:'s',x:L-6,y:Y(v)+3.5,s:nf(v,o.yd)+'%',c:'#64748b',fs:10,a:'end'})});
+ o.xt.forEach(t=>{P.push({t:'l',x1:X(t.i),y1:T,x2:X(t.i),y2:H-B,c:t.major?'#cbd5e1':'#eef2f6',w:1});if(t.s)P.push({t:'s',x:X(t.i)+(t.off||0),y:H-B+14,s:t.s,c:t.major?'#17325c':'#64748b',fs:t.major?10.5:9.5,b:t.major,a:t.al||'middle'})});
+ P.push({t:'l',x1:L,y1:H-B,x2:W-R,y2:H-B,c:'#94a3b8',w:1});
+ const ser=(v,c,w)=>{const pts=[];for(let i=o.i0;i<=Math.min(o.i1,v.length);i++)if(v[i-1]!=null)pts.push([X(i),Y(v[i-1])]);if(pts.length>1)P.push({t:'p',pts,c,w});return pts};
+ ser(o.plan,'#e0a100',2.5);const rp=ser(o.real,'#1d6fd6',2.8);
+ if(o.dots)rp.forEach(p=>P.push({t:'c',x:p[0],y:p[1],r:2.6,c:'#1d6fd6'}));
+ if(n){P.push({t:'l',x1:X(n),y1:T,x2:X(n),y2:H-B,c:'#17325c',w:1.2,d:1});P.push({t:'s',x:X(n)+(X(n)>W-80?-5:5),y:T+10,s:'Week '+n,c:'#17325c',fs:10,b:1,a:X(n)>W-80?'end':'start'})}
+ CH.set(id,{W,H,P,o});return '<svg data-xskip="kurva" data-ch="'+id+'" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" class="xkc">'+P.map(p=>p.t==='l'?'<line x1="'+p.x1.toFixed(1)+'" y1="'+p.y1.toFixed(1)+'" x2="'+p.x2.toFixed(1)+'" y2="'+p.y2.toFixed(1)+'" stroke="'+p.c+'" stroke-width="'+p.w+'"'+(p.d?' stroke-dasharray="4 3"':'')+'/>':p.t==='p'?'<polyline fill="none" stroke="'+p.c+'" stroke-width="'+p.w+'" stroke-linejoin="round" points="'+p.pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'"/>':p.t==='c'?'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r+'" fill="'+p.c+'"/>':'<text x="'+p.x.toFixed(1)+'" y="'+p.y.toFixed(1)+'" fill="'+p.c+'" font-size="'+p.fs+'" font-family="Arial" text-anchor="'+(p.a||'start')+'"'+(p.b?' font-weight="700"':'')+'>'+esc(p.s)+'</text>').join('')+'</svg>'}
+function apOf(D,w){if(w.ap)return w.ap;const ks=wkeys(D).filter(k=>k<=w.tgl).reverse();for(const k of ks)if(D.weeks[k].ap)return D.weeks[k].ap;return {pendek:[],panjang:[]}}
+function slide2(D,w){const I=D.info,K=D.kurva;
+ if(!K||!K.plan)return '<div class="xsl xsl2">'+hdr(I,'Kurva S &amp; Action Plan · Week '+esc(w.minggu)+' · '+fdL(w.tgl))+'<p class="xen2">Data kurva S belum tersedia.</p></div>';
+ const n=Math.min(K.plan.length,wIdx(K,w.tgl)),real=(K.real||[]).slice(0,n),N=K.plan.length,w1=pd(K.w1end),wd=i=>new Date(w1.getTime()+(i-1)*7*864e5);
+ // tick bulan untuk kurva penuh
+ const xt=[];let pm=-1;for(let i=1;i<=N;i++){const d=wd(i),m=d.getMonth();if(m!==pm){const yr=m===0;xt.push({i,major:yr,s:yr?String(d.getFullYear()):(m%3===0?BL3[m]:''),al:'middle'});pm=m}}
+ const big=kChart('k1',{W:772,H:338,i0:1,i1:N,n,ym:100,yd:0,yt:[0,20,40,60,80,100],xt,plan:K.plan,real});
+ const m=Math.min(N,Math.max(16,n+8)),zt=[];for(let i=1;i<=m;i++){const d=wd(i);zt.push({i,major:false,s:i%2===1||m<=16?'W'+i:'',al:'middle'})}
+ const zmax=Math.max(...K.plan.slice(0,m),...real.filter(v=>v!=null))*1.15||1,step=zmax>2?0.5:zmax>1?0.25:0.1,zy=[];for(let v=0;v<=zmax+1e-9;v+=step)zy.push(+v.toFixed(2));
+ const zoom=kChart('k2',{W:772,H:196,i0:1,i1:m,n,ym:zy[zy.length-1]||zmax,yd:2,yt:zy,xt:zt,plan:K.plan,real,dots:1});
+ const rn=K.plan[n-1],rl=w.realisasi!=null?+w.realisasi:real[n-1],dv=rl-rn,yp=y=>{let v=null;for(let i=1;i<=N;i++)if(wd(i).getFullYear()<=y)v=K.plan[i-1];return v};
+ const AP=apOf(D,w),st=v=>'<span class="xst '+(/close|selesai|done/i.test(v||'')?'ok':'op')+'">'+esc(v||'')+'</span>';
+ return '<div class="xsl xsl2">'+hdr(I,'Kurva S &amp; Action Plan · Week '+esc(w.minggu)+' · '+fdL(w.tgl))
+ +'<div class="xbd2"><div class="xk1">'
+ +'<div class="xsq">KURVA S PROGRESS FISIK</div><div class="xkl"><span><i class="ya"></i>Rencana kumulatif</span><span><i class="bl"></i>Realisasi kumulatif</span><span class="xkr">Week 1–'+N+' · 19 Okt 2026 – 03 Okt 2029</span></div>'+big
+ +'<div class="xks"><div><b>'+nf(rn,3)+'%</b><span>Rencana Week '+n+'</span></div><div><b>'+nf(rl,3)+'%</b><span>Realisasi Week '+n+'</span></div><div><b class="'+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</b><span>Deviasi</span></div>'
+ +[2026,2027,2028].map(y=>'<div><b>'+nf(yp(y),2)+'%</b><span>Rencana akhir '+y+'</span></div>').join('')+'</div>'
+ +'<div class="xsq">DETAIL KURVA S · WEEK 1–'+m+'</div>'+zoom+'</div>'
+ +'<div class="xk2"><div class="xsq">ACTION PLAN JANGKA PENDEK</div><table class="xap"><thead><tr><th>No</th><th>Kegiatan / Tindak Lanjut</th><th>Target</th><th>Status</th></tr></thead><tbody>'
+ +((AP.pendek||[]).length?(AP.pendek||[]).slice(0,7).map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(r.k)+'</b>'+(r.d?'<small>'+esc(r.d)+'</small>':'')+'</td><td>'+esc(r.t||'')+'</td><td>'+st(r.s)+'</td></tr>').join(''):'<tr><td colspan="4" class="xsn">Belum ada data</td></tr>')+'</tbody></table>'
+ +'<div class="xsq">ACTION PLAN JANGKA PANJANG</div><table class="xap xap2"><thead><tr><th>No</th><th>Pekerjaan / Sasaran</th><th>Target</th></tr></thead><tbody>'
+ +((AP.panjang||[]).length?(AP.panjang||[]).slice(0,8).map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(r.k)+'</b>'+(r.d?'<small>'+esc(r.d)+'</small>':'')+'</td><td>'+esc(r.t||'')+'</td></tr>').join(''):'<tr><td colspan="3" class="xsn">Belum ada data</td></tr>')+'</tbody></table></div></div></div>'}
+function pdfChart(doc,svg,B){const c=CH.get(svg.dataset.ch);if(!c)return;const r=svg.getBoundingClientRect(),ox=r.left-B.left,oy=r.top-B.top,k=r.width/c.W,hx=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ c.P.forEach(p=>{if(p.t==='l'){const q=hx(p.c);doc.setDrawColor(q[0],q[1],q[2]);doc.setLineWidth(p.w*k);if(p.d)doc.setLineDashPattern([4*k,3*k],0);doc.line(ox+p.x1*k,oy+p.y1*k,ox+p.x2*k,oy+p.y2*k);doc.setLineDashPattern([],0)}
+  else if(p.t==='p'){const q=hx(p.c);doc.setDrawColor(q[0],q[1],q[2]);doc.setLineWidth(p.w*k);doc.setLineJoin&&doc.setLineJoin('round');const a=p.pts.map(z=>[ox+z[0]*k,oy+z[1]*k]);doc.lines(a.slice(1).map((z,i)=>[z[0]-a[i][0],z[1]-a[i][1]]),a[0][0],a[0][1],[1,1],'S',false)}
+  else if(p.t==='c'){const q=hx(p.c);doc.setFillColor(q[0],q[1],q[2]);doc.circle(ox+p.x*k,oy+p.y*k,p.r*k,'F')}
+  else{const q=hx(p.c);doc.setFont('helvetica',p.b?'bold':'normal');doc.setFontSize(p.fs*k*0.75);doc.setTextColor(q[0],q[1],q[2]);doc.text(String(p.s),ox+p.x*k,oy+p.y*k,{align:p.a==='end'?'right':p.a==='middle'?'center':'left'})}})}
+function pptxChart(x,sl,svg,pos,D,w){const c=CH.get(svg.dataset.ch);if(!c)return;const p=pos(svg),o=c.o,lab=[],pl=[],re=[];for(let i=o.i0;i<=o.i1;i++){lab.push('W'+i);pl.push(o.plan[i-1]);if(i<=o.real.length)re.push(o.real[i-1])}
+ sl.addShape(x.ShapeType.rect,{x:p.x,y:p.y,w:p.w,h:p.h,fill:{color:'FFFFFF'},line:{type:'none'}});
+ sl.addChart(x.ChartType.line,[{name:'Rencana',labels:lab,values:pl},{name:'Realisasi',labels:lab.slice(0,re.length),values:re}],{x:p.x,y:p.y,w:p.w,h:p.h,chartColors:['E0A100','1D6FD6'],lineSize:2,lineDataSymbol:o.dots?'circle':'none',lineDataSymbolSize:5,valAxisMinVal:0,valAxisMaxVal:o.ym,valAxisLabelFormatCode:o.yd?'0.00"%"':'0"%"',valAxisLabelFontSize:8,catAxisLabelFontSize:7,catAxisLabelFrequency:o.dots?1:13,valGridLine:{color:'E2E8F0',size:0.5},catGridLine:{style:'none'},showLegend:true,legendPos:'b',legendFontSize:8,fontFace:'Arial'})}
 /* ---------- halaman ---------- */
 const IPR='<svg viewBox="0 0 24 24" class="xic" aria-hidden="true"><rect x="2" y="3.5" width="20" height="13.5" rx="2" fill="#2563eb"/><path d="M10 7.3v6.4l5.4-3.2z" fill="#fff"/><path d="M8 21h8M12 17v4" stroke="#475569" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
  IFL=(t,c)=>'<svg viewBox="0 0 24 24" class="xic" aria-hidden="true"><path d="M5.5 1.5h9l5 5v14.5a1.5 1.5 0 0 1-1.5 1.5h-12.5a1.5 1.5 0 0 1-1.5-1.5v-18a1.5 1.5 0 0 1 1.5-1.5z" fill="#fff" stroke="'+c+'" stroke-width="1.4"/><path d="M14.5 1.5v5h5" fill="#fff" stroke="'+c+'" stroke-width="1.4" stroke-linejoin="round"/><rect x="2" y="11" width="16" height="8" rx="1.5" fill="'+c+'"/><text x="10" y="17" text-anchor="middle">'+t+'</text></svg>';
@@ -3337,7 +3414,7 @@ function mount(){if($('root'))return;const host=document.getElementById('ev_root
  +'<h1 class="ttl"><span class="hic">'+ICS+'</span>Executive Summary</h1><p class="tsub">Ringkasan progress pekerjaan di lapangan per minggu · progress fisik, keuangan, milestone, isu strategis dan dokumentasi</p></div>'
  +'<div class="xtb"><label class="xwk"><span>Minggu</span><select id="xs_wk" aria-label="Pilih minggu laporan"></select></label><span class="xsp"></span>'
  +'<button type="button" class="btn xie" data-xs="isu" title="Isi / ubah Isu Strategis & Usulan minggu ini"><svg viewBox="0 0 24 24" class="s"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg><span>Isu strategis</span></button><button type="button" class="btn xib" data-xs="pres" title="Present (layar penuh)" aria-label="Present">'+IPR+'</button><button type="button" class="btn xib" data-xs="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF','#dc2626')+'</button><button type="button" class="btn xib" data-xs="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPTX','#d24726')+'</button></div>'
- +'<div class="xwrap" id="xs_wrap"><div class="xscale" id="xs_sc"></div></div>'
+ +'<div class="xwrap" id="xs_wrap"><div class="xscale" id="xs_sc"></div></div><div class="xwrap xwrap2" id="xs_wrap2"><div class="xscale" id="xs_sc2"></div></div>'
  +'<section class="xhist"><h3>Riwayat progress mingguan</h3><div class="xhw"><table class="xht"><thead><tr><th>Minggu</th><th>Tanggal laporan</th><th class="num">Rencana</th><th class="num">Realisasi</th><th class="num">Tren realisasi</th><th class="num">Deviasi</th><th class="num">Tren deviasi</th><th class="num">RI kumulatif (USD)</th><th class="num">Belum ditagihkan</th><th class="num">Tren belum ditagihkan</th></tr></thead><tbody id="xs_hb"></tbody></table></div>'
  +'<p class="xnote">Data mingguan diisi dari data progress pekerjaan weekly. Kirim data minggu terbaru lewat chat untuk menambah minggu baru.</p></section></div>');
  $('wk').addEventListener('change',e=>{SEL=e.target.value;SEL_U=true;render()});
@@ -3350,7 +3427,7 @@ function mount(){if($('root'))return;const host=document.getElementById('ev_root
  if(xo.XS!==undefined)DB=xo.XS}
 function render(){mount();const D=data(),w=curW(D),ks=wkeys(D).reverse();
  $('wk').innerHTML=ks.map(k=>'<option value="'+k+'"'+(k===SEL?' selected':'')+'>Week '+esc(D.weeks[k].minggu)+' · '+fdS(k)+'</option>').join('');
- $('sc').innerHTML=slide(D,w);fit();
+ $('sc').innerHTML=slide(D,w);$('sc2').innerHTML=slide2(D,w);fit();
  const asc=ks.slice().reverse(),prev=k=>{const n=asc.indexOf(k);return n>0?D.weeks[asc[n-1]]:null},tr=(d,u,dec,inv)=>{if(d==null)return '<span class="xtn">–</span>';const z=Math.abs(d)<Math.pow(10,-dec)/2,c=z?'xtz':((d>0)!==!!inv?'xtu':'xtd');return '<span class="'+c+'">'+(z?'■':d>0?'▲':'▼')+' '+(d>0?'+':d<0?'−':'')+u(Math.abs(d))+'</span>'},pc=dec=>v=>nf(v,dec)+'%',ud=v=>'$'+nf(v,2);
  $('hb').innerHTML=ks.map(k=>{const v=D.weeks[k],K=v.keu||{};let ri=0;Object.keys(K).forEach(y=>ri+=+K[y].ri||0);const dv=(+v.realisasi||0)-(+v.rencana||0),TB=tag(v,D.info),p=prev(k),TP=p?tag(p,D.info):null,dvp=p?(+p.realisasi||0)-(+p.rencana||0):null;
   return '<tr data-xwk="'+k+'" tabindex="0" title="Tampilkan Exsum Week '+esc(v.minggu)+'"'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num">'+tr(p?(+v.realisasi||0)-(+p.realisasi||0):null,pc(3),3)+'</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+tr(p?dv-dvp:null,pc(3),3)+'</td><td class="num">'+usd(ri)+'</td><td class="num">'+'$'+nf(TB.bn,2)+' ('+nf(TB.bp,3)+'%)'+'</td><td class="num">'+tr(TP?TB.bn-TP.bn:null,ud,2,true)+'</td></tr>'}).join('');}
@@ -3359,8 +3436,8 @@ function trChart(D,asc){const el=$('tr');if(!el)return;if(asc.length<2){el.inner
  el.innerHTML='<div class="xtrh"><b>Tren progress fisik kumulatif</b><span><i style="background:#e0a100"></i>Rencana</span><span><i style="background:#1d6fd6"></i>Realisasi</span></div><svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="Tren rencana dan realisasi progress fisik per minggu">'
  +g.map(v=>'<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="xgl"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="xgt">'+nf(v,2)+'%</text>').join('')
  +P.map((v,i)=>'<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" class="xgt">W'+esc(v.minggu)+'</text>').join('')+ln(v=>v.rencana,'#e0a100')+ln(v=>v.realisasi,'#1d6fd6')+'</svg>'}
-function fit(){const wr=$('wrap'),sc=$('sc');if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
- if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'}
+function fit(){[['wrap','sc'],['wrap2','sc2']].forEach(([a,b])=>{const wr=$(a),sc=$(b);if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
+ if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'})}
 let SUB=false;
 async function xsSub(){if(SUB)return;SUB=true;try{const db=await window.claude?.use?.('db');if(!db)return;db.collection('pengadaan').onSnapshot(q=>{const d=q.docs.find(x=>x.id==='exsum');DB=d?(d.data()||null):null;const ks=wkeys(data());if(SEL&&SEL!==ks[ks.length-1]&&!SEL_U)SEL=null;if($('root')&&!$('root').hidden)render()},()=>{})}catch(_){}}
 let SEL_U=false;
@@ -3392,37 +3469,39 @@ async function isuSave(btn){const m=document.getElementById('xs_isum'),ci=docume
 
 /* ---------- present ---------- */
 function present(){schLoad();const D=data(),w=curW(D);let o=document.getElementById('xs_pres');if(o)o.remove();
- document.body.insertAdjacentHTML('beforeend','<div id="xs_pres" role="dialog" aria-label="Presentasi Executive Summary"><div class="xpst">'+slide(D,w)+'</div><div class="prnav"><button type="button" class="prex" data-xpx="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF','#dc2626')+'</button><button type="button" class="prex" data-xpx="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPTX','#d24726')+'</button><button type="button" data-xpc aria-label="Keluar">✕</button></div></div>');
- o=document.getElementById('xs_pres');pfit();
- o.addEventListener('click',e=>{const b=e.target.closest('[data-xpx]');if(b){e.stopPropagation();exp(b.dataset.xpx,b);return}if(e.target.closest('[data-xpc]'))pclose()});
+ document.body.insertAdjacentHTML('beforeend','<div id="xs_pres" role="dialog" aria-label="Presentasi Executive Summary"><div class="xpst">'+slide(D,w)+slide2(D,w)+'</div><div class="prnav"><button type="button" data-xpv="-1" aria-label="Slide sebelumnya">‹</button><span id="xs_pc"></span><button type="button" data-xpv="1" aria-label="Slide berikutnya">›</button><button type="button" class="prex" data-xpx="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF','#dc2626')+'</button><button type="button" class="prex" data-xpx="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPTX','#d24726')+'</button><button type="button" data-xpc aria-label="Keluar">✕</button></div></div>');
+ o=document.getElementById('xs_pres');PI=0;pgo(0);
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-xpx]');if(b){e.stopPropagation();exp(b.dataset.xpx,b);return}if(e.target.closest('[data-xpc]')){pclose();return}const v=e.target.closest('[data-xpv]');if(v)pgo(PI+(+v.dataset.xpv))});
  try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
-function pfit(){const o=document.getElementById('xs_pres');if(!o)return;const s=o.querySelector('.xsl'),k=Math.min(innerWidth/1280,innerHeight/800)*0.98;s.style.transform='translate(-50%,-50%) scale('+k+')'}
+let PI=0;function pgo(i){const o=document.getElementById('xs_pres');if(!o)return;const L=[...o.querySelectorAll('.xpst>.xsl')];PI=Math.max(0,Math.min(L.length-1,i));L.forEach((s,k)=>s.style.display=k===PI?'':'none');const c=document.getElementById('xs_pc');if(c)c.textContent=(PI+1)+' / '+L.length;pfit()}
+function pfit(){const o=document.getElementById('xs_pres');if(!o)return;const k=Math.min(innerWidth/1280,innerHeight/800)*0.98;o.querySelectorAll('.xpst>.xsl').forEach(s=>s.style.transform='translate(-50%,-50%) scale('+k+')')}
 function pclose(){const o=document.getElementById('xs_pres');if(!o)return;try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}o.remove()}
 addEventListener('resize',pfit);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.getElementById('xs_pres'))setTimeout(pfit,50)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('xs_pres'))pclose()});
+document.addEventListener('keydown',e=>{if(!document.getElementById('xs_pres'))return;if(e.key==='Escape')pclose();else if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')pgo(PI+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')pgo(PI-1)});
 
 /* ---------- export ---------- */
-async function stage(){const D=data(),w=curW(D),h=document.createElement('div');h.className='xcap';h.innerHTML=slide(D,w);document.body.appendChild(h);const s=h.firstElementChild;
- await Promise.all([...s.querySelectorAll('img')].map(im=>im.complete&&im.naturalWidth?0:new Promise(r=>{im.onload=im.onerror=r})));
+async function stage(){const D=data(),w=curW(D),h=document.createElement('div');h.className='xcap';h.innerHTML=slide(D,w)+slide2(D,w);document.body.appendChild(h);const S=[...h.children],s=S[0];
+ await Promise.all([...h.querySelectorAll('img')].map(im=>im.complete&&im.naturalWidth?0:new Promise(r=>{im.onload=im.onerror=r})));
  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
  // potong gambar 'cover' sesuai kotak agar tidak gepeng di PDF/PPTX
  for(const im of s.querySelectorAll('.xmap,.xft img')){try{const r=im.getBoundingClientRect(),k=2,cv=document.createElement('canvas');cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);
   const nw=im.naturalWidth,nh=im.naturalHeight,ra=r.width/r.height;let sw=nw,sh=nh,sx=0,sy=0;if(nw/nh>ra){sw=nh*ra;sx=(nw-sw)/2}else{sh=nw/ra;sy=(nh-sh)/2}
   cv.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);const u=cv.toDataURL('image/jpeg',0.9);await new Promise(ok=>{im.onload=ok;im.onerror=ok;im.src=u})}catch(_){}}
- return {h,s,D,w}}
+ return {h,s,S,D,w}}
 function fname(w){const d=pd(w.tgl);return 'Exsum_CWIS-05_'+String(d.getDate()).padStart(2,'0')+'_'+BL3[d.getMonth()]+'_'+String(d.getFullYear()%100).padStart(2,'0')}
 function grad(sl,e,B,o){const r=e.getBoundingClientRect(),cs=getComputedStyle(e),k=3,cv=document.createElement('canvas');cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);const g=cv.getContext('2d');
  const rad=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.height/2)*k;const gr=g.createLinearGradient(0,0,cv.width,0);gr.addColorStop(0,'#16365e');gr.addColorStop(0.55,'#16365e');gr.addColorStop(1,'#a9c6f5');g.fillStyle=gr;
  g.beginPath();g.moveTo(rad,0);g.arcTo(cv.width,0,cv.width,cv.height,rad);g.arcTo(cv.width,cv.height,0,cv.height,rad);g.arcTo(0,cv.height,0,0,rad);g.arcTo(0,0,cv.width,0,rad);g.closePath();g.fill();
  sl.addImage({data:cv.toDataURL('image/png'),x:(r.left-B.left)/96,y:(r.top-B.top)/96,w:r.width/96,h:r.height/96})}
 async function pptx(st,FF){const x0=X();await x0.jsLoad('jszip.min.js','JSZip');const P=await x0.jsLoad('pptxgen.min.js','PptxGenJS');const x=new P();x.defineLayout({name:'W1610',width:1280/96,height:800/96});x.layout='W1610';x.title=fname(st.w);x.company='KMU-Abipraya JO';
- const sl=x.addSlide();sl.background={color:'FFFFFF'};const s=st.s,B=s.getBoundingClientRect(),pos=e=>{const r=e.getBoundingClientRect();return{x:(r.left-B.left)/96,y:(r.top-B.top)/96,w:r.width/96,h:r.height/96}};
+ for(const s of st.S){const sl=x.addSlide();sl.background={color:'FFFFFF'};const B=s.getBoundingClientRect(),pos=e=>{const r=e.getBoundingClientRect();return{x:(r.left-B.left)/96,y:(r.top-B.top)/96,w:r.width/96,h:r.height/96}};
  x0.prDomSlide(sl,s,FF);
  s.querySelectorAll('.xsq,.xg').forEach(e=>{const p=pos(e);sl.addShape(x.ShapeType.rect,{x:p.x,y:p.y,w:5/96,h:p.h,fill:{color:'F2A900'},line:{type:'none'}})});
  s.querySelectorAll('.xg').forEach(e=>{if(getComputedStyle(e).backgroundImage==='none')return;grad(sl,e,B);const p=pos(e),cs=getComputedStyle(e);sl.addText(e.textContent.trim(),{x:p.x,y:p.y,w:p.w,h:p.h,align:'center',valign:'middle',margin:0,fontFace:FF,fontSize:parseFloat(cs.fontSize)*0.75,bold:true,color:'FFFFFF'})});
  const c2=s.querySelector('.xc2');if(c2){const r=c2.getBoundingClientRect();[r.left-8,r.right+8].forEach(xx=>sl.addShape(x.ShapeType.line,{x:(xx-B.left)/96,y:(r.top+4-B.top)/96,w:0,h:(r.height-10)/96,line:{color:'94A3B8',width:1.1,dashType:'dash'}}))}
  const w=st.w;
  const d=s.querySelector('[data-xskip=donut]');if(d){const p=pos(d),K=w.keu||{},ri=Object.keys(K).reduce((t,y)=>t+(+(K[y]||{}).ri||0),0),v=Math.max(0,Math.min(1,ri/(+st.D.info.nilai_usd||1)));sl.addChart(x.ChartType.doughnut,[{name:'%',labels:['Ri','Sisa'],values:[v,1-v]}],{x:p.x,y:p.y,w:p.w,h:p.h,holeSize:58,layout:{x:0.02,y:0.02,w:0.96,h:0.96},chartColors:['1D6FD6','E2E8F0'],showLegend:false,showValue:false,showPercent:false,showLabel:false,dataBorder:{pt:0.5,color:'FFFFFF'}})}
+ s.querySelectorAll('svg[data-ch]').forEach(g=>pptxChart(x,sl,g,pos,st.D,st.w))}
  return x.write({outputType:'arraybuffer'})}
 /* PDF vektor: elemen slide digambar sebagai bentuk & teks (bukan gambar layar) */
 function rgb(c){const m=String(c||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;const a=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);const al=a.length>3?a[3]:1;if(!(al>0.02))return null;return a.slice(0,3).map(v=>Math.round(v*al+255*(1-al)))}
@@ -3447,14 +3526,14 @@ function pdfSlide(doc,s,w){const B=s.getBoundingClientRect(),X=v=>v-B.left,Y=v=>
  const img=(e,r)=>{try{const cv=document.createElement('canvas');cv.width=e.naturalWidth;cv.height=e.naturalHeight;cv.getContext('2d').drawImage(e,0,0);const png=/\.png($|\?)/i.test(e.src)||e.src.startsWith('data:image/png');doc.addImage(cv.toDataURL(png?'image/png':'image/jpeg',0.92),png?'PNG':'JPEG',X(r.left),Y(r.top),r.width,r.height,undefined,'FAST')}catch(_){}};
  const donut=e=>{const r=e.getBoundingClientRect(),cx=X(r.left)+r.width/2,cy=Y(r.top)+r.height/2,ro=r.width/2*(45/48),ri=r.width/2*(23/48),K=w.keu||{},ri0=Object.keys(K).reduce((t,y)=>t+(+(K[y]||{}).ri||0),0),f=Math.max(0,Math.min(1,ri0/(+data().info.nilai_usd||1)));
   fill([226,232,240]);doc.circle(cx,cy,ro,'F');if(f>0){const P=[[cx,cy]],n=Math.max(4,Math.ceil(f*96));for(let k=0;k<=n;k++){const a=-Math.PI/2+2*Math.PI*f*k/n;P.push([cx+ro*Math.cos(a),cy+ro*Math.sin(a)])}fill([29,111,214]);const seg=P.slice(1).map((p,k)=>[p[0]-P[k][0],p[1]-P[k][1]]);doc.lines(seg,P[0][0],P[0][1],[1,1],'F',true)}fill([255,255,255]);doc.circle(cx,cy,ri,'F')};
- const walk=e=>{const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;if(e.dataset&&e.dataset.xskip==='donut'){donut(e);return}const r=e.getBoundingClientRect();
+ const walk=e=>{const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;if(e.dataset&&e.dataset.xskip==='donut'){donut(e);return}if(e.dataset&&e.dataset.ch){pdfChart(doc,e,B);return}const r=e.getBoundingClientRect();
   if(e!==s)box(r,cs);pseudo(e,cs);if(e.tagName==='IMG'){if(r.width>0)img(e,r);return}if(e.tagName==='svg'||e.tagName==='SVG')return;
   const zi=n=>{if(n.nodeType!==1)return 0;const z=parseInt(getComputedStyle(n).zIndex);return isNaN(z)?0:z};[...e.childNodes].map((n,k)=>[n,k]).sort((p,q)=>zi(p[0])-zi(q[0])||p[1]-q[1]).forEach(([n])=>{if(n.nodeType===3)text(n,cs);else if(n.nodeType===1)walk(n)})};
  doc.setFillColor(255,255,255);doc.rect(0,0,1280,800,'F');walk(s)}
 async function exp(fmt,btn){if(btn.dataset.busy)return;btn.dataset.busy='1';const lbl=btn.innerHTML,msg=t=>{if(t===lbl){btn.innerHTML=lbl;btn.classList.remove('xbz')}else{btn.innerHTML='<span class="xbs">'+t+'</span>';btn.classList.add('xbz')}},x0=X();let st=null;
  try{msg('…');st=await stage();const nm=fname(st.w);
   if(fmt==='pptx'){const FF='Arial';const buf=await pptx(st,FF);await x0.xlSave(nm+'.pptx',buf)}
-  else{const J=await x0.jsLoad('jspdf.umd.min.js','jspdf');const doc=new J.jsPDF({orientation:'landscape',unit:'px',format:[1280,800],hotfixes:['px_scaling'],compress:true});pdfSlide(doc,st.s,st.w);await x0.xlSave(nm+'.pdf',doc.output('arraybuffer'))}
+  else{const J=await x0.jsLoad('jspdf.umd.min.js','jspdf');const doc=new J.jsPDF({orientation:'landscape',unit:'px',format:[1280,800],hotfixes:['px_scaling'],compress:true});st.S.forEach((s,k)=>{if(k)doc.addPage([1280,800],'landscape');pdfSlide(doc,s,st.w)});await x0.xlSave(nm+'.pdf',doc.output('arraybuffer'))}
   msg('✓');setTimeout(()=>msg(lbl),1500)}catch(e){console.error(e);msg('Gagal');setTimeout(()=>msg(lbl),2500)}finally{if(st)st.h.remove();delete btn.dataset.busy}}
 
 if(location.hash==='#exsum'||!/^#(pengadaan|tagihan|eva)$/.test(location.hash))setTimeout(()=>{window.xsLoad();const r=$('root');if(r){r.hidden=false;const m=document.querySelector('main.ct'),p=document.getElementById('pg_root');if(m)m.hidden=true;if(p)p.hidden=true;document.body.dataset.view='exsum'}},0);else mount();
