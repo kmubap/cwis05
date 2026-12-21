@@ -2997,17 +2997,22 @@ else mount();
 .xswv b{font-size:40px;font-weight:800;line-height:48px}
 .xswv span{font-size:12.5px;line-height:17px}
 .xmsh{margin-top:8px;height:23px;line-height:23px}
-.xmsl{margin-top:7px}
+.xmsl{margin-top:2px}
 .xmr{position:relative;height:22px;margin-bottom:4.4px}
 .xmr i{position:absolute;top:0;bottom:0;border-radius:11px;font-style:normal;font-weight:700;font-size:9.2px;display:flex;align-items:center}
 .xmr i span{white-space:nowrap}
-.xmr .o{left:0;width:calc(64% + var(--e)*36%);background:#c55a11;color:#fff;justify-content:flex-end;padding-right:12px}
-.xmr .y{left:18%;width:27.6%;background:#ffc000;color:#1a1972}
+.xmr .o{background:#c55a11;color:#fff;justify-content:center;padding:0 6px;z-index:1}
+.xmr .o.sm{overflow:visible;justify-content:flex-start}
+.xmr .o.sm span{position:absolute;right:auto;left:calc(100% + 4px);color:#c55a11}
+.xmr u{position:absolute;top:-2px;bottom:-2px;border-left:1px dashed #b8b8b8}
+.xmax{position:relative;height:11px;margin-top:3px}
+.xmax span{position:absolute;transform:translateX(-50%);font-size:8.5px;font-weight:700;color:#555;top:0}
+.xmr .y{left:18%;width:27.6%;background:#ffc000;color:#1a1972;z-index:2}
 .xmr .y span{position:absolute;left:22%;right:0;text-align:center}
-.xmr .n{left:0;width:24%;background:#1a1972;color:#fff;justify-content:center;text-align:center;line-height:9.5px;font-size:8.2px;padding:0 6px}
+.xmr .n{z-index:3;left:0;width:24%;background:#1a1972;color:#fff;justify-content:center;text-align:center;line-height:9.5px;font-size:8.2px;padding:0 6px}
 .xmr .n span{white-space:normal}
 .xft{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
-.xft img{width:100%;height:124px;object-fit:cover}
+.xft img{width:100%;height:116px;object-fit:cover}
 /* kolom 4 */
 .xchf{position:relative;height:92px;padding:5px 10px 0 4px}
 .xbr{display:flex;align-items:center;gap:4px;height:20px;margin-bottom:5px;border-left:1px solid #bfbfbf}
@@ -3052,7 +3057,7 @@ else mount();
 .xwrap.flow .xmap{width:100%;height:auto;aspect-ratio:283/176;margin:0}
 .xwrap.flow .xinf{grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}
 .xwrap.flow .xtx{margin:8px 0 0 4px!important}
-.xwrap.flow .xmr .o{width:calc(76% + var(--e)*24%);padding-right:8px}.xwrap.flow .xmr .n{width:30%}.xwrap.flow .xmr .y{left:25%;width:35%}.xwrap.flow .xmr .y span{left:14%}
+.xwrap.flow .xmr .n{width:30%}.xwrap.flow .xmr .y{left:25%;width:35%}.xwrap.flow .xmr .y span{left:14%}
 .xwrap.flow .xmr i{font-size:7px}
 .xwrap.flow .xmr .n{font-size:7px;line-height:8px;padding:0 3px}
 .xwrap.flow .xft{grid-template-columns:1fr 1fr}
@@ -3110,21 +3115,26 @@ const D0={
   pengawas:'PT Arkonin Engineering Manggala Pratama – CEST Inc. - PT Bemaco Rekaprima – PT Pola Teknik Konsultan',
   mulai:'2026-10-19',selesai:'2029-10-03',nilai_usd:16444193,nilai_idr:282800000000,kurs:17197.56,sumber_dana:'Loan ADB'},
  lingkup:['Pipe Procurement','Precast Manhole Procurement','Pipe Installation (Open Trench & Jacking)','Vertical Shaft','Precast Manhole Installation','Pumping Station','House Inlet','Reinstatement Works'],
+ /* milestone: tanggal mulai–selesai dari Weekly Schedule (sched.json) per kelompok item BOQ; nilai = kontrak BOQ */
  milestone:[
-  {n:'Pipe Procurement',v:19820267374,p:7.0,t:'2027-03'},
-  {n:'Precast Manhole Procurement',v:4902706366,p:1.7,t:'2027-04'},
-  {n:'House Inlet',v:63864497634,p:22.6,t:'2027-05'},
-  {n:'Pipe Installation',v:57738574281,p:20.4,t:'2027-11'},
-  {n:'Vertical Shaft',v:22259563219,p:7.9,t:'2027-12'},
-  {n:'Manhole Installation',v:17011722934,p:6.0,t:'2027-12'},
-  {n:'Reinstatement Works',v:53842686190,p:19.0,t:'2028-02'},
-  {n:'Pumping Station',v:8438539834,p:3.0,t:'2028-09'}],
+  {n:'Pipe Procurement',k:['2.1'],v:19820267375,s:'2026-12-28',t:'2029-04-01'},
+  {n:'Precast Manhole Procurement',k:['2.2'],v:4902706366,s:'2027-02-01',t:'2028-02-06'},
+  {n:'House Inlet',k:['2.6','4'],v:63864497635,s:'2027-07-26',t:'2029-10-06'},
+  {n:'Pipe Installation',k:['2.3'],v:57738574281,s:'2027-02-01',t:'2029-09-09'},
+  {n:'Vertical Shaft',k:['2.4'],v:22259563219,s:'2027-02-01',t:'2029-07-29'},
+  {n:'Manhole Installation',k:['2.5'],v:17011722934,s:'2027-03-22',t:'2029-03-25'},
+  {n:'Reinstatement Works',k:['2.7'],v:53842686190,s:'2027-02-01',t:'2029-07-29'},
+  {n:'Pumping Station',k:['3'],v:8438539834,s:'2028-05-29',t:'2028-09-03'}],
  weeks:{'2026-12-07':{minggu:6,tgl:'2026-12-07',rencana:0.12,realisasi:0.264,ditagihkan:0,
   keu:{'2026':{ra:2466628.95,ri:2466628.95},'2027':{},'2028':{},'2029':{}},ra_total:16444193,
   belum:{nilai:43288.80,persen:0.264,cur:'USD'},
   sisa:null,isu:[],foto:['xs/f1.jpg','xs/f2.jpg','xs/f3.jpg','xs/f4.jpg'],sumber:'Exsum_CWIS-05_07_Des_26.pptx'}}
 };
-let DB=null,SEL=null;
+let DB=null,SEL=null,SCH=null;
+function schLoad(){if(SCH)return;SCH={};fetch('sched.json').then(r=>r.json()).then(j=>{SCH=j;try{render()}catch(_){}}).catch(()=>{})}
+function msSched(ms){const S=SCH&&SCH.w;if(!S)return ms;const w1=pd(SCH.w1),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ return ms.map(m=>{if(!m.k)return m;let a=1e9,b=0;Object.keys(S).forEach(k=>{if(m.k.some(p=>k===p||k.startsWith(p+'.'))){a=Math.min(a,S[k][0]);b=Math.max(b,S[k][1])}});if(!b)return m;
+  return Object.assign({},m,{s:iso(new Date(w1.getTime()+(a-1)*7*864e5)),t:iso(new Date(w1.getTime()+(b*7-1)*864e5))})})}
 function data(){const d=DB||{},o={info:Object.assign({},D0.info,d.info||{}),lingkup:d.lingkup||D0.lingkup,milestone:d.milestone||D0.milestone,weeks:Object.assign({},D0.weeks,d.weeks||{})};
  Object.keys(o.weeks).forEach(k=>{if(!o.weeks[k]||o.weeks[k].__delete__)delete o.weeks[k]});return o}
 const wkeys=D=>Object.keys(D.weeks).sort();
@@ -3141,8 +3151,8 @@ function fisik(w){const r=+w.rencana||0,{x,t}=tag(w),bw=v=>Math.max(0.4,Math.min
 function donut(p){const f=Math.max(0,Math.min(100,+p||0))/100,R=34,C=2*Math.PI*R;
  return '<div class="xdw"><span class="xdl">'+nf(f*100,1)+'%<small>RI</small></span><div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#d9d9d9" stroke-width="22"/>'
  +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#0068ff" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div></div>'}
-function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2})/.exec(s||'');return m?(+m[1])*12+(+m[2]-1):0};
- const a=Math.min(...ms.map(m=>ym(m.t))),b=Math.max(...ms.map(m=>ym(m.t)));
+function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(x.t>y.t)-(x.t<y.t)||(x.s>y.s)-(x.s<y.s)),T0=pd(I.mulai),T1=pd(I.selesai),xp=d=>Math.max(0,Math.min(1,(pd(d)-T0)/(T1-T0))),X0=47,XW=53,mS=d=>{const q=pd(d);return BL3[q.getMonth()].toUpperCase()+' '+String(q.getFullYear()%100).padStart(2,'0')};
+ const yrs0=[];for(let y=T0.getFullYear()+1;y<=T1.getFullYear();y++)yrs0.push(y);
  const sisaW=Math.max(0,Math.round((pd(I.selesai)-pd(w.tgl))/864e5));
  const yrs=['2026','2027','2028','2029'],K=w.keu||{};let riT=0;yrs.forEach(y=>riT+=+((K[y]||{}).ri)||0);
  const isu=(w.isu||[]).slice();while(isu.length<5)isu.push({});
@@ -3164,7 +3174,8 @@ function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2
  +'<div class="xi"><img src="xs/ic_nk.png" alt=""><div><div class="xg">NILAI KONTRAK</div><p class="xnk"><b>$'+nf(I.nilai_usd)+' USD</b> <small>('+esc(I.sumber_dana)+')</small></p><p class="xnk2">Rp'+nf(I.nilai_idr)+',- <small>(kurs '+nf(I.kurs,2)+')</small></p></div></div>'
  +'<div class="xi xin"><div class="xsw"><div class="xsqr">SISA WAKTU PELAKSANAAN</div><div class="xswv"><b>'+sisaW+'</b><span>Hari<br>Kalender</span></div></div></div>'
  +'</div><div class="xg xgw xmsh">MILESTONE PEKERJAAN UTAMA</div><div class="xmsl">'
- +ms.map(m=>{const e=b>a?(ym(m.t)-a)/(b-a):1;return '<div class="xmr" style="--e:'+e.toFixed(3)+'"><i class="o"><span>'+ymL(m.t)+'</span></i><i class="y"><span>'+nf(m.v)+' ('+nf(m.p,1)+'%)</span></i><i class="n"><span>'+esc(m.n.toUpperCase())+'</span></i></div>'}).join('')
+ +'<div class="xmax">'+yrs0.map(y=>'<span style="left:'+(X0+xp(y+'-01-01')*XW).toFixed(2)+'%">'+y+'</span>').join('')+'</div>'
+ +ms.map(m=>{const l=X0+xp(m.s)*XW,r=X0+xp(m.t)*XW,wd=Math.max(1.2,r-l),sm=wd<24;return '<div class="xmr">'+yrs0.map(y=>'<u style="left:'+(X0+xp(y+'-01-01')*XW).toFixed(2)+'%"></u>').join('')+'<i class="o'+(sm?' sm':'')+'" style="left:'+l.toFixed(2)+'%;width:'+wd.toFixed(2)+'%"><span>'+mS(m.s)+' – '+mS(m.t)+'</span></i><i class="y"><span>'+nf(m.v)+' ('+nf(m.v/(+I.nilai_idr||1)*100,1)+'%)</span></i><i class="n"><span>'+esc(m.n.toUpperCase())+'</span></i></div>'}).join('')
  +'</div><div class="xft">'+ft.map(u=>'<img src="'+esc(u)+'" alt="Dokumentasi lapangan">').join('')+'</div></div>'
  // kolom 4
  +'<div class="xc4"><div class="xsq">PROGRESS FISIK – WEEK '+esc(w.minggu)+'</div>'+fisik(w)
@@ -3200,10 +3211,10 @@ function render(){mount();const D=data(),w=curW(D),ks=wkeys(D).reverse();
   return '<tr'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+usd(ri)+'</td><td class="num">'+'$'+nf(TB.bn,2)+' ('+nf(TB.bp,3)+'%)'+'</td></tr>'}).join('')}
 function fit(){const wr=$('wrap'),sc=$('sc');if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
  if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'}
-window.xsLoad=function(){mount();try{window.pgLoad&&window.pgLoad()}catch(_){}const xo=X();if(xo.XS!==undefined)DB=xo.XS;render()};
+window.xsLoad=function(){mount();schLoad();try{window.pgLoad&&window.pgLoad()}catch(_){}const xo=X();if(xo.XS!==undefined)DB=xo.XS;render()};
 
 /* ---------- present ---------- */
-function present(){const D=data(),w=curW(D);let o=document.getElementById('xs_pres');if(o)o.remove();
+function present(){schLoad();const D=data(),w=curW(D);let o=document.getElementById('xs_pres');if(o)o.remove();
  document.body.insertAdjacentHTML('beforeend','<div id="xs_pres" role="dialog" aria-label="Presentasi Executive Summary"><div class="xpst">'+slide(D,w)+'</div><div class="prnav"><button type="button" class="prex" data-xpx="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF','#dc2626')+'</button><button type="button" class="prex" data-xpx="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPTX','#d24726')+'</button><button type="button" data-xpc aria-label="Keluar">✕</button></div></div>');
  o=document.getElementById('xs_pres');pfit();
  o.addEventListener('click',e=>{const b=e.target.closest('[data-xpx]');if(b){e.stopPropagation();exp(b.dataset.xpx,b);return}if(e.target.closest('[data-xpc]'))pclose()});
