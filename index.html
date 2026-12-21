@@ -3257,6 +3257,16 @@ else mount();
 .xwrap.flow .xkl .xkr{display:none}
 .xcap{height:auto}
 #xs_pres .prnav span{color:#fff;font-size:13px;min-width:44px;text-align:center}
+/* ===== slide 3: dokumentasi ===== */
+.xbd3{display:flex;flex-direction:column;padding-top:8px;height:711px}
+.xdg{flex:1;display:grid;gap:12px;margin-top:10px;min-height:0}
+.xdf{margin:0;display:flex;flex-direction:column;background:#f1f4f8;border:1px solid #dde4ee;border-radius:8px;overflow:hidden;min-height:0}
+.xdf img{flex:1;width:100%;min-height:0;object-fit:cover;display:block}
+.xdf figcaption{display:flex;align-items:center;gap:8px;padding:7px 9px;min-height:44px;font-size:11.5px;line-height:14px;font-weight:700;color:#17325c}
+.xdn2{flex:none;width:20px;height:20px;border-radius:50%;background:#17325c;color:#fff;font-size:10px;line-height:20px;text-align:center}
+.xwrap.flow .xbd3{height:auto}
+.xwrap.flow .xdg{grid-template-columns:1fr 1fr!important;grid-template-rows:none!important}
+.xwrap.flow .xdf img{height:140px;flex:none}
 
 </style>
 <script>
@@ -3405,6 +3415,13 @@ function pdfChart(doc,svg,B){const c=CH.get(svg.dataset.ch);if(!c)return;const r
 function pptxChart(x,sl,svg,pos,D,w){const c=CH.get(svg.dataset.ch);if(!c)return;const p=pos(svg),o=c.o,lab=[],pl=[],re=[];for(let i=o.i0;i<=o.i1;i++){lab.push('W'+i);pl.push(o.plan[i-1]);if(i<=o.real.length)re.push(o.real[i-1])}
  sl.addShape(x.ShapeType.rect,{x:p.x,y:p.y,w:p.w,h:p.h,fill:{color:'FFFFFF'},line:{type:'none'}});
  sl.addChart(x.ChartType.line,[{name:'Rencana',labels:lab,values:pl},{name:'Realisasi',labels:lab.slice(0,re.length),values:re}],{x:p.x,y:p.y,w:p.w,h:p.h,chartColors:['E0A100','1D6FD6'],lineSize:2,lineDataSymbol:o.dots?'circle':'none',lineDataSymbolSize:5,valAxisMinVal:0,valAxisMaxVal:o.ym,valAxisLabelFormatCode:o.yd?'0.00"%"':'0"%"',valAxisLabelFontSize:8,catAxisLabelFontSize:7,catAxisLabelFrequency:o.dots?1:13,valGridLine:{color:'E2E8F0',size:0.5},catGridLine:{style:'none'},showLegend:true,legendPos:'b',legendFontSize:8,fontFace:'Arial'})}
+/* ---------- slide 3: dokumentasi ---------- */
+function dokOf(D,w){if(w.dok&&w.dok.length)return w.dok;const f=(w.foto&&w.foto.length?w.foto:D0.weeks['2026-12-07'].foto),k=w.foto_ket||[];return f.map((u,i)=>({src:u,ket:k[i]||''}))}
+function slide3(D,w){const I=D.info,L=dokOf(D,w).slice(0,8),c=L.length>6?4:L.length>4?3:L.length>2?L.length:L.length||1,r=Math.ceil(L.length/c)||1;
+ return '<div class="xsl xsl3">'+hdr(I,'Dokumentasi Kegiatan · Week '+esc(w.minggu)+' · '+fdL(w.tgl))
+ +'<div class="xbd3"><div class="xsq">DOKUMENTASI KEGIATAN LAPANGAN'+(w.periode?' · '+esc(w.periode).toUpperCase():'')+'</div>'
+ +(L.length?'<div class="xdg" style="grid-template-columns:repeat('+c+',1fr);grid-template-rows:repeat('+r+',1fr)">'+L.map((d,i)=>'<figure class="xdf"><img src="'+esc(d.src)+'" alt="'+esc(d.ket||'Dokumentasi')+'"><figcaption><span class="xdn2">'+(i+1)+'</span><span>'+esc(d.ket||'Dokumentasi lapangan')+'</span></figcaption></figure>').join('')+'</div>':'<p class="xen2">Belum ada foto dokumentasi.</p>')
+ +'</div></div>'}
 /* ---------- halaman ---------- */
 const IPR='<svg viewBox="0 0 24 24" class="xic" aria-hidden="true"><rect x="2" y="3.5" width="20" height="13.5" rx="2" fill="#2563eb"/><path d="M10 7.3v6.4l5.4-3.2z" fill="#fff"/><path d="M8 21h8M12 17v4" stroke="#475569" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
  IFL=(t,c)=>'<svg viewBox="0 0 24 24" class="xic" aria-hidden="true"><path d="M5.5 1.5h9l5 5v14.5a1.5 1.5 0 0 1-1.5 1.5h-12.5a1.5 1.5 0 0 1-1.5-1.5v-18a1.5 1.5 0 0 1 1.5-1.5z" fill="#fff" stroke="'+c+'" stroke-width="1.4"/><path d="M14.5 1.5v5h5" fill="#fff" stroke="'+c+'" stroke-width="1.4" stroke-linejoin="round"/><rect x="2" y="11" width="16" height="8" rx="1.5" fill="'+c+'"/><text x="10" y="17" text-anchor="middle">'+t+'</text></svg>';
@@ -3414,7 +3431,7 @@ function mount(){if($('root'))return;const host=document.getElementById('ev_root
  +'<h1 class="ttl"><span class="hic">'+ICS+'</span>Executive Summary</h1><p class="tsub">Ringkasan progress pekerjaan di lapangan per minggu · progress fisik, keuangan, milestone, isu strategis dan dokumentasi</p></div>'
  +'<div class="xtb"><label class="xwk"><span>Minggu</span><select id="xs_wk" aria-label="Pilih minggu laporan"></select></label><span class="xsp"></span>'
  +'<button type="button" class="btn xie" data-xs="isu" title="Isi / ubah Isu Strategis & Usulan minggu ini"><svg viewBox="0 0 24 24" class="s"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg><span>Isu strategis</span></button><button type="button" class="btn xib" data-xs="pres" title="Present (layar penuh)" aria-label="Present">'+IPR+'</button><button type="button" class="btn xib" data-xs="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF','#dc2626')+'</button><button type="button" class="btn xib" data-xs="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPTX','#d24726')+'</button></div>'
- +'<div class="xwrap" id="xs_wrap"><div class="xscale" id="xs_sc"></div></div><div class="xwrap xwrap2" id="xs_wrap2"><div class="xscale" id="xs_sc2"></div></div>'
+ +'<div class="xwrap" id="xs_wrap"><div class="xscale" id="xs_sc"></div></div><div class="xwrap xwrap2" id="xs_wrap2"><div class="xscale" id="xs_sc2"></div></div><div class="xwrap xwrap2" id="xs_wrap3"><div class="xscale" id="xs_sc3"></div></div>'
  +'<section class="xhist"><h3>Riwayat progress mingguan</h3><div class="xhw"><table class="xht"><thead><tr><th>Minggu</th><th>Tanggal laporan</th><th class="num">Rencana</th><th class="num">Realisasi</th><th class="num">Tren realisasi</th><th class="num">Deviasi</th><th class="num">Tren deviasi</th><th class="num">RI kumulatif (USD)</th><th class="num">Belum ditagihkan</th><th class="num">Tren belum ditagihkan</th></tr></thead><tbody id="xs_hb"></tbody></table></div>'
  +'<p class="xnote">Data mingguan diisi dari data progress pekerjaan weekly. Kirim data minggu terbaru lewat chat untuk menambah minggu baru.</p></section></div>');
  $('wk').addEventListener('change',e=>{SEL=e.target.value;SEL_U=true;render()});
@@ -3427,7 +3444,7 @@ function mount(){if($('root'))return;const host=document.getElementById('ev_root
  if(xo.XS!==undefined)DB=xo.XS}
 function render(){mount();const D=data(),w=curW(D),ks=wkeys(D).reverse();
  $('wk').innerHTML=ks.map(k=>'<option value="'+k+'"'+(k===SEL?' selected':'')+'>Week '+esc(D.weeks[k].minggu)+' · '+fdS(k)+'</option>').join('');
- $('sc').innerHTML=slide(D,w);$('sc2').innerHTML=slide2(D,w);fit();
+ $('sc').innerHTML=slide(D,w);$('sc2').innerHTML=slide2(D,w);$('sc3').innerHTML=slide3(D,w);fit();
  const asc=ks.slice().reverse(),prev=k=>{const n=asc.indexOf(k);return n>0?D.weeks[asc[n-1]]:null},tr=(d,u,dec,inv)=>{if(d==null)return '<span class="xtn">–</span>';const z=Math.abs(d)<Math.pow(10,-dec)/2,c=z?'xtz':((d>0)!==!!inv?'xtu':'xtd');return '<span class="'+c+'">'+(z?'■':d>0?'▲':'▼')+' '+(d>0?'+':d<0?'−':'')+u(Math.abs(d))+'</span>'},pc=dec=>v=>nf(v,dec)+'%',ud=v=>'$'+nf(v,2);
  $('hb').innerHTML=ks.map(k=>{const v=D.weeks[k],K=v.keu||{};let ri=0;Object.keys(K).forEach(y=>ri+=+K[y].ri||0);const dv=(+v.realisasi||0)-(+v.rencana||0),TB=tag(v,D.info),p=prev(k),TP=p?tag(p,D.info):null,dvp=p?(+p.realisasi||0)-(+p.rencana||0):null;
   return '<tr data-xwk="'+k+'" tabindex="0" title="Tampilkan Exsum Week '+esc(v.minggu)+'"'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num">'+tr(p?(+v.realisasi||0)-(+p.realisasi||0):null,pc(3),3)+'</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+tr(p?dv-dvp:null,pc(3),3)+'</td><td class="num">'+usd(ri)+'</td><td class="num">'+'$'+nf(TB.bn,2)+' ('+nf(TB.bp,3)+'%)'+'</td><td class="num">'+tr(TP?TB.bn-TP.bn:null,ud,2,true)+'</td></tr>'}).join('');}
@@ -3436,7 +3453,7 @@ function trChart(D,asc){const el=$('tr');if(!el)return;if(asc.length<2){el.inner
  el.innerHTML='<div class="xtrh"><b>Tren progress fisik kumulatif</b><span><i style="background:#e0a100"></i>Rencana</span><span><i style="background:#1d6fd6"></i>Realisasi</span></div><svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="Tren rencana dan realisasi progress fisik per minggu">'
  +g.map(v=>'<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="xgl"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="xgt">'+nf(v,2)+'%</text>').join('')
  +P.map((v,i)=>'<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" class="xgt">W'+esc(v.minggu)+'</text>').join('')+ln(v=>v.rencana,'#e0a100')+ln(v=>v.realisasi,'#1d6fd6')+'</svg>'}
-function fit(){[['wrap','sc'],['wrap2','sc2']].forEach(([a,b])=>{const wr=$(a),sc=$(b);if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
+function fit(){[['wrap','sc'],['wrap2','sc2'],['wrap3','sc3']].forEach(([a,b])=>{const wr=$(a),sc=$(b);if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
  if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'})}
 let SUB=false;
 async function xsSub(){if(SUB)return;SUB=true;try{const db=await window.claude?.use?.('db');if(!db)return;db.collection('pengadaan').onSnapshot(q=>{const d=q.docs.find(x=>x.id==='exsum');DB=d?(d.data()||null):null;const ks=wkeys(data());if(SEL&&SEL!==ks[ks.length-1]&&!SEL_U)SEL=null;if($('root')&&!$('root').hidden)render()},()=>{})}catch(_){}}
@@ -3469,7 +3486,7 @@ async function isuSave(btn){const m=document.getElementById('xs_isum'),ci=docume
 
 /* ---------- present ---------- */
 function present(){schLoad();const D=data(),w=curW(D);let o=document.getElementById('xs_pres');if(o)o.remove();
- document.body.insertAdjacentHTML('beforeend','<div id="xs_pres" role="dialog" aria-label="Presentasi Executive Summary"><div class="xpst">'+slide(D,w)+slide2(D,w)+'</div><div class="prnav"><button type="button" data-xpv="-1" aria-label="Slide sebelumnya">‹</button><span id="xs_pc"></span><button type="button" data-xpv="1" aria-label="Slide berikutnya">›</button><button type="button" class="prex" data-xpx="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF','#dc2626')+'</button><button type="button" class="prex" data-xpx="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPTX','#d24726')+'</button><button type="button" data-xpc aria-label="Keluar">✕</button></div></div>');
+ document.body.insertAdjacentHTML('beforeend','<div id="xs_pres" role="dialog" aria-label="Presentasi Executive Summary"><div class="xpst">'+slide(D,w)+slide2(D,w)+slide3(D,w)+'</div><div class="prnav"><button type="button" data-xpv="-1" aria-label="Slide sebelumnya">‹</button><span id="xs_pc"></span><button type="button" data-xpv="1" aria-label="Slide berikutnya">›</button><button type="button" class="prex" data-xpx="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF','#dc2626')+'</button><button type="button" class="prex" data-xpx="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPTX','#d24726')+'</button><button type="button" data-xpc aria-label="Keluar">✕</button></div></div>');
  o=document.getElementById('xs_pres');PI=0;pgo(0);
  o.addEventListener('click',e=>{const b=e.target.closest('[data-xpx]');if(b){e.stopPropagation();exp(b.dataset.xpx,b);return}if(e.target.closest('[data-xpc]')){pclose();return}const v=e.target.closest('[data-xpv]');if(v)pgo(PI+(+v.dataset.xpv))});
  try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
@@ -3480,11 +3497,11 @@ addEventListener('resize',pfit);document.addEventListener('fullscreenchange',()=
 document.addEventListener('keydown',e=>{if(!document.getElementById('xs_pres'))return;if(e.key==='Escape')pclose();else if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')pgo(PI+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')pgo(PI-1)});
 
 /* ---------- export ---------- */
-async function stage(){const D=data(),w=curW(D),h=document.createElement('div');h.className='xcap';h.innerHTML=slide(D,w)+slide2(D,w);document.body.appendChild(h);const S=[...h.children],s=S[0];
+async function stage(){const D=data(),w=curW(D),h=document.createElement('div');h.className='xcap';h.innerHTML=slide(D,w)+slide2(D,w)+slide3(D,w);document.body.appendChild(h);const S=[...h.children],s=S[0];
  await Promise.all([...h.querySelectorAll('img')].map(im=>im.complete&&im.naturalWidth?0:new Promise(r=>{im.onload=im.onerror=r})));
  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
  // potong gambar 'cover' sesuai kotak agar tidak gepeng di PDF/PPTX
- for(const im of s.querySelectorAll('.xmap,.xft img')){try{const r=im.getBoundingClientRect(),k=2,cv=document.createElement('canvas');cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);
+ for(const im of h.querySelectorAll('.xmap,.xft img,.xdf img')){try{const r=im.getBoundingClientRect(),k=2,cv=document.createElement('canvas');cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);
   const nw=im.naturalWidth,nh=im.naturalHeight,ra=r.width/r.height;let sw=nw,sh=nh,sx=0,sy=0;if(nw/nh>ra){sw=nh*ra;sx=(nw-sw)/2}else{sh=nw/ra;sy=(nh-sh)/2}
   cv.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,cv.width,cv.height);const u=cv.toDataURL('image/jpeg',0.9);await new Promise(ok=>{im.onload=ok;im.onerror=ok;im.src=u})}catch(_){}}
  return {h,s,S,D,w}}
