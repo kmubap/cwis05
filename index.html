@@ -3169,11 +3169,14 @@ else mount();
 .xsd{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.6px;margin-top:7px}
 .xsd th{background:#e4e9f1;color:#17325c;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;height:20px;border-bottom:1px solid #94a3b8;text-align:center}
 .xsd th:first-child{text-align:left;padding-left:6px}
-.xsd td{height:20px;padding:0 6px;border-bottom:1px solid #e2e8f0;color:#1f2937;text-align:center}
+.xsd td{height:18px;padding:0 6px;border-bottom:1px solid #e2e8f0;color:#1f2937;text-align:center}
 .xsd td:first-child{text-align:left;font-weight:700}
 .xsd th:nth-child(2),.xsd td:nth-child(2){width:44px}
 .xsd th:nth-child(3),.xsd td:nth-child(3){width:78px;font-weight:700;color:#17325c}
 .xsd tr.xsg td{background:#17325c;color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;height:17px}
+
+.xsd td.xsn{text-align:left;font-weight:400;font-style:italic;color:#94a3b8}
+.xsd tr.xsg td:last-child{text-align:center;color:#fde68a}
 
 </style>
 <script>
@@ -3230,9 +3233,9 @@ function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];re
 
 /* monitoring sumber daya per minggu: w.sd = {sdm:[{n,sat,realisasi}], alat:[...], material:[...]} */
 const SD0={sdm:[{n:'Staf proyek',sat:'org'},{n:'Mandor & pekerja',sat:'org'}],alat:[{n:'Alat berat',sat:'unit'},{n:'Kendaraan & alat bantu',sat:'unit'}],material:[{n:'Pipa',sat:'m'},{n:'Precast manhole',sat:'bh'}]};
-function sdTable(w){const S=w.sd||{},G=[['sdm','Sumber Daya Manusia'],['alat','Peralatan'],['material','Material Utama']],v=x=>x==null||x===''?'–':esc(typeof x==='number'?nf(x):x);
- return '<table class="xsd"><thead><tr><th>Uraian</th><th>Sat.</th><th>Realisasi</th></tr></thead><tbody>'+G.map(([k,l])=>{const R=((S[k]&&S[k].length)?S[k]:SD0[k]).slice(0,3);
-  return '<tr class="xsg"><td colspan="3">'+l+'</td></tr>'+R.map(r=>'<tr><td>'+esc(r.n)+'</td><td>'+esc(r.sat||'')+'</td><td>'+v(r.realisasi!=null?r.realisasi:r.aktual)+'</td></tr>').join('')}).join('')+'</tbody></table>'}
+function sdTable(w){const S=w.sd||{},has=Object.keys(S).length>0,G=[['sdm','Sumber Daya Manusia'],['alat','Peralatan'],['material','Material Utama']],v=x=>x==null||x===''?'–':esc(typeof x==='number'?nf(x):x);
+ return '<table class="xsd"><thead><tr><th>Uraian</th><th>Sat.</th><th>Realisasi</th></tr></thead><tbody>'+G.map(([k,l])=>{const A=S[k]&&S[k].length?S[k]:null,R=(A||(has?[]:SD0[k])).slice(0,4),tot=k==='sdm'&&A?A.reduce((t,r)=>t+(+r.realisasi||0),0):null;
+  return '<tr class="xsg"><td colspan="2">'+l+'</td><td>'+(tot!=null?nf(tot)+' org':'')+'</td></tr>'+(R.length?R.map(r=>'<tr><td>'+esc(r.n)+'</td><td>'+esc(r.sat||'')+'</td><td>'+v(r.realisasi!=null?r.realisasi:r.aktual)+'</td></tr>').join(''):'<tr><td colspan="3" class="xsn">Belum ada data</td></tr>')}).join('')+'</tbody></table>'}
 /* ---------- slide ---------- */
 function ol(arr){return '<ol class="xol">'+arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'</span><span class="xlt">'+esc(String(t).toUpperCase())+'</span></li>').join('')+'</ol>'}
 /* progress ditagihkan (%) diisi per minggu; belum ditagihkan = realisasi fisik − ditagihkan, nilainya = % × nilai kontrak */
