@@ -3272,7 +3272,7 @@ else mount();
 .xkn.xkn2{font-size:15px;line-height:18px}
 .xkp.xkp2{font-style:normal;font-size:11px;line-height:13px}
 .xcb .xlogo{margin:0 0 3px!important;justify-content:flex-start}
-.xlogo .xlpu2{height:22px}
+.xlogo .xlpu2{height:27px;width:27px;border-radius:3px}
 .xkp.xkp2{font-size:10.6px;line-height:12.5px;margin-top:1px}
 
 </style>
@@ -3358,7 +3358,7 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  +'<div class="xih"><span class="xicn"><img src="xs/ic_sd_w.png" alt=""></span><div class="xg">MONITORING SUMBER DAYA</div></div>'+sdTable(w)+'</div>'
  // kolom 2
  +'<div class="xc2"><div class="xinf">'
- +'<div class="xcd"><div class="xg">PENGGUNA JASA</div><div class="xcb"><span class="xicw"><img src="xs/ic_pj.png" alt=""></span><div>'+(()=>{const p=String(I.pengguna||''),k=p.indexOf(' - '),h=k>0?p.slice(0,k):p,r=k>0?p.slice(k+3):'';return '<div class="xlogo"><img src="xs/logo_pu.png" alt="Kementerian PU" class="xlpu2"></div><b class="xkn xkn2">'+esc(h)+'</b><span class="xkp xkp2">'+esc(r)+'</span>'})()+'</div></div></div>'
+ +'<div class="xcd"><div class="xg">PENGGUNA JASA</div><div class="xcb"><span class="xicw"><img src="xs/ic_pj.png" alt=""></span><div>'+(()=>{const p=String(I.pengguna||''),k=p.indexOf(' - '),h=k>0?p.slice(0,k):p,r=k>0?p.slice(k+3):'';return '<div class="xlogo"><img src="xs/logo_pu_icon.png" alt="Kementerian PU" class="xlpu2"></div><b class="xkn xkn2">'+esc(h)+'</b><span class="xkp xkp2">'+esc(r)+'</span>'})()+'</div></div></div>'
  +'<div class="xcd"><div class="xg">PENYEDIA JASA KSO</div><div class="xcb"><span class="xicw"><img src="xs/ic_kso.png" alt=""></span><div><div class="xlogo"><img src="xs/logo_kmu.png" alt="KMU"><img src="xs/logo_abi.png" alt="Abipraya"></div><b class="xkn">'+esc(I.kso)+'</b><em class="xkp">'+esc(I.porsi)+'</em></div></div></div>'
  +'<div class="xcd"><div class="xg">PENGAWAS</div><div class="xcb"><span class="xicw"><img src="xs/ic_pw.png" alt=""></span><p class="xtx">'+esc(I.pengawas)+'</p></div></div>'
  +'<div class="xcd"><div class="xg">MASA PELAKSANAAN</div><div class="xcb"><span class="xicw"><img src="xs/ic_cal.png" alt=""></span><div><b class="xmd">'+fdS(I.mulai)+' s/d '+fdS(I.selesai)+'</b><span class="xmd2">'+Math.round((pd(I.selesai)-pd(I.mulai))/864e5)+' hari kalender</span></div></div></div>'
