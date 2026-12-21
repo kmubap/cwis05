@@ -3073,6 +3073,10 @@ else mount();
 .xbz{pointer-events:none;opacity:.8}.xbs{font-size:12px;font-weight:700}
 #xs_pres .prnav button.prex{min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
 
+.xdw{position:relative;width:80px;height:80px}
+.xdl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#16365e;line-height:13px;z-index:1}
+.xdl small{font-size:8.5px;font-weight:700;color:#555}
+
 </style>
 <script>
 /* Tab Exsum (Executive Summary progress lapangan) — dashboard SCM CWIS-05.
@@ -3128,8 +3132,8 @@ function fisik(w){const r=+w.rencana||0,x=+w.realisasi||0,bw=v=>Math.max(0.4,Mat
  return '<div class="xchf"><div class="xbr"><i class="y" style="width:'+bw(r)+'"></i><b>'+nf(r,2)+'%</b></div><div class="xbr"><i class="b" style="width:'+bw(x)+'"></i><b>'+nf(x,2)+'%</b></div>'
  +'<div class="xax"><span>0,00%</span><span class="xlg"><i class="y"></i>Rencana<i class="b"></i>Realisasi</span><span>100,00%</span></div></div>'}
 function donut(p){const f=Math.max(0,Math.min(100,+p||0))/100,R=34,C=2*Math.PI*R;
- return '<div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#d9d9d9" stroke-width="22"/>'
- +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#0068ff" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div>'}
+ return '<div class="xdw"><span class="xdl">'+nf(f*100,1)+'%<small>RI</small></span><div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#d9d9d9" stroke-width="22"/>'
+ +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#0068ff" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div></div>'}
 function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2})/.exec(s||'');return m?(+m[1])*12+(+m[2]-1):0};
  const a=Math.min(...ms.map(m=>ym(m.t))),b=Math.max(...ms.map(m=>ym(m.t)));
  const sisaW=Math.max(0,Math.round((pd(I.selesai)-pd(w.tgl))/864e5));
@@ -3160,7 +3164,7 @@ function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2
  +'<div class="xsq">PROGRESS KEUANGAN - WEEK '+esc(w.minggu)+'</div><table class="xkt"><thead><tr><th>DIPA</th><th>RA (USD)</th><th>RI (USD)</th></tr></thead><tbody>'
  +yrs.map(y=>'<tr><td>'+y+'</td><td>'+usd((K[y]||{}).ra)+'</td><td>'+usd((K[y]||{}).ri)+'</td></tr>').join('')
  +'<tr class="tot"><td>TOTAL</td><td>'+usd(w.ra_total!=null?w.ra_total:I.nilai_usd)+'</td><td>'+usd(riT)+'</td></tr></tbody></table>'
- +'<div class="xbt">'+donut(bel.persen)+'<div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(bel.persen,3)+'%)</span></div></div></div>'
+ +'<div class="xbt">'+donut(riT/(+I.nilai_usd||1)*100)+'<div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(bel.persen,3)+'%)</span></div></div></div>'
  +'<div class="xsq">ISU STRATEGIS &amp; USULAN</div><table class="xit"><thead><tr><th>ISU</th><th>PERMASALAHAN</th><th>TINDAK LANJUT</th></tr></thead><tbody>'
  +isu.map(r=>'<tr><td>'+esc(r.isu||'')+'</td><td>'+esc(r.permasalahan||'')+'</td><td>'+esc(r.tindak_lanjut||'')+'</td></tr>').join('')+'</tbody></table></div>'
  +'</div></div>'}
@@ -3222,7 +3226,7 @@ async function pptx(st,FF){const x0=X();await x0.jsLoad('jszip.min.js','JSZip');
  x0.prDomSlide(sl,s,FF);
  const c2=s.querySelector('.xc2');if(c2){const r=c2.getBoundingClientRect();[r.left-8,r.right+8].forEach(xx=>sl.addShape(x.ShapeType.line,{x:(xx-B.left)/96,y:(r.top+4-B.top)/96,w:0,h:(r.height-10)/96,line:{color:'16365E',width:1.5,dashType:'dash'}}))}
  const w=st.w;
- const d=s.querySelector('[data-xskip=donut]');if(d){const p=pos(d),v=Math.max(0,Math.min(100,+(w.belum||{}).persen||0))/100;sl.addChart(x.ChartType.doughnut,[{name:'%',labels:['Ri','Sisa'],values:[v,1-v]}],{x:p.x,y:p.y,w:p.w,h:p.h,holeSize:45,chartColors:['0068FF','D9D9D9'],showLegend:false,showValue:false,showPercent:false,showLabel:false,dataBorder:{pt:0.5,color:'FFFFFF'}})}
+ const d=s.querySelector('[data-xskip=donut]');if(d){const p=pos(d),K=w.keu||{},ri=Object.keys(K).reduce((t,y)=>t+(+(K[y]||{}).ri||0),0),v=Math.max(0,Math.min(1,ri/(+st.D.info.nilai_usd||1)));sl.addChart(x.ChartType.doughnut,[{name:'%',labels:['Ri','Sisa'],values:[v,1-v]}],{x:p.x,y:p.y,w:p.w,h:p.h,holeSize:58,layout:{x:0.02,y:0.02,w:0.96,h:0.96},chartColors:['0068FF','D9D9D9'],showLegend:false,showValue:false,showPercent:false,showLabel:false,dataBorder:{pt:0.5,color:'FFFFFF'}})}
  return x.write({outputType:'arraybuffer'})}
 async function exp(fmt,btn){if(btn.dataset.busy)return;btn.dataset.busy='1';const lbl=btn.innerHTML,msg=t=>{if(t===lbl){btn.innerHTML=lbl;btn.classList.remove('xbz')}else{btn.innerHTML='<span class="xbs">'+t+'</span>';btn.classList.add('xbz')}},x0=X();let st=null;
  try{msg('…');st=await stage();const nm=fname(st.w);
