@@ -2970,14 +2970,15 @@ else mount();
 .xsqr{background:#16365e;color:#fff;font-weight:700;font-size:14px;text-align:center;height:23px;line-height:23px;border-radius:12px}
 .xg{background-color:transparent;background-image:linear-gradient(90deg,#16365e 0%,#16365e 55%,#a9c6f5 100%);color:#fff;font-weight:700;font-size:14px;text-align:center;height:22px;line-height:22px;border-radius:11px}
 /* kolom 1 */
-.xmap{width:283px;height:176px;object-fit:cover;margin-left:2px}
-.xloc{font-weight:700;font-size:13px;text-align:center;margin:9px 0 8px!important}
-.xih{display:grid;grid-template-columns:34px 1fr;gap:7px;align-items:center}
-.xih img{width:34px;height:33px}
-.xol{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;margin:12px 0 14px 8px;min-height:128px}
-.xol ol{list-style:none;margin:0;padding:0}
-.xol li{display:grid;grid-template-columns:14px 1fr;font-size:11.4px;line-height:14.5px;margin-bottom:8px;letter-spacing:-.005em}
-.xol li .xn{text-align:left}
+.xmap{width:288px;height:179px;object-fit:cover;border:1px solid #16365e;border-top:0}
+.xloc{font-weight:700;font-size:12.5px;text-align:center;margin:6px 0 9px!important;color:#16365e}
+.xih{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:center}
+.xih img{width:32px;height:31px}
+.xol{list-style:none;margin:7px 0 10px;padding:0}
+.xol li{display:grid;grid-template-columns:20px 1fr;gap:7px;align-items:center;min-height:21px;padding:2px 4px 2px 6px;border-bottom:1px solid #dde3ec}
+.xol li:nth-child(odd){background:#f3f6fa}
+.xol .xn{width:18px;height:18px;border-radius:50%;background:#16365e;color:#fff;font-size:10px;font-weight:700;line-height:18px;text-align:center}
+.xol .xlt{font-size:10.6px;font-weight:700;line-height:13px;color:#1f2937;letter-spacing:-.005em}
 .xgw{margin-top:2px}
 /* kolom 2 */
 .xinf{display:grid;grid-template-columns:296px 1fr;grid-template-rows:112px 98px 100px;column-gap:29px;row-gap:4px}
@@ -3054,7 +3055,7 @@ else mount();
 .xwrap.flow .xhd .xlpu{width:150px}.xwrap.flow .xhd .xljo{width:90px}
 .xwrap.flow .xbd{grid-template-columns:1fr;height:auto;row-gap:14px}
 .xwrap.flow .xc2::before,.xwrap.flow .xc2::after{display:none}
-.xwrap.flow .xmap{width:100%;height:auto;aspect-ratio:283/176;margin:0}
+.xwrap.flow .xmap{width:100%;height:auto;aspect-ratio:288/179;margin:0}
 .xwrap.flow .xinf{grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}
 .xwrap.flow .xtx{margin:8px 0 0 4px!important}
 .xwrap.flow .xmr .n{width:30%}.xwrap.flow .xmr .y{left:25%;width:35%}.xwrap.flow .xmr .y span{left:14%}
@@ -3141,8 +3142,7 @@ const wkeys=D=>Object.keys(D.weeks).sort();
 function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];return D.weeks[SEL]}
 
 /* ---------- slide ---------- */
-function ol(arr){const L=arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'.</span><span>'+esc(String(t).toUpperCase())+'</span></li>');const h=Math.max(1,Math.round(L.length*0.375));
- return '<div class="xol"><ol>'+L.slice(0,h).join('')+'</ol><ol>'+L.slice(h).join('')+'</ol></div>'}
+function ol(arr){return '<ol class="xol">'+arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'</span><span class="xlt">'+esc(String(t).toUpperCase())+'</span></li>').join('')+'</ol>'}
 /* progress ditagihkan (%) diisi per minggu; belum ditagihkan = realisasi fisik − ditagihkan, nilainya = % × nilai kontrak */
 function tag(w,I){const x=+w.realisasi||0,t=w.ditagihkan!=null?+w.ditagihkan:0,bp=Math.max(0,x-t);return{x,t,bp,bn:bp/100*(+(I||D0.info).nilai_usd||0)}}
 function fisik(w){const r=+w.rencana||0,{x,t}=tag(w),bw=v=>Math.max(0.4,Math.min(100,v))+'%';
@@ -3164,7 +3164,7 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  // kolom 1
  +'<div class="xc1"><div class="xsq">LOKASI PROYEK</div><img class="xmap" src="xs/map.jpg" alt="Peta lokasi jalur pipa CWIS-05 (Esri World Imagery)"><p class="xloc">'+esc(I.lokasi)+'</p>'
  +'<div class="xih"><img src="xs/ic_list.png" alt=""><div class="xg">LINGKUP PEKERJAAN</div></div>'+ol(D.lingkup)
- +'<div class="xg xgw">SISA PEKERJAAN</div>'+ol(w.sisa||D.lingkup)+'</div>'
+ +'<div class="xih"><img src="xs/ic_list.png" alt=""><div class="xg">SISA PEKERJAAN</div></div>'+ol(w.sisa||D.lingkup)+'</div>'
  // kolom 2
  +'<div class="xc2"><div class="xinf">'
  +'<div class="xi"><img src="xs/ic_pj.png" alt=""><div><div class="xg">PENGGUNA JASA</div><p class="xtx">'+esc(I.pengguna)+'</p></div></div>'
