@@ -3014,17 +3014,18 @@ else mount();
 .xft{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
 .xft img{width:100%;height:116px;object-fit:cover}
 /* kolom 4 */
-.xchf{position:relative;height:92px;padding:5px 10px 0 4px}
-.xbr{display:flex;align-items:center;gap:4px;height:20px;margin-bottom:5px;border-left:1px solid #bfbfbf}
-.xbr i{display:block;height:13px}
-.xbr b{font-size:11px;font-weight:700}
-.xchf .y,.xlg .y{background:#ffc000}.xchf .b,.xlg .b{background:#0068ff}
-.xax{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#404040;margin-top:2px}
-.xlg{display:flex;align-items:center;gap:4px;font-style:italic}
-.xlg i{display:inline-block;width:6px;height:6px}
-.xlg i.b,.xlg i.g{margin-left:9px}
-.xchf .g,.xlg .g{background:#16a34a}
-.xkw{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center;margin-bottom:30px}
+.xc4{display:flex;flex-direction:column}
+.xchf{padding:9px 2px 0}
+.xbr{display:grid;grid-template-columns:64px minmax(0,1fr) 50px;gap:8px;align-items:center;height:21px}
+.xbr span{font-size:11px;font-weight:700;color:#374151}
+.xtr{height:12px;border-radius:6px;background:#e3e8f0;overflow:hidden}
+.xtr i{display:block;height:12px;border-radius:6px}
+.xbr b{font-size:11.5px;font-weight:800;text-align:right;color:#111}
+.xchf .y{background:#ffc000}.xchf .b{background:#0068ff}.xchf .g{background:#16a34a}
+.xax{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:#555;margin:4px 0 0;padding-top:4px;border-top:1px solid #e3e8f0}
+.xax b{font-weight:800}.xax .pos{color:#15803d}.xax .neg{color:#dc2626}
+.xsq{margin-top:12px}.xc4>.xsq:first-child,.xc1>.xsq:first-child{margin-top:0}
+.xkw{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center;margin-top:0}
 .xkd{display:flex;flex-direction:column;align-items:center;gap:4px}
 .xkdc{font-size:9px;line-height:10.5px;text-align:center;color:#404040;font-weight:700}
 .xkt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.6px}
@@ -3034,16 +3035,17 @@ else mount();
 .xkt tbody tr td{background:#d9d9d9}
 .xkt tbody tr:nth-child(even) td{background:#ececec}
 .xkt tr.tot td{background:#0068ff;color:#fff;font-weight:700}
-.xbt{height:86px;margin-bottom:30px}
+.xbt{height:auto;margin-top:12px}
 .xdn svg{display:block;width:74px;height:74px}
-.xbtb{background:#e8e8e8;border-radius:12px;height:86px;overflow:hidden}
+.xbtb{background:#eef2f8;border-radius:11px;overflow:hidden}
 .xg.xgc{background-image:none;background-color:#16365e;height:23px;line-height:23px;border-radius:12px;font-size:14px}
-.xbtv{text-align:center;padding-top:9px}
-.xbtv b{display:block;font-size:20px;font-weight:700;line-height:24px}
-.xbtv span{display:block;font-size:14px;line-height:20px;letter-spacing:.03em}
-.xit{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}
-.xit th{text-align:center;background:#f2f2f2;font-size:12px;font-weight:700;height:26px;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f}
-.xit td{height:33px;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f;padding:2px 4px;vertical-align:top;line-height:12px}
+.xbtv{display:flex;justify-content:center;align-items:baseline;gap:10px;padding:10px 8px 11px}
+.xbtv b{font-size:22px;font-weight:800;line-height:26px}
+.xbtv span{font-size:14px;line-height:20px;color:#374151;font-weight:700}
+.xiw{flex:1;display:flex}
+.xit{width:100%;height:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}
+.xit th{text-align:center;background:#dfe5ee;color:#16365e;font-size:12px;font-weight:700;height:26px;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f}
+.xit td{height:auto;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f;padding:2px 4px;vertical-align:top;line-height:12px}
 .xit th:first-child,.xit td:first-child{border-left:0;width:28%}
 .xit th:nth-child(2),.xit td:nth-child(2){width:36%}
 /* tampilan sempit: slide disusun bertumpuk */
@@ -3062,7 +3064,7 @@ else mount();
 .xwrap.flow .xmr .n{font-size:7px;line-height:8px;padding:0 3px}
 .xwrap.flow .xft{grid-template-columns:1fr 1fr}
 .xwrap.flow .xft img{height:110px}
-.xwrap.flow .xkw,.xwrap.flow .xbt{margin-bottom:14px}
+.xwrap.flow .xit td{height:34px}
 /* present & capture */
 #xs_pres{position:fixed;inset:0;z-index:9999;background:#0b1530;overflow:hidden}
 #xs_pres .xsl{position:absolute;left:50%;top:50%;transform-origin:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
@@ -3142,9 +3144,8 @@ function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];re
 function ol(arr){return '<ol class="xol">'+arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'</span><span class="xlt">'+esc(String(t).toUpperCase())+'</span></li>').join('')+'</ol>'}
 /* progress ditagihkan (%) diisi per minggu; belum ditagihkan = realisasi fisik − ditagihkan, nilainya = % × nilai kontrak */
 function tag(w,I){const x=+w.realisasi||0,t=w.ditagihkan!=null?+w.ditagihkan:0,bp=Math.max(0,x-t);return{x,t,bp,bn:bp/100*(+(I||D0.info).nilai_usd||0)}}
-function fisik(w){const r=+w.rencana||0,{x,t}=tag(w),bw=v=>Math.max(0.4,Math.min(100,v))+'%';
- return '<div class="xchf"><div class="xbr"><i class="y" style="width:'+bw(r)+'"></i><b>'+nf(r,2)+'%</b></div><div class="xbr"><i class="b" style="width:'+bw(x)+'"></i><b>'+nf(x,2)+'%</b></div><div class="xbr"><i class="g" style="width:'+bw(t)+'"></i><b>'+nf(t,2)+'%</b></div>'
- +'<div class="xax"><span>0,00%</span><span class="xlg"><i class="y"></i>Rencana<i class="b"></i>Realisasi<i class="g"></i>Ditagihkan</span><span>100,00%</span></div></div>'}
+function fisik(w){const r=+w.rencana||0,{x,t}=tag(w),bw=v=>Math.max(1.2,Math.min(100,v))+'%',row=(l,c,v)=>'<div class="xbr"><span>'+l+'</span><div class="xtr"><i class="'+c+'" style="width:'+bw(v)+'"></i></div><b>'+nf(v,3)+'%</b></div>',dv=x-r;
+ return '<div class="xchf">'+row('Rencana','y',r)+row('Realisasi','b',x)+row('Ditagihkan','g',t)+'<div class="xax"><span>Skala 0–100% nilai kontrak</span><span>Deviasi <b class="'+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</b></span></div></div>'}
 function donut(p){const f=Math.max(0,Math.min(100,+p||0))/100,R=34,C=2*Math.PI*R;
  return '<div class="xdw"><span class="xdl">'+nf(f*100,1)+'%<small>RI</small></span><div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#d9d9d9" stroke-width="22"/>'
  +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#0068ff" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div></div>'}
@@ -3180,8 +3181,8 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  +yrs.map(y=>'<tr><td>'+y+'</td><td>'+usd((K[y]||{}).ra)+'</td><td>'+usd((K[y]||{}).ri)+'</td></tr>').join('')
  +'<tr class="tot"><td>TOTAL</td><td>'+usd(w.ra_total!=null?w.ra_total:I.nilai_usd)+'</td><td>'+usd(riT)+'</td></tr></tbody></table><div class="xkd">'+donut(riT/(+I.nilai_usd||1)*100)+'<span class="xkdc">RI terhadap<br>nilai kontrak</span></div></div>'
  +'<div class="xbt"><div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(TG.bp,3)+'%)</span></div></div></div>'
- +'<div class="xsq">ISU STRATEGIS &amp; USULAN</div><table class="xit"><thead><tr><th>ISU</th><th>PERMASALAHAN</th><th>TINDAK LANJUT</th></tr></thead><tbody>'
- +isu.map(r=>'<tr><td>'+esc(r.isu||'')+'</td><td>'+esc(r.permasalahan||'')+'</td><td>'+esc(r.tindak_lanjut||'')+'</td></tr>').join('')+'</tbody></table></div>'
+ +'<div class="xsq">ISU STRATEGIS &amp; USULAN</div><div class="xiw"><table class="xit"><thead><tr><th>ISU</th><th>PERMASALAHAN</th><th>TINDAK LANJUT</th></tr></thead><tbody>'
+ +isu.map(r=>'<tr><td>'+esc(r.isu||'')+'</td><td>'+esc(r.permasalahan||'')+'</td><td>'+esc(r.tindak_lanjut||'')+'</td></tr>').join('')+'</tbody></table></div></div>'
  +'</div></div>'}
 
 /* ---------- halaman ---------- */
