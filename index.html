@@ -3136,6 +3136,17 @@ else mount();
 .xit td{border-bottom:1px solid #cbd5e1;border-left:1px solid #cbd5e1}
 .xc2::before,.xc2::after{border-left:1.5px dashed #94a3b8}
 
+/* ikon (Tabler Icons, MIT) */
+.xicw{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:center}
+.xicw img{width:22px;height:22px}
+.xcb{grid-template-columns:38px 1fr}
+.xcs{gap:14px}
+.xih{grid-template-columns:24px 1fr;gap:6px}
+.xicn{width:24px;height:24px;border-radius:6px;background:#17325c;display:flex;align-items:center;justify-content:center}
+.xicn img{width:15px;height:15px}
+.xloc{display:flex;align-items:center;justify-content:center;gap:5px}
+.xloc img{width:14px;height:14px}
+
 </style>
 <script>
 /* Tab Exsum (Executive Summary progress lapangan) — dashboard SCM CWIS-05.
@@ -3209,17 +3220,17 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  +'<div class="xhd"><img src="xs/logo_pu.png" alt="Kementerian PU" class="xlpu"><div class="xht0"><h2>'+esc(I.judul)+'</h2><p class="xsub">Executive Summary · Week '+esc(w.minggu)+' · '+fdL(w.tgl)+'</p></div><img src="xs/logo_jo.png" alt="KMU – Abipraya" class="xljo"></div>'
  +'<div class="xbd">'
  // kolom 1
- +'<div class="xc1"><div class="xsq">LOKASI PROYEK</div><img class="xmap" src="xs/map.jpg" alt="Peta lokasi jalur pipa CWIS-05 (Esri World Imagery)"><p class="xloc">'+esc(I.lokasi)+'</p>'
- +'<div class="xih"><img src="xs/ic_list.png" alt=""><div class="xg">LINGKUP PEKERJAAN</div></div>'+ol(D.lingkup)
- +'<div class="xih"><img src="xs/ic_list.png" alt=""><div class="xg">SISA PEKERJAAN</div></div>'+ol(w.sisa||D.lingkup)+'</div>'
+ +'<div class="xc1"><div class="xsq">LOKASI PROYEK</div><img class="xmap" src="xs/map.jpg" alt="Peta lokasi jalur pipa CWIS-05 (Esri World Imagery)"><p class="xloc"><img src="xs/ic_pin.png" alt="">'+esc(I.lokasi)+'</p>'
+ +'<div class="xih"><span class="xicn"><img src="xs/ic_list_w.png" alt=""></span><div class="xg">LINGKUP PEKERJAAN</div></div>'+ol(D.lingkup)
+ +'<div class="xih"><span class="xicn"><img src="xs/ic_sisa_w.png" alt=""></span><div class="xg">SISA PEKERJAAN</div></div>'+ol(w.sisa||D.lingkup)+'</div>'
  // kolom 2
  +'<div class="xc2"><div class="xinf">'
- +'<div class="xcd"><div class="xg">PENGGUNA JASA</div><div class="xcb"><img src="xs/ic_pj.png" alt=""><p class="xtx">'+esc(I.pengguna)+'</p></div></div>'
- +'<div class="xcd"><div class="xg">PENYEDIA JASA KSO</div><div class="xcb"><img src="xs/ic_kso.png" alt=""><div><div class="xlogo"><img src="xs/logo_kmu.png" alt="KMU"><img src="xs/logo_abi.png" alt="Abipraya"></div><b class="xkn">'+esc(I.kso)+'</b><em class="xkp">'+esc(I.porsi)+'</em></div></div></div>'
- +'<div class="xcd"><div class="xg">PENGAWAS</div><div class="xcb"><img src="xs/ic_pw.png" alt=""><p class="xtx">'+esc(I.pengawas)+'</p></div></div>'
- +'<div class="xcd"><div class="xg">MASA PELAKSANAAN</div><div class="xcb"><img src="xs/ic_cal.png" alt=""><div><b class="xmd">'+fdS(I.mulai)+' s/d '+fdS(I.selesai)+'</b><span class="xmd2">'+Math.round((pd(I.selesai)-pd(I.mulai))/864e5)+' hari kalender</span></div></div></div>'
- +'<div class="xcd"><div class="xg">NILAI KONTRAK</div><div class="xcb"><img src="xs/ic_nk.png" alt=""><div><p class="xnk"><b>$'+nf(I.nilai_usd)+' USD</b> <small>('+esc(I.sumber_dana)+')</small></p><p class="xnk2">Rp'+nf(I.nilai_idr)+',- <small>(kurs '+nf(I.kurs,2)+')</small></p></div></div></div>'
- +'<div class="xcd"><div class="xg">SISA WAKTU PELAKSANAAN</div><div class="xcb xcs"><b>'+sisaW+'</b><span>Hari<br>Kalender</span></div></div>'
+ +'<div class="xcd"><div class="xg">PENGGUNA JASA</div><div class="xcb"><span class="xicw"><img src="xs/ic_pj.png" alt=""></span><p class="xtx">'+esc(I.pengguna)+'</p></div></div>'
+ +'<div class="xcd"><div class="xg">PENYEDIA JASA KSO</div><div class="xcb"><span class="xicw"><img src="xs/ic_kso.png" alt=""></span><div><div class="xlogo"><img src="xs/logo_kmu.png" alt="KMU"><img src="xs/logo_abi.png" alt="Abipraya"></div><b class="xkn">'+esc(I.kso)+'</b><em class="xkp">'+esc(I.porsi)+'</em></div></div></div>'
+ +'<div class="xcd"><div class="xg">PENGAWAS</div><div class="xcb"><span class="xicw"><img src="xs/ic_pw.png" alt=""></span><p class="xtx">'+esc(I.pengawas)+'</p></div></div>'
+ +'<div class="xcd"><div class="xg">MASA PELAKSANAAN</div><div class="xcb"><span class="xicw"><img src="xs/ic_cal.png" alt=""></span><div><b class="xmd">'+fdS(I.mulai)+' s/d '+fdS(I.selesai)+'</b><span class="xmd2">'+Math.round((pd(I.selesai)-pd(I.mulai))/864e5)+' hari kalender</span></div></div></div>'
+ +'<div class="xcd"><div class="xg">NILAI KONTRAK</div><div class="xcb"><span class="xicw"><img src="xs/ic_nk.png" alt=""></span><div><p class="xnk"><b>$'+nf(I.nilai_usd)+' USD</b> <small>('+esc(I.sumber_dana)+')</small></p><p class="xnk2">Rp'+nf(I.nilai_idr)+',- <small>(kurs '+nf(I.kurs,2)+')</small></p></div></div></div>'
+ +'<div class="xcd"><div class="xg">SISA WAKTU PELAKSANAAN</div><div class="xcb xcs"><span class="xicw"><img src="xs/ic_time.png" alt=""></span><b>'+sisaW+'</b><span>Hari<br>Kalender</span></div></div>'
  +'</div><div class="xg xgw xmsh">MILESTONE PEKERJAAN UTAMA</div><div class="xmsl">'
  +'<div class="xmax">'+yrs0.map(y=>'<span style="left:'+(X0+xp(y+'-01-01')*XW).toFixed(2)+'%">'+y+'</span>').join('')+'</div>'
  +ms.map(m=>{const l=X0+xp(m.s)*XW,r=X0+xp(m.t)*XW,wd=Math.max(1.2,r-l),sm=wd<24;return '<div class="xmr">'+yrs0.map(y=>'<u style="left:'+(X0+xp(y+'-01-01')*XW).toFixed(2)+'%"></u>').join('')+'<i class="o'+(sm?' sm':'')+'" style="left:'+l.toFixed(2)+'%;width:'+wd.toFixed(2)+'%"><span>'+mS(m.s)+' – '+mS(m.t)+'</span></i><i class="y"><span>'+nf(m.v)+' ('+nf(m.v/(+I.nilai_idr||1)*100,1)+'%)</span></i><i class="n"><span>'+esc(m.n.toUpperCase())+'</span></i></div>'}).join('')
