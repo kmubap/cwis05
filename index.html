@@ -3180,38 +3180,6 @@ else mount();
 
 .xht tbody tr[data-xwk]{cursor:pointer}.xht tbody tr[data-xwk]:hover td{background:var(--sb)}.xht tbody tr[data-xwk]:focus-visible{outline:2px solid var(--pr);outline-offset:-2px}
 .xht tr.on td{font-weight:700}
-/* ===== highlight & kontras ===== */
-.xhd{border-bottom:3px solid #17325c;position:relative}
-.xsq,.xg{position:relative}
-.xsq::before,.xg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#f2a900;border-radius:6px 0 0 6px}
-.xcd .xg::before{border-radius:7px 0 0 0}
-/* kartu sisa waktu & belum ditagihkan sebagai sorotan */
-.xcd:last-child{background:#17325c;border-color:#17325c}
-.xcd:last-child .xg{background:#0f2442}
-.xcd:last-child .xcs b{color:#fff}
-.xcd:last-child .xcs span{color:#f2a900;font-weight:700}
-.xcd:last-child .xicw{background:#f2a900;border-color:#f2a900}
-.xbtb{background:#17325c;border-color:#17325c}
-.xbtb .xg{background:#0f2442}
-.xbtv b{color:#fff}.xbtv span{color:#f2a900}
-.xbti{color:#dbe4f0}.xbti small{color:#9fb3cf}
-/* nilai kontrak menonjol */
-.xnk b{color:#17325c}
-.xcd:nth-child(5) .xicw,.xcd:nth-child(1) .xicw,.xcd:nth-child(2) .xicw,.xcd:nth-child(3) .xicw,.xcd:nth-child(4) .xicw{border-color:#f2a900}
-/* milestone: nilai pill aksen emas muda, bar biru */
-.xmr .y{background:#fde9b3;color:#17325c}
-.xmax span{color:#c27c00}
-/* daftar lingkup: nomor emas */
-.xol .xn{background:#f2a900;color:#17325c}
-/* tabel keuangan */
-.xkt tr.tot td{background:#17325c;color:#fff}
-.xkt tr.tot td:last-child{background:#f2a900;color:#17325c}
-.xkt th{background:#1d6fd6}
-/* sumber daya & isu */
-.xsd tr.xsg td{background:#1d6fd6}
-.xsd tr.xsg td:last-child{color:#fff}
-.xit th,.xsd th{background:#fdf3d7;color:#17325c;border-bottom:2px solid #f2a900}
-.xicn{background:#f2a900}
 
 </style>
 <script>
@@ -3400,7 +3368,6 @@ function grad(sl,e,B,o){const r=e.getBoundingClientRect(),cs=getComputedStyle(e)
 async function pptx(st,FF){const x0=X();await x0.jsLoad('jszip.min.js','JSZip');const P=await x0.jsLoad('pptxgen.min.js','PptxGenJS');const x=new P();x.defineLayout({name:'W1610',width:1280/96,height:800/96});x.layout='W1610';x.title=fname(st.w);x.company='KMU-Abipraya JO';
  const sl=x.addSlide();sl.background={color:'FFFFFF'};const s=st.s,B=s.getBoundingClientRect(),pos=e=>{const r=e.getBoundingClientRect();return{x:(r.left-B.left)/96,y:(r.top-B.top)/96,w:r.width/96,h:r.height/96}};
  x0.prDomSlide(sl,s,FF);
- s.querySelectorAll('.xsq,.xg').forEach(e=>{const p=pos(e);sl.addShape(x.ShapeType.rect,{x:p.x,y:p.y,w:5/96,h:p.h,fill:{color:'F2A900'},line:{type:'none'}})});
  s.querySelectorAll('.xg').forEach(e=>{if(getComputedStyle(e).backgroundImage==='none')return;grad(sl,e,B);const p=pos(e),cs=getComputedStyle(e);sl.addText(e.textContent.trim(),{x:p.x,y:p.y,w:p.w,h:p.h,align:'center',valign:'middle',margin:0,fontFace:FF,fontSize:parseFloat(cs.fontSize)*0.75,bold:true,color:'FFFFFF'})});
  const c2=s.querySelector('.xc2');if(c2){const r=c2.getBoundingClientRect();[r.left-8,r.right+8].forEach(xx=>sl.addShape(x.ShapeType.line,{x:(xx-B.left)/96,y:(r.top+4-B.top)/96,w:0,h:(r.height-10)/96,line:{color:'94A3B8',width:1.1,dashType:'dash'}}))}
  const w=st.w;
