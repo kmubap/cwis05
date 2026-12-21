@@ -3165,6 +3165,16 @@ else mount();
 
 .xbti{flex-basis:100%;text-align:center;font-style:normal;font-size:13px;font-weight:700;color:#374151}.xbti small{font-size:9.5px;font-weight:400;font-style:italic;color:#64748b}
 
+/* monitoring sumber daya */
+.xsd{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.6px;margin-top:7px}
+.xsd th{background:#e4e9f1;color:#17325c;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;height:20px;border-bottom:1px solid #94a3b8;text-align:center}
+.xsd th:first-child{text-align:left;padding-left:6px}
+.xsd td{height:20px;padding:0 6px;border-bottom:1px solid #e2e8f0;color:#1f2937;text-align:center}
+.xsd td:first-child{text-align:left;font-weight:700}
+.xsd th:nth-child(2),.xsd td:nth-child(2){width:34px}
+.xsd th:nth-child(3),.xsd td:nth-child(3),.xsd th:nth-child(4),.xsd td:nth-child(4){width:58px}
+.xsd tr.xsg td{background:#17325c;color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;height:17px}
+
 </style>
 <script>
 /* Tab Exsum (Executive Summary progress lapangan) — dashboard SCM CWIS-05.
@@ -3218,6 +3228,11 @@ function data(){const d=DB||{},o={info:Object.assign({},D0.info,d.info||{}),ling
 const wkeys=D=>Object.keys(D.weeks).sort();
 function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];return D.weeks[SEL]}
 
+/* monitoring sumber daya per minggu: w.sd = {sdm:[{n,sat,rencana,aktual}], alat:[...], material:[...]} */
+const SD0={sdm:[{n:'Staf proyek',sat:'org'},{n:'Mandor & pekerja',sat:'org'}],alat:[{n:'Alat berat',sat:'unit'},{n:'Kendaraan & alat bantu',sat:'unit'}],material:[{n:'Pipa',sat:'m'},{n:'Precast manhole',sat:'bh'}]};
+function sdTable(w){const S=w.sd||{},G=[['sdm','Sumber Daya Manusia'],['alat','Peralatan'],['material','Material Utama']],v=x=>x==null||x===''?'–':esc(typeof x==='number'?nf(x):x);
+ return '<table class="xsd"><thead><tr><th>Uraian</th><th>Sat.</th><th>Rencana</th><th>Aktual</th></tr></thead><tbody>'+G.map(([k,l])=>{const R=((S[k]&&S[k].length)?S[k]:SD0[k]).slice(0,3);
+  return '<tr class="xsg"><td colspan="4">'+l+'</td></tr>'+R.map(r=>'<tr><td>'+esc(r.n)+'</td><td>'+esc(r.sat||'')+'</td><td>'+v(r.rencana)+'</td><td>'+v(r.aktual)+'</td></tr>').join('')}).join('')+'</tbody></table>'}
 /* ---------- slide ---------- */
 function ol(arr){return '<ol class="xol">'+arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'</span><span class="xlt">'+esc(String(t).toUpperCase())+'</span></li>').join('')+'</ol>'}
 /* progress ditagihkan (%) diisi per minggu; belum ditagihkan = realisasi fisik − ditagihkan, nilainya = % × nilai kontrak */
@@ -3240,7 +3255,7 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  // kolom 1
  +'<div class="xc1"><div class="xsq">LOKASI PROYEK</div><img class="xmap" src="xs/map.jpg" alt="Peta lokasi jalur pipa CWIS-05 (Esri World Imagery)"><p class="xloc"><img src="xs/ic_pin.png" alt="">'+esc(I.lokasi)+'</p>'
  +'<div class="xih"><span class="xicn"><img src="xs/ic_list_w.png" alt=""></span><div class="xg">LINGKUP PEKERJAAN</div></div>'+ol(D.lingkup)
- +'<div class="xih"><span class="xicn"><img src="xs/ic_sisa_w.png" alt=""></span><div class="xg">SISA PEKERJAAN</div></div>'+ol(w.sisa||D.lingkup)+'</div>'
+ +'<div class="xih"><span class="xicn"><img src="xs/ic_sd_w.png" alt=""></span><div class="xg">MONITORING SUMBER DAYA</div></div>'+sdTable(w)+'</div>'
  // kolom 2
  +'<div class="xc2"><div class="xinf">'
  +'<div class="xcd"><div class="xg">PENGGUNA JASA</div><div class="xcb"><span class="xicw"><img src="xs/ic_pj.png" alt=""></span><p class="xtx">'+esc(I.pengguna)+'</p></div></div>'
