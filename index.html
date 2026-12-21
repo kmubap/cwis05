@@ -75,6 +75,12 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
 ::-webkit-scrollbar-thumb:hover{background:var(--sbh);border:2px solid transparent;background-clip:padding-box}
 @supports (-moz-appearance:none){*{scrollbar-width:thin;scrollbar-color:var(--sbt) transparent}}
 #due .r .rh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}#due .r .rh b{min-width:0}#due li{position:relative}#due .r .rh{padding-right:110px}#due .r .rh small.cb{position:absolute;top:13px;right:13px;margin:0;text-align:right;color:var(--mut,#8a94a6);font-size:11.5px;line-height:19.5px;white-space:nowrap}
+
+.kdov{position:fixed;inset:0;z-index:10001;background:rgba(2,6,23,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.kdp{width:min(360px,100%);background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;box-shadow:var(--sh)}
+.kdp b{font-size:15px;color:var(--hd)}.kdp p{margin:6px 0 10px;font-size:13px;color:var(--mu)}
+.kdp input{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--bd2);background:var(--sb);color:var(--hd);padding:0 12px;font-size:16px;font-family:inherit}
+.kdm{display:block;min-height:18px;color:var(--bad);font-size:13px;margin-top:6px}.kdb{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
 </style>
 </head>
 <body class="tf">
@@ -502,7 +508,7 @@ function sheet(id,keep){
  h+=revLog(r);
  {const D=docs(r);h+='<p class="dsec">Berkas</p><div>'+(D.length?D.map((x,i)=>'<a class="dl" href="'+esc(x.url)+'" target="_blank" rel="noopener" title="'+esc(x.nama||'PDF')+'" data-stop>'+IC.eye+'Tagihan'+(D.length>1?' '+(i+1):'')+'</a>').join('')+dlBtns(r):'<span class="msg">Belum ada PDF.</span>')+'</div>';}
  h+='<p class="dsec">Pembayaran & bukti bayar</p>'+payHtml(r);
- if(db)h+='<p class="dsec">Dokumen diterima lengkap</p><div class="ed"><label>Tanggal diterima<input id="eDt" type="date" value="'+esc(r.tgl_diterima_lengkap||'')+'"></label>'+(r.tgl_diterima_lengkap?'<label>Kode konfirmasi<input id="eKd" type="password" autocomplete="off" placeholder="wajib untuk mengubah"></label>':'')+'<button class="btn pri" id="dSave">Simpan tanggal</button><span class="msg" id="dMsg"></span></div><p class="msg" style="margin-top:6px">Jatuh tempo dihitung otomatis: tanggal diterima + '+jtHari(r)+' hari ('+(tempo(r)?esc(r.top||'tempo'):'reguler tanpa tempo: 1 hari setelah dokumen diterima')+').'+(r.tgl_diterima_lengkap?' Tanggal sudah tersimpan; mengubahnya memerlukan kode konfirmasi.':'')+'</p>';
+ if(db)h+='<p class="dsec">Dokumen diterima lengkap</p><div class="ed"><label>Tanggal diterima<input id="eDt" type="date" value="'+esc(r.tgl_diterima_lengkap||'')+'"></label>'+'<button class="btn pri" id="dSave">Simpan tanggal</button><span class="msg" id="dMsg"></span></div><p class="msg" style="margin-top:6px">Jatuh tempo dihitung otomatis: tanggal diterima + '+jtHari(r)+' hari ('+(tempo(r)?esc(r.top||'tempo'):'reguler tanpa tempo: 1 hari setelah dokumen diterima')+').'+' Menyimpan tanggal memerlukan kode konfirmasi.'+'</p>';
  if(db&&!isPaid(r))h+='<p class="dsec">Ubah status proses</p><div class="ed"><label>Status<select id="eSt">'+STATUS.filter(s=>s!=='Dibayar').map(s=>'<option'+(s===(r.status||'Diterima')?' selected':'')+'>'+s+'</option>').join('')+'</select></label><label style="flex:1 1 220px">Catatan<input id="eCt" type="text" value="'+esc(r.catatan||'')+'"></label><button class="btn pri" id="eSave">Simpan</button><span class="msg" id="eMsg"></span></div><p class="msg" style="margin-top:6px">Status Dibayar hanya bisa diberikan lewat tombol bukti bayar di atas.</p>';
  $('sheet').innerHTML=h;
  if(!keep){$('ovl').classList.add('on');$('ovl').setAttribute('aria-hidden','false');$('shX').focus()}
@@ -530,7 +536,7 @@ async function pdfOpen(f){const lib=await loadPdf();return lib.getDocument({data
 async function pdfImg(doc,i){const p=await doc.getPage(i),v0=p.getViewport({scale:1}),sc=Math.min(1.6,1400/Math.max(v0.width,v0.height)),v=p.getViewport({scale:sc}),c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.75));c.width=c.height=0;p.cleanup();return b}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function sampleTry(prompt,imgs,msg){for(let k=0;;k++){try{if(typeof sample.json==='function')return await sample.json(prompt,{images:imgs,modelTier:'default'});const t=(await sample(prompt,{images:imgs,modelTier:'default'})).text;const m=/\{[\s\S]*\}/.exec(t||'');return m?JSON.parse(m[0]):null}catch(e){if(e&&e.code==='not_granted')throw e;if(k>=4)throw e;const d=(e&&e.code==='rate_limited'?15000:4000)*(k+1);if(msg)msg(Math.round(d/1000));await wait(d)}}}
-async function verifyRev(){
+async function verifyRev(){if(!(await askKode('Masukkan kode konfirmasi untuk mengunggah dokumen revisi.')))return;
  const r=rows.find(x=>x._id===openId);if(!r||rBusy)return;const O=openItems(r);if(!O.length)return;
  const FS=[...rFiles];if(!FS.length)return;
  rBusy=true;rReady();const now=new Date().toISOString(),prev=Array.isArray(r.revisi)?r.revisi:[];
@@ -573,7 +579,7 @@ async function pdfImgs(f){const lib=await loadPdf();const doc=await lib.getDocum
  for(let i=1;i<=Math.min(doc.numPages,3);i++){const p=await doc.getPage(i),v=p.getViewport({scale:2}),c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)))}return out}
 const digits=s=>String(s||'').replace(/\D/g,'');
 function pRes(html){const el=$('pRes');if(el)el.innerHTML=html}
-async function verifyPay(){
+async function verifyPay(){if(!(await askKode('Masukkan kode konfirmasi untuk mengunggah bukti bayar.')))return;
  const r=rows.find(x=>x._id===openId);if(!r||!pFiles.length||pBusy)return;pBusy=true;$('pGo').disabled=true;
  const want=Math.round(bayar(r)),FS=[...pFiles],n=FS.length;
  try{
@@ -671,14 +677,16 @@ function showKon(id){openId=null;view={t:'kon',k:id};const [name,k]=id.split('||
  h+='<p class="dsec">Daftar tagihan</p><ul class="kl">'+L.map(r=>'<li tabindex="0"'+(isPaid(r)?' class="lns"':'')+' data-open="'+esc(r._id)+'">'+(isPaid(r)?'<img class="lunas-s" src="'+LUNAS+'" alt="LUNAS">':'')+'<b>'+esc(r.no_bap||r.no_invoice||r._id)+'</b><small>'+esc(r.termin||'')+' · BAP '+fd(r.tgl_bap)+'</small>'+nums([['Nilai tagihan',esc(rp(nilai(r)))],['Dibayarkan',esc(rp(bayar(r)))],['Progress ditagih',pctTxt(pctKon(r)||null)||'–'],['Kumulatif s.d. ini',cumP(r)],['Dok. diterima',fd(r.tgl_diterima_lengkap)||'belum'],['Jatuh tempo',fd(r.tgl_jatuh_tempo)||'–'],['Status',esc(r.status||'Diterima')+(isPaid(r)&&r.tgl_bayar?' '+fd(r.tgl_bayar):'')]])+'</li>').join('')+'</ul>';
  $('sheet').innerHTML=h;openV()}
 const KH='f4a35bd02cb7851fc245b8e2cb8f011a1c666f0bfe2dc6a46f2064983eaea185';
+/* kode konfirmasi wajib untuk setiap perubahan data di halaman */
+function askKode(judul){return new Promise(res=>{const o=document.createElement('div');o.className='kdov';o.innerHTML='<div class="kdp" role="dialog" aria-label="Kode konfirmasi"><b>Kode konfirmasi</b><p>'+judul+'</p><input type="password" autocomplete="off" aria-label="Kode konfirmasi"><span class="kdm"></span><div class="kdb"><button type="button" class="btn" data-k="0">Batal</button><button type="button" class="btn pri" data-k="1">Lanjut</button></div></div>';document.body.appendChild(o);const i=o.querySelector('input'),m=o.querySelector('.kdm');i.focus();
+ const done=v=>{o.remove();res(v)},go=async()=>{let ok=false;try{ok=(await sha(i.value.trim()))===KH}catch(_){}if(ok)done(true);else{m.textContent='Kode konfirmasi salah.';i.value='';i.focus()}};
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){b.dataset.k==='1'?go():done(false)}else if(e.target===o)done(false)});i.addEventListener('keydown',e=>{if(e.key==='Enter')go();if(e.key==='Escape')done(false)})})}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function saveDt(){const m=$('dMsg'),id=openId,r=rows.find(x=>x._id===id);if(!r)return;const v=$('eDt').value||null,old=r.tgl_diterima_lengkap||null;
  if(v===old){m.textContent='Tidak ada perubahan.';return}
  const up={tgl_diterima_lengkap:v};
- if(old){const k=$('eKd');if(!k||!k.value){m.textContent='Masukkan kode konfirmasi untuk mengubah tanggal yang sudah tersimpan.';k&&k.focus();return}
-  let ok=false;try{ok=(await sha(k.value.trim()))===KH}catch(_){}
-  if(!ok){m.textContent='Kode konfirmasi salah. Tanggal tidak diubah.';k.value='';k.focus();return}
-  up.tgl_diterima_diubah=new Date().toISOString();up.tgl_diterima_sebelumnya=old}
+ if(!(await askKode('Masukkan kode konfirmasi untuk menyimpan tanggal diterima.'))){m.textContent='Dibatalkan. Tanggal tidak diubah.';return}
+ if(old){up.tgl_diterima_diubah=new Date().toISOString();up.tgl_diterima_sebelumnya=old}
  m.textContent='Menyimpan…';db.doc('tagihan/'+id).update(up).then(()=>{m.textContent='Tersimpan.'},()=>{m.textContent='Gagal menyimpan: hanya kontributor atau editor yang bisa mengubah.'})}
 function closeSheet(){openId=null;view=null;$('ovl').classList.remove('on');$('ovl').setAttribute('aria-hidden','true')}
 
@@ -708,8 +716,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#pGo')){verifyPay();return}
  if(e.target.closest('#rGo')){verifyRev();return}
  if(e.target.id==='dSave'){saveDt();return}
- if(e.target.id==='eSave'){const m=$('eMsg'),id=openId;m.textContent='Menyimpan…';
-  db.doc('tagihan/'+id).update({status:$('eSt').value,catatan:$('eCt').value}).then(()=>{m.textContent='Tersimpan.'},()=>{m.textContent='Gagal menyimpan: hanya kontributor atau editor yang bisa mengubah.'})}
+ if(e.target.id==='eSave'){const m=$('eMsg'),id=openId;(async()=>{if(!(await askKode('Masukkan kode konfirmasi untuk mengubah status.'))){m.textContent='Dibatalkan.';return}m.textContent='Menyimpan…';
+  db.doc('tagihan/'+id).update({status:$('eSt').value,catatan:$('eCt').value}).then(()=>{m.textContent='Tersimpan.'},()=>{m.textContent='Gagal menyimpan: hanya kontributor atau editor yang bisa mengubah.'})})()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='rf'){const L=[...(e.target.files||[])];rFiles=[];const bad=L.find(f=>!/^(application\/pdf|image\/jpeg|image\/png)$/.test(f.type)),big=L.find(f=>f.size>50*1024*1024);
  if(bad)$('rfn').textContent='Format harus PDF, JPG atau PNG ('+bad.name+').';else if(big)$('rfn').textContent='File terlalu besar, maks. 50 MB ('+big.name+').';else if(L.length>10)$('rfn').textContent='Maksimal 10 file.';else if(L.length){rFiles=L;$('rfn').textContent=L.map(f=>f.name).join(', ');rRes('')}
