@@ -3171,8 +3171,8 @@ else mount();
 .xsd th:first-child{text-align:left;padding-left:6px}
 .xsd td{height:20px;padding:0 6px;border-bottom:1px solid #e2e8f0;color:#1f2937;text-align:center}
 .xsd td:first-child{text-align:left;font-weight:700}
-.xsd th:nth-child(2),.xsd td:nth-child(2){width:34px}
-.xsd th:nth-child(3),.xsd td:nth-child(3),.xsd th:nth-child(4),.xsd td:nth-child(4){width:58px}
+.xsd th:nth-child(2),.xsd td:nth-child(2){width:44px}
+.xsd th:nth-child(3),.xsd td:nth-child(3){width:78px;font-weight:700;color:#17325c}
 .xsd tr.xsg td{background:#17325c;color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;height:17px}
 
 </style>
@@ -3228,11 +3228,11 @@ function data(){const d=DB||{},o={info:Object.assign({},D0.info,d.info||{}),ling
 const wkeys=D=>Object.keys(D.weeks).sort();
 function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];return D.weeks[SEL]}
 
-/* monitoring sumber daya per minggu: w.sd = {sdm:[{n,sat,rencana,aktual}], alat:[...], material:[...]} */
+/* monitoring sumber daya per minggu: w.sd = {sdm:[{n,sat,realisasi}], alat:[...], material:[...]} */
 const SD0={sdm:[{n:'Staf proyek',sat:'org'},{n:'Mandor & pekerja',sat:'org'}],alat:[{n:'Alat berat',sat:'unit'},{n:'Kendaraan & alat bantu',sat:'unit'}],material:[{n:'Pipa',sat:'m'},{n:'Precast manhole',sat:'bh'}]};
 function sdTable(w){const S=w.sd||{},G=[['sdm','Sumber Daya Manusia'],['alat','Peralatan'],['material','Material Utama']],v=x=>x==null||x===''?'–':esc(typeof x==='number'?nf(x):x);
- return '<table class="xsd"><thead><tr><th>Uraian</th><th>Sat.</th><th>Rencana</th><th>Aktual</th></tr></thead><tbody>'+G.map(([k,l])=>{const R=((S[k]&&S[k].length)?S[k]:SD0[k]).slice(0,3);
-  return '<tr class="xsg"><td colspan="4">'+l+'</td></tr>'+R.map(r=>'<tr><td>'+esc(r.n)+'</td><td>'+esc(r.sat||'')+'</td><td>'+v(r.rencana)+'</td><td>'+v(r.aktual)+'</td></tr>').join('')}).join('')+'</tbody></table>'}
+ return '<table class="xsd"><thead><tr><th>Uraian</th><th>Sat.</th><th>Realisasi</th></tr></thead><tbody>'+G.map(([k,l])=>{const R=((S[k]&&S[k].length)?S[k]:SD0[k]).slice(0,3);
+  return '<tr class="xsg"><td colspan="3">'+l+'</td></tr>'+R.map(r=>'<tr><td>'+esc(r.n)+'</td><td>'+esc(r.sat||'')+'</td><td>'+v(r.realisasi!=null?r.realisasi:r.aktual)+'</td></tr>').join('')}).join('')+'</tbody></table>'}
 /* ---------- slide ---------- */
 function ol(arr){return '<ol class="xol">'+arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'</span><span class="xlt">'+esc(String(t).toUpperCase())+'</span></li>').join('')+'</ol>'}
 /* progress ditagihkan (%) diisi per minggu; belum ditagihkan = realisasi fisik − ditagihkan, nilainya = % × nilai kontrak */
