@@ -3043,9 +3043,9 @@ else mount();
 .xbtv b{font-size:22px;font-weight:800;line-height:26px}
 .xbtv span{font-size:14px;line-height:20px;color:#374151;font-weight:700}
 .xiw{flex:1;display:flex}
-.xit{width:100%;height:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}
+.xit{width:100%;height:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
 .xit th{text-align:center;background:#dfe5ee;color:#16365e;font-size:12px;font-weight:700;height:26px;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f}
-.xit td{height:auto;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f;padding:2px 4px;vertical-align:top;line-height:12px}
+.xit td{height:auto;border-bottom:1px solid #7f7f7f;border-left:1px solid #7f7f7f;padding:5px 6px;vertical-align:top;line-height:13.5px}
 .xit th:first-child,.xit td:first-child{border-left:0;width:28%}
 .xit th:nth-child(2),.xit td:nth-child(2){width:36%}
 /* tampilan sempit: slide disusun bertumpuk */
@@ -3231,7 +3231,7 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  const yrs0=[];for(let y=T0.getFullYear()+1;y<=T1.getFullYear();y++)yrs0.push(y);
  const sisaW=Math.max(0,Math.round((pd(I.selesai)-pd(w.tgl))/864e5));
  const yrs=['2026','2027','2028','2029'],K=w.keu||{};let riT=0;yrs.forEach(y=>riT+=+((K[y]||{}).ri)||0);
- const isu=(w.isu||[]).slice();while(isu.length<5)isu.push({});
+ const isu=(w.isu||[]).slice(0,4);while(isu.length<4)isu.push({});
  const ft=(w.foto&&w.foto.length?w.foto:D0.weeks['2026-12-07'].foto).slice(0,4);
  const TG=tag(w,I),bnil='$'+nf(TG.bn,2);
  return '<div class="xsl">'
@@ -3300,10 +3300,10 @@ function isuOpen(){const D=data(),w=curW(D);let o=document.getElementById('xs_is
  const rows=(w.isu&&w.isu.length?w.isu:[{}]);
  document.body.insertAdjacentHTML('beforeend','<div id="xs_isu" class="xeo" role="dialog" aria-label="Isu strategis dan usulan"><div class="xep"><div class="xeh"><b>Isu Strategis &amp; Usulan</b><span>Week '+esc(w.minggu)+' · '+fdL(w.tgl)+'</span><button type="button" class="xed" data-xer="x" aria-label="Tutup">✕</button></div>'
  +'<div class="xeg"><span>Isu</span><span>Permasalahan</span><span>Tindak lanjut</span><span></span></div><div id="xs_isur">'+rows.map(isuRow).join('')+'</div>'
- +'<button type="button" class="btn xea" data-xer="add">+ Tambah baris</button><p class="xen">Maksimal 5 baris agar muat di slide. Baris kosong diabaikan.</p>'
+ +'<button type="button" class="btn xea" data-xer="add">+ Tambah baris</button><p class="xen">Maksimal 4 isu agar muat di slide. Baris kosong diabaikan.</p>'
  +'<div class="xef"><input id="xs_isuc" type="password" autocomplete="off" placeholder="Kode konfirmasi" aria-label="Kode konfirmasi"><span id="xs_isum" class="xem"></span><button type="button" class="btn" data-xer="x">Batal</button><button type="button" class="btn pri" data-xer="save">Simpan</button></div></div></div>');
  o=document.getElementById('xs_isu');o.addEventListener('click',e=>{const b=e.target.closest('[data-xer]');if(!b){if(e.target===o)o.remove();return}const a=b.dataset.xer;
-  if(a==='x')o.remove();else if(a==='del'){b.closest('.xer').remove()}else if(a==='add'){const L=document.getElementById('xs_isur');if(L.children.length>=8)return;L.insertAdjacentHTML('beforeend',isuRow({}));L.lastElementChild.querySelector('textarea').focus()}else if(a==='save')isuSave(b)});
+  if(a==='x')o.remove();else if(a==='del'){b.closest('.xer').remove()}else if(a==='add'){const L=document.getElementById('xs_isur');if(L.children.length>=4)return;L.insertAdjacentHTML('beforeend',isuRow({}));L.lastElementChild.querySelector('textarea').focus()}else if(a==='save')isuSave(b)});
  o.querySelector('textarea').focus()}
 function alert0(t){let o=document.getElementById('xs_isu');if(o)o.remove();document.body.insertAdjacentHTML('beforeend','<div id="xs_isu" class="xeo"><div class="xep"><p style="margin:0 0 12px">'+esc(t)+'</p><button type="button" class="btn" onclick="this.closest(\'#xs_isu\').remove()">Tutup</button></div></div>')}
 async function isuSave(btn){const m=document.getElementById('xs_isum'),ci=document.getElementById('xs_isuc');m.textContent='';
