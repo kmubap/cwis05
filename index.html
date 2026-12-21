@@ -2955,7 +2955,7 @@ else mount();
 .xnote{margin:12px 0 0;font-size:12px;color:var(--mu)}
 
 /* slide */
-.xsl{position:relative;width:1280px;height:720px;box-sizing:border-box;background:#fff;color:#111;padding:0 28px 0 31px;font-family:Inter,system-ui,"Segoe UI",sans-serif;font-size:12px;line-height:1.2;overflow:hidden;text-align:left}
+.xsl{position:relative;width:1280px;height:720px;box-sizing:border-box;background:#fff;color:#111;padding:0 28px 0 31px;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:12px;line-height:1.2;overflow:hidden;text-align:left}
 .xsl *{box-sizing:border-box}
 .xsl p{margin:0}.xsl img{display:block}
 .xhd{height:86px;display:grid;grid-template-columns:240px 1fr 144px;align-items:center;border-bottom:3px solid #16365e}
@@ -2985,7 +2985,7 @@ else mount();
 .xi>img{width:38px;height:38px;object-fit:contain}
 .xi.xin{display:block}
 .xtx{font-size:12.6px;line-height:14.4px;margin:12px 6px 0 14px!important}
-.xkso{display:grid;grid-template-columns:31px 1fr;gap:12px;align-items:center;margin-top:10px;padding-left:2px}
+.xkso{display:grid;grid-template-columns:31px 1fr;gap:12px;align-items:center;margin-top:7px;padding-left:2px}
 .xkso img{width:31px;height:auto}
 .xkso b{display:block;font-size:20px;font-weight:800;line-height:24px}
 .xkso em{display:block;font-size:15px;line-height:20px;font-style:italic}
@@ -3061,7 +3061,16 @@ else mount();
 #xs_pres .prnav button{height:38px;min-width:38px;border-radius:10px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer;padding:0 10px}
 #xs_pres .prnav button.prex{font-size:13px;font-weight:700;min-width:52px}
 .xcap{position:fixed;left:0;top:0;z-index:-5;pointer-events:none;width:1280px;height:720px}
-@media (max-width:760px){.xtb .xsp{display:none}.xtb .btn{flex:1 1 auto;justify-content:center}.xwk{flex:1 1 100%}.xwk select{flex:1}}
+@media (max-width:760px){.xtb{flex-wrap:nowrap}.xtb .xsp{display:none}.xwk{flex:1 1 0;min-width:0}.xwk select{flex:1;min-width:0;width:100%}.xwk span{display:none}}
+
+.xlogo{display:flex;align-items:center;gap:9px;margin:2px 0 0 45px}
+.xlogo img{height:33px;width:auto}
+.xin .xkso b{font-size:19px;line-height:22px}.xin .xkso em{font-size:14px;line-height:18px}
+.xib{width:42px;padding:0;justify-content:center}
+.xib svg,#xs_pres .prex svg{width:22px;height:22px}
+.xif text{font:800 5.6px Arial,sans-serif;fill:currentColor;stroke:none;letter-spacing:-.1px}
+.xbz{pointer-events:none;opacity:.8}.xbs{font-size:12px;font-weight:700}
+#xs_pres .prnav button.prex{min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
 
 </style>
 <script>
@@ -3137,7 +3146,7 @@ function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2
  // kolom 2
  +'<div class="xc2"><div class="xinf">'
  +'<div class="xi"><img src="xs/ic_pj.png" alt=""><div><div class="xg">PENGGUNA JASA</div><p class="xtx">'+esc(I.pengguna)+'</p></div></div>'
- +'<div class="xi xin"><div class="xg">PENYEDIA JASA KSO</div><div class="xkso"><img src="xs/ic_kso.png" alt=""><div><b>'+esc(I.kso)+'</b><em>'+esc(I.porsi)+'</em></div></div></div>'
+ +'<div class="xi xin"><div class="xg">PENYEDIA JASA KSO</div><div class="xkso"><img src="xs/ic_kso.png" alt=""><div><b>'+esc(I.kso)+'</b><em>'+esc(I.porsi)+'</em></div></div><div class="xlogo"><img src="xs/logo_kmu.png" alt="KMU"><img src="xs/logo_abi.png" alt="Abipraya"></div></div>'
  +'<div class="xi"><img src="xs/ic_pw.png" alt=""><div><div class="xg">PENGAWAS</div><p class="xtx">'+esc(I.pengawas)+'</p></div></div>'
  +'<div class="xi xin"><div class="xg">MASA PELAKSANAAN</div><div class="xkso"><img src="xs/ic_cal.png" alt=""><em class="xms0">'+fdS(I.mulai)+' s/d  '+fdS(I.selesai)+'</em></div></div>'
  +'<div class="xi"><img src="xs/ic_nk.png" alt=""><div><div class="xg">NILAI KONTRAK</div><p class="xnk"><b>$'+nf(I.nilai_usd)+' USD</b> <small>('+esc(I.sumber_dana)+')</small></p><p class="xnk2">Rp'+nf(I.nilai_idr)+',- <small>(kurs '+nf(I.kurs,2)+')</small></p></div></div>'
@@ -3156,12 +3165,14 @@ function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2
  +'</div></div>'}
 
 /* ---------- halaman ---------- */
+const IPR='<svg viewBox="0 0 24 24" class="s"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M10.5 8v4.5l3.8-2.25z"/><path d="M8 20h8M12 16v4"/></svg>',
+ IFL=t=>'<svg viewBox="0 0 24 24" class="s xif"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/><text x="12" y="17.6" text-anchor="middle">'+t+'</text></svg>';
 const ICS='<svg viewBox="0 0 24 24" class="s"><path d="M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-3 2 2 4-4"/></svg>';
 function mount(){if($('root'))return;const host=document.getElementById('ev_root')||document.getElementById('pg_root')||document.querySelector('main.ct');
  host.insertAdjacentHTML('afterend','<div id="xs_root" class="ct" hidden><div><p class="crumb">Dashboard › CWIS-05 › Pengendalian › <b>Executive Summary</b></p>'
  +'<h1 class="ttl"><span class="hic">'+ICS+'</span>Executive Summary</h1><p class="tsub">Ringkasan progress pekerjaan di lapangan per minggu · progress fisik, keuangan, milestone, isu strategis dan dokumentasi</p></div>'
  +'<div class="xtb"><label class="xwk"><span>Minggu</span><select id="xs_wk" aria-label="Pilih minggu laporan"></select></label><span class="xsp"></span>'
- +'<button type="button" class="btn pri" data-xs="pres">Present</button><button type="button" class="btn" data-xs="pdf">Export PDF</button><button type="button" class="btn" data-xs="pptx">Export PPTX</button></div>'
+ +'<button type="button" class="btn pri xib" data-xs="pres" title="Present (layar penuh)" aria-label="Present">'+IPR+'</button><button type="button" class="btn xib" data-xs="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF')+'</button><button type="button" class="btn xib" data-xs="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPT')+'</button></div>'
  +'<div class="xwrap" id="xs_wrap"><div class="xscale" id="xs_sc"></div></div>'
  +'<section class="xhist"><h3>Riwayat progress mingguan</h3><div class="xhw"><table class="xht"><thead><tr><th>Minggu</th><th>Tanggal laporan</th><th class="num">Rencana</th><th class="num">Realisasi</th><th class="num">Deviasi</th><th class="num">RI kumulatif (USD)</th><th class="num">Belum ditagihkan</th></tr></thead><tbody id="xs_hb"></tbody></table></div>'
  +'<p class="xnote">Data mingguan diisi dari data progress pekerjaan weekly. Kirim data minggu terbaru lewat chat untuk menambah minggu baru.</p></section></div>');
@@ -3181,7 +3192,7 @@ window.xsLoad=function(){mount();try{window.pgLoad&&window.pgLoad()}catch(_){}co
 
 /* ---------- present ---------- */
 function present(){const D=data(),w=curW(D);let o=document.getElementById('xs_pres');if(o)o.remove();
- document.body.insertAdjacentHTML('beforeend','<div id="xs_pres" role="dialog" aria-label="Presentasi Executive Summary"><div class="xpst">'+slide(D,w)+'</div><div class="prnav"><button type="button" class="prex" data-xpx="pdf" title="Export PDF">PDF</button><button type="button" class="prex" data-xpx="pptx" title="Export PowerPoint">PPTX</button><button type="button" data-xpc aria-label="Keluar">✕</button></div></div>');
+ document.body.insertAdjacentHTML('beforeend','<div id="xs_pres" role="dialog" aria-label="Presentasi Executive Summary"><div class="xpst">'+slide(D,w)+'</div><div class="prnav"><button type="button" class="prex" data-xpx="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF')+'</button><button type="button" class="prex" data-xpx="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPT')+'</button><button type="button" data-xpc aria-label="Keluar">✕</button></div></div>');
  o=document.getElementById('xs_pres');pfit();
  o.addEventListener('click',e=>{const b=e.target.closest('[data-xpx]');if(b){e.stopPropagation();exp(b.dataset.xpx,b);return}if(e.target.closest('[data-xpc]'))pclose()});
  try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
@@ -3212,9 +3223,9 @@ async function pptx(st,FF){const x0=X();await x0.jsLoad('jszip.min.js','JSZip');
  const w=st.w;
  const d=s.querySelector('[data-xskip=donut]');if(d){const p=pos(d),v=Math.max(0,Math.min(100,+(w.belum||{}).persen||0))/100;sl.addChart(x.ChartType.doughnut,[{name:'%',labels:['Ri','Sisa'],values:[v,1-v]}],{x:p.x,y:p.y,w:p.w,h:p.h,holeSize:45,chartColors:['0068FF','D9D9D9'],showLegend:false,showValue:false,showPercent:false,showLabel:false,dataBorder:{pt:0.5,color:'FFFFFF'}})}
  return x.write({outputType:'arraybuffer'})}
-async function exp(fmt,btn){if(btn.dataset.busy)return;btn.dataset.busy='1';const lbl=btn.textContent,msg=t=>btn.textContent=t,x0=X();let st=null;
- try{msg('Menyiapkan…');st=await stage();const nm=fname(st.w);
-  if(fmt==='pptx'){const FF=document.fonts&&document.fonts.check('12px Inter')?'Inter':'Segoe UI';const buf=await pptx(st,FF);await x0.xlSave(nm+'.pptx',buf)}
+async function exp(fmt,btn){if(btn.dataset.busy)return;btn.dataset.busy='1';const lbl=btn.innerHTML,msg=t=>{if(t===lbl){btn.innerHTML=lbl;btn.classList.remove('xbz')}else{btn.innerHTML='<span class="xbs">'+t+'</span>';btn.classList.add('xbz')}},x0=X();let st=null;
+ try{msg('…');st=await stage();const nm=fname(st.w);
+  if(fmt==='pptx'){const FF='Arial';const buf=await pptx(st,FF);await x0.xlSave(nm+'.pptx',buf)}
   else{const h2c=await x0.jsLoad('html2canvas.min.js','html2canvas');const cv=await h2c(st.s,{scale:2,backgroundColor:'#ffffff',width:1280,height:720,windowWidth:1280,windowHeight:720,logging:false});
    const J=await x0.jsLoad('jspdf.umd.min.js','jspdf');const doc=new J.jsPDF({orientation:'landscape',unit:'px',format:[1280,720],hotfixes:['px_scaling'],compress:true});doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,1280,720);await x0.xlSave(nm+'.pdf',doc.output('arraybuffer'))}
   msg('✓');setTimeout(()=>msg(lbl),1500)}catch(e){console.error(e);msg('Gagal');setTimeout(()=>msg(lbl),2500)}finally{if(st)st.h.remove();delete btn.dataset.busy}}
