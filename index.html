@@ -3273,7 +3273,7 @@ function mount(){if($('root'))return;const host=document.getElementById('ev_root
  +'<div class="xwrap" id="xs_wrap"><div class="xscale" id="xs_sc"></div></div>'
  +'<section class="xhist"><h3>Riwayat progress mingguan</h3><div class="xhw"><table class="xht"><thead><tr><th>Minggu</th><th>Tanggal laporan</th><th class="num">Rencana</th><th class="num">Realisasi</th><th class="num">Deviasi</th><th class="num">RI kumulatif (USD)</th><th class="num">Belum ditagihkan</th></tr></thead><tbody id="xs_hb"></tbody></table></div>'
  +'<p class="xnote">Data mingguan diisi dari data progress pekerjaan weekly. Kirim data minggu terbaru lewat chat untuk menambah minggu baru.</p></section></div>');
- $('wk').addEventListener('change',e=>{SEL=e.target.value;render()});
+ $('wk').addEventListener('change',e=>{SEL=e.target.value;SEL_U=true;render()});
  $('root').addEventListener('click',e=>{const b=e.target.closest('[data-xs]');if(!b)return;const a=b.dataset.xs;if(a==='isu'){isuOpen();return}if(a==='pres')present();else exp(a,b)});
  window.addEventListener('resize',fit);
  const xo=X();if(xo.onData)xo.onData.push(()=>{const v=xo.XS;if(v!==undefined){DB=v;if(!$('root').hidden)render()}});
@@ -3285,7 +3285,10 @@ function render(){mount();const D=data(),w=curW(D),ks=wkeys(D).reverse();
   return '<tr'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+usd(ri)+'</td><td class="num">'+'$'+nf(TB.bn,2)+' ('+nf(TB.bp,3)+'%)'+'</td></tr>'}).join('')}
 function fit(){const wr=$('wrap'),sc=$('sc');if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
  if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'}
-window.xsLoad=function(){mount();schLoad();try{window.pgLoad&&window.pgLoad()}catch(_){}const xo=X();if(xo.XS!==undefined)DB=xo.XS;render()};
+let SUB=false;
+async function xsSub(){if(SUB)return;SUB=true;try{const db=await window.claude?.use?.('db');if(!db)return;db.collection('pengadaan').onSnapshot(q=>{const d=q.docs.find(x=>x.id==='exsum');DB=d?(d.data()||null):null;const ks=wkeys(data());if(SEL&&SEL!==ks[ks.length-1]&&!SEL_U)SEL=null;if($('root')&&!$('root').hidden)render()},()=>{})}catch(_){}}
+let SEL_U=false;
+window.xsLoad=function(){mount();schLoad();xsSub();try{window.pgLoad&&window.pgLoad()}catch(_){}const xo=X();if(xo.XS!==undefined)DB=xo.XS;render()};
 
 /* ---------- isi Isu Strategis & Usulan langsung di dashboard ---------- */
 const SWH='f4a35bd02cb7851fc245b8e2cb8f011a1c666f0bfe2dc6a46f2064983eaea185';
