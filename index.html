@@ -3087,6 +3087,55 @@ else mount();
 .xdl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#16365e;line-height:12px;z-index:1}
 .xdl small{font-size:8.5px;font-weight:700;color:#555}
 
+/* ===== tema profesional: warna solid tanpa gradasi, tipografi Arial ===== */
+.xsl{color:#1f2937;font-family:Arial,"Liberation Sans",Helvetica,sans-serif}
+.xhd{border-bottom:3px solid #17325c}
+.xht0{text-align:center}
+.xhd h2{font:700 28px/1.1 Arial,"Liberation Sans",Helvetica,sans-serif;color:#17325c;letter-spacing:-.01em}
+.xsub{margin:5px 0 0!important;font-size:12px;font-weight:700;color:#64748b;letter-spacing:.06em;text-transform:uppercase}
+.xsq,.xg,.xg.xgc{background-image:none!important;background-color:#17325c;color:#fff;border-radius:6px;height:24px;line-height:24px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.xmsh{height:24px;line-height:24px;margin-top:9px}
+.xcd{background:#f1f4f8;border:1px solid #dde4ee;border-radius:8px}
+.xcd .xg{border-radius:7px 7px 0 0}
+.xtx,.xkp,.xmd2{color:#374151}
+.xkn,.xmd,.xnk b,.xcs b{color:#17325c}
+.xmd{font-style:normal}
+.xcs b{font-size:38px}
+.xmap{border:1px solid #17325c;border-radius:0 0 6px 6px}
+.xc1>.xsq:first-child{border-radius:6px 6px 0 0}
+.xloc{color:#17325c}
+.xol li{border-bottom:1px solid #e2e8f0}
+.xol li:nth-child(odd){background:#f5f7fa}
+.xol .xn{background:#17325c}
+.xol .xlt{color:#1f2937}
+/* milestone */
+.xmr .n{background:#17325c}
+.xmr .y{background:#e9eef6;color:#17325c}
+.xmr .o{background:#2f6db5}
+.xmr .o.sm span{color:#2f6db5}
+.xmax span{color:#64748b}
+.xmr u{border-left-color:#cbd5e1}
+/* progress fisik */
+.xchf .y{background:#e0a100}.xchf .b{background:#1d6fd6}.xchf .g{background:#2e8b57}
+.xtr,.xtr{background:#e2e8f0}
+.xbr span{color:#374151}.xbr b{color:#17325c}
+/* keuangan */
+.xkt th{background:#17325c}
+.xkt tbody tr td{background:#f1f4f8;color:#1f2937}
+.xkt tbody tr:nth-child(even) td{background:#e4e9f1}
+.xkt tr.tot td{background:#1d6fd6;color:#fff}
+.xkdc{color:#64748b}
+.xdl{color:#17325c}
+/* belum ditagihkan */
+.xbtb{background:#f1f4f8;border:1px solid #dde4ee;border-radius:8px}
+.xbtb .xg{border-radius:7px 7px 0 0}
+.xbtv b{color:#17325c}
+.xbtv span{color:#64748b}
+/* isu */
+.xit th{background:#e4e9f1;color:#17325c;font-size:11px;letter-spacing:.04em;border-bottom:1px solid #94a3b8;border-left:1px solid #cbd5e1}
+.xit td{border-bottom:1px solid #cbd5e1;border-left:1px solid #cbd5e1}
+.xc2::before,.xc2::after{border-left:1.5px dashed #94a3b8}
+
 </style>
 <script>
 /* Tab Exsum (Executive Summary progress lapangan) — dashboard SCM CWIS-05.
@@ -3147,8 +3196,8 @@ function tag(w,I){const x=+w.realisasi||0,t=w.ditagihkan!=null?+w.ditagihkan:0,b
 function fisik(w){const r=+w.rencana||0,{x,t}=tag(w),bw=v=>Math.max(1.2,Math.min(100,v))+'%',row=(l,c,v)=>'<div class="xbr"><span>'+l+'</span><div class="xtr"><i class="'+c+'" style="width:'+bw(v)+'"></i></div><b>'+nf(v,3)+'%</b></div>',dv=x-r;
  return '<div class="xchf">'+row('Rencana','y',r)+row('Realisasi','b',x)+row('Ditagihkan','g',t)+'<div class="xax"><span>Skala 0–100% nilai kontrak</span><span>Deviasi <b class="'+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</b></span></div></div>'}
 function donut(p){const f=Math.max(0,Math.min(100,+p||0))/100,R=34,C=2*Math.PI*R;
- return '<div class="xdw"><span class="xdl">'+nf(f*100,1)+'%<small>RI</small></span><div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#d9d9d9" stroke-width="22"/>'
- +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#0068ff" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div></div>'}
+ return '<div class="xdw"><span class="xdl">'+nf(f*100,1)+'%<small>RI</small></span><div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#e2e8f0" stroke-width="22"/>'
+ +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#1d6fd6" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div></div>'}
 function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(x.t>y.t)-(x.t<y.t)||(x.s>y.s)-(x.s<y.s)),T0=pd(I.mulai),T1=pd(I.selesai),xp=d=>Math.max(0,Math.min(1,(pd(d)-T0)/(T1-T0))),X0=47,XW=53,mS=d=>{const q=pd(d);return BL3[q.getMonth()].toUpperCase()+' '+String(q.getFullYear()%100).padStart(2,'0')};
  const yrs0=[];for(let y=T0.getFullYear()+1;y<=T1.getFullYear();y++)yrs0.push(y);
  const sisaW=Math.max(0,Math.round((pd(I.selesai)-pd(w.tgl))/864e5));
@@ -3157,7 +3206,7 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  const ft=(w.foto&&w.foto.length?w.foto:D0.weeks['2026-12-07'].foto).slice(0,4);
  const TG=tag(w,I),bnil='$'+nf(TG.bn,2);
  return '<div class="xsl">'
- +'<div class="xhd"><img src="xs/logo_pu.png" alt="Kementerian PU" class="xlpu"><h2>'+esc(I.judul)+'</h2><img src="xs/logo_jo.png" alt="KMU – Abipraya" class="xljo"></div>'
+ +'<div class="xhd"><img src="xs/logo_pu.png" alt="Kementerian PU" class="xlpu"><div class="xht0"><h2>'+esc(I.judul)+'</h2><p class="xsub">Executive Summary · Week '+esc(w.minggu)+' · '+fdL(w.tgl)+'</p></div><img src="xs/logo_jo.png" alt="KMU – Abipraya" class="xljo"></div>'
  +'<div class="xbd">'
  // kolom 1
  +'<div class="xc1"><div class="xsq">LOKASI PROYEK</div><img class="xmap" src="xs/map.jpg" alt="Peta lokasi jalur pipa CWIS-05 (Esri World Imagery)"><p class="xloc">'+esc(I.lokasi)+'</p>'
@@ -3240,9 +3289,9 @@ async function pptx(st,FF){const x0=X();await x0.jsLoad('jszip.min.js','JSZip');
  const sl=x.addSlide();sl.background={color:'FFFFFF'};const s=st.s,B=s.getBoundingClientRect(),pos=e=>{const r=e.getBoundingClientRect();return{x:(r.left-B.left)/96,y:(r.top-B.top)/96,w:r.width/96,h:r.height/96}};
  x0.prDomSlide(sl,s,FF);
  s.querySelectorAll('.xg').forEach(e=>{if(getComputedStyle(e).backgroundImage==='none')return;grad(sl,e,B);const p=pos(e),cs=getComputedStyle(e);sl.addText(e.textContent.trim(),{x:p.x,y:p.y,w:p.w,h:p.h,align:'center',valign:'middle',margin:0,fontFace:FF,fontSize:parseFloat(cs.fontSize)*0.75,bold:true,color:'FFFFFF'})});
- const c2=s.querySelector('.xc2');if(c2){const r=c2.getBoundingClientRect();[r.left-8,r.right+8].forEach(xx=>sl.addShape(x.ShapeType.line,{x:(xx-B.left)/96,y:(r.top+4-B.top)/96,w:0,h:(r.height-10)/96,line:{color:'16365E',width:1.5,dashType:'dash'}}))}
+ const c2=s.querySelector('.xc2');if(c2){const r=c2.getBoundingClientRect();[r.left-8,r.right+8].forEach(xx=>sl.addShape(x.ShapeType.line,{x:(xx-B.left)/96,y:(r.top+4-B.top)/96,w:0,h:(r.height-10)/96,line:{color:'94A3B8',width:1.1,dashType:'dash'}}))}
  const w=st.w;
- const d=s.querySelector('[data-xskip=donut]');if(d){const p=pos(d),K=w.keu||{},ri=Object.keys(K).reduce((t,y)=>t+(+(K[y]||{}).ri||0),0),v=Math.max(0,Math.min(1,ri/(+st.D.info.nilai_usd||1)));sl.addChart(x.ChartType.doughnut,[{name:'%',labels:['Ri','Sisa'],values:[v,1-v]}],{x:p.x,y:p.y,w:p.w,h:p.h,holeSize:58,layout:{x:0.02,y:0.02,w:0.96,h:0.96},chartColors:['0068FF','D9D9D9'],showLegend:false,showValue:false,showPercent:false,showLabel:false,dataBorder:{pt:0.5,color:'FFFFFF'}})}
+ const d=s.querySelector('[data-xskip=donut]');if(d){const p=pos(d),K=w.keu||{},ri=Object.keys(K).reduce((t,y)=>t+(+(K[y]||{}).ri||0),0),v=Math.max(0,Math.min(1,ri/(+st.D.info.nilai_usd||1)));sl.addChart(x.ChartType.doughnut,[{name:'%',labels:['Ri','Sisa'],values:[v,1-v]}],{x:p.x,y:p.y,w:p.w,h:p.h,holeSize:58,layout:{x:0.02,y:0.02,w:0.96,h:0.96},chartColors:['1D6FD6','E2E8F0'],showLegend:false,showValue:false,showPercent:false,showLabel:false,dataBorder:{pt:0.5,color:'FFFFFF'}})}
  return x.write({outputType:'arraybuffer'})}
 async function exp(fmt,btn){if(btn.dataset.busy)return;btn.dataset.busy='1';const lbl=btn.innerHTML,msg=t=>{if(t===lbl){btn.innerHTML=lbl;btn.classList.remove('xbz')}else{btn.innerHTML='<span class="xbs">'+t+'</span>';btn.classList.add('xbz')}},x0=X();let st=null;
  try{msg('…');st=await stage();const nm=fname(st.w);
