@@ -3009,15 +3009,16 @@ else mount();
 .xft{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
 .xft img{width:100%;height:124px;object-fit:cover}
 /* kolom 4 */
-.xchf{position:relative;height:92px;padding:10px 10px 0 4px}
-.xbr{display:flex;align-items:center;gap:4px;height:24px;margin-bottom:8px;border-left:1px solid #bfbfbf}
-.xbr i{display:block;height:14px}
+.xchf{position:relative;height:92px;padding:5px 10px 0 4px}
+.xbr{display:flex;align-items:center;gap:4px;height:20px;margin-bottom:5px;border-left:1px solid #bfbfbf}
+.xbr i{display:block;height:13px}
 .xbr b{font-size:11px;font-weight:700}
 .xchf .y,.xlg .y{background:#ffc000}.xchf .b,.xlg .b{background:#0068ff}
 .xax{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#404040;margin-top:2px}
 .xlg{display:flex;align-items:center;gap:4px;font-style:italic}
 .xlg i{display:inline-block;width:6px;height:6px}
-.xlg i.b{margin-left:10px}
+.xlg i.b,.xlg i.g{margin-left:9px}
+.xchf .g,.xlg .g{background:#16a34a}
 .xkt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;margin-bottom:30px}
 .xkt th,.xkt td{border:1px solid #fff;height:26px;padding:0 4px;text-align:center}
 .xkt th:first-child,.xkt td:first-child{width:86px}
@@ -3128,9 +3129,9 @@ function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];re
 /* ---------- slide ---------- */
 function ol(arr){const L=arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'.</span><span>'+esc(String(t).toUpperCase())+'</span></li>');const h=Math.max(1,Math.round(L.length*0.375));
  return '<div class="xol"><ol>'+L.slice(0,h).join('')+'</ol><ol>'+L.slice(h).join('')+'</ol></div>'}
-function fisik(w){const r=+w.rencana||0,x=+w.realisasi||0,bw=v=>Math.max(0.4,Math.min(100,v))+'%';
- return '<div class="xchf"><div class="xbr"><i class="y" style="width:'+bw(r)+'"></i><b>'+nf(r,2)+'%</b></div><div class="xbr"><i class="b" style="width:'+bw(x)+'"></i><b>'+nf(x,2)+'%</b></div>'
- +'<div class="xax"><span>0,00%</span><span class="xlg"><i class="y"></i>Rencana<i class="b"></i>Realisasi</span><span>100,00%</span></div></div>'}
+function fisik(w){const r=+w.rencana||0,x=+w.realisasi||0,bp=(w.belum||{}).persen,t=w.ditagihkan!=null?+w.ditagihkan:Math.max(0,x-(+bp||0)),bw=v=>Math.max(0.4,Math.min(100,v))+'%';
+ return '<div class="xchf"><div class="xbr"><i class="y" style="width:'+bw(r)+'"></i><b>'+nf(r,2)+'%</b></div><div class="xbr"><i class="b" style="width:'+bw(x)+'"></i><b>'+nf(x,2)+'%</b></div><div class="xbr"><i class="g" style="width:'+bw(t)+'"></i><b>'+nf(t,2)+'%</b></div>'
+ +'<div class="xax"><span>0,00%</span><span class="xlg"><i class="y"></i>Rencana<i class="b"></i>Realisasi<i class="g"></i>Ditagihkan</span><span>100,00%</span></div></div>'}
 function donut(p){const f=Math.max(0,Math.min(100,+p||0))/100,R=34,C=2*Math.PI*R;
  return '<div class="xdw"><span class="xdl">'+nf(f*100,1)+'%<small>RI</small></span><div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#d9d9d9" stroke-width="22"/>'
  +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#0068ff" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div></div>'}
