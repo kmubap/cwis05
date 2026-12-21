@@ -3115,7 +3115,7 @@ const D0={
   {n:'Manhole Installation',v:17011722934,p:6.0,t:'2027-12'},
   {n:'Reinstatement Works',v:53842686190,p:19.0,t:'2028-02'},
   {n:'Pumping Station',v:8438539834,p:3.0,t:'2028-09'}],
- weeks:{'2026-12-07':{minggu:6,tgl:'2026-12-07',rencana:0.12,realisasi:0.264,
+ weeks:{'2026-12-07':{minggu:6,tgl:'2026-12-07',rencana:0.12,realisasi:0.264,ditagihkan:0,
   keu:{'2026':{ra:2466628.95,ri:2466628.95},'2027':{},'2028':{},'2029':{}},ra_total:16444193,
   belum:{nilai:43288.80,persen:0.264,cur:'USD'},
   sisa:null,isu:[],foto:['xs/f1.jpg','xs/f2.jpg','xs/f3.jpg','xs/f4.jpg'],sumber:'Exsum_CWIS-05_07_Des_26.pptx'}}
@@ -3129,7 +3129,9 @@ function curW(D){const ks=wkeys(D);if(!SEL||!D.weeks[SEL])SEL=ks[ks.length-1];re
 /* ---------- slide ---------- */
 function ol(arr){const L=arr.map((t,i)=>'<li><span class="xn">'+(i+1)+'.</span><span>'+esc(String(t).toUpperCase())+'</span></li>');const h=Math.max(1,Math.round(L.length*0.375));
  return '<div class="xol"><ol>'+L.slice(0,h).join('')+'</ol><ol>'+L.slice(h).join('')+'</ol></div>'}
-function fisik(w){const r=+w.rencana||0,x=+w.realisasi||0,bp=(w.belum||{}).persen,t=w.ditagihkan!=null?+w.ditagihkan:Math.max(0,x-(+bp||0)),bw=v=>Math.max(0.4,Math.min(100,v))+'%';
+/* progress ditagihkan (%) diisi per minggu; belum ditagihkan = realisasi fisik − ditagihkan, nilainya = % × nilai kontrak */
+function tag(w,I){const x=+w.realisasi||0,t=w.ditagihkan!=null?+w.ditagihkan:0,bp=Math.max(0,x-t);return{x,t,bp,bn:bp/100*(+(I||D0.info).nilai_usd||0)}}
+function fisik(w){const r=+w.rencana||0,{x,t}=tag(w),bw=v=>Math.max(0.4,Math.min(100,v))+'%';
  return '<div class="xchf"><div class="xbr"><i class="y" style="width:'+bw(r)+'"></i><b>'+nf(r,2)+'%</b></div><div class="xbr"><i class="b" style="width:'+bw(x)+'"></i><b>'+nf(x,2)+'%</b></div><div class="xbr"><i class="g" style="width:'+bw(t)+'"></i><b>'+nf(t,2)+'%</b></div>'
  +'<div class="xax"><span>0,00%</span><span class="xlg"><i class="y"></i>Rencana<i class="b"></i>Realisasi<i class="g"></i>Ditagihkan</span><span>100,00%</span></div></div>'}
 function donut(p){const f=Math.max(0,Math.min(100,+p||0))/100,R=34,C=2*Math.PI*R;
@@ -3141,7 +3143,7 @@ function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2
  const yrs=['2026','2027','2028','2029'],K=w.keu||{};let riT=0;yrs.forEach(y=>riT+=+((K[y]||{}).ri)||0);
  const isu=(w.isu||[]).slice();while(isu.length<5)isu.push({});
  const ft=(w.foto&&w.foto.length?w.foto:D0.weeks['2026-12-07'].foto).slice(0,4);
- const bel=w.belum||{},bcur=bel.cur==='IDR'?'Rp':'$',bnil=bel.nilai==null?'':bcur+nf(bel.nilai,bcur==='$'?2:0);
+ const TG=tag(w,I),bnil='$'+nf(TG.bn,2);
  return '<div class="xsl">'
  +'<div class="xhd"><img src="xs/logo_pu.png" alt="Kementerian PU" class="xlpu"><h2>'+esc(I.judul)+'</h2><img src="xs/logo_jo.png" alt="KMU – Abipraya" class="xljo"></div>'
  +'<div class="xbd">'
@@ -3165,7 +3167,7 @@ function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2
  +'<div class="xsq">PROGRESS KEUANGAN - WEEK '+esc(w.minggu)+'</div><table class="xkt"><thead><tr><th>DIPA</th><th>RA (USD)</th><th>RI (USD)</th></tr></thead><tbody>'
  +yrs.map(y=>'<tr><td>'+y+'</td><td>'+usd((K[y]||{}).ra)+'</td><td>'+usd((K[y]||{}).ri)+'</td></tr>').join('')
  +'<tr class="tot"><td>TOTAL</td><td>'+usd(w.ra_total!=null?w.ra_total:I.nilai_usd)+'</td><td>'+usd(riT)+'</td></tr></tbody></table>'
- +'<div class="xbt">'+donut(riT/(+I.nilai_usd||1)*100)+'<div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(bel.persen,3)+'%)</span></div></div></div>'
+ +'<div class="xbt">'+donut(riT/(+I.nilai_usd||1)*100)+'<div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(TG.bp,3)+'%)</span></div></div></div>'
  +'<div class="xsq">ISU STRATEGIS &amp; USULAN</div><table class="xit"><thead><tr><th>ISU</th><th>PERMASALAHAN</th><th>TINDAK LANJUT</th></tr></thead><tbody>'
  +isu.map(r=>'<tr><td>'+esc(r.isu||'')+'</td><td>'+esc(r.permasalahan||'')+'</td><td>'+esc(r.tindak_lanjut||'')+'</td></tr>').join('')+'</tbody></table></div>'
  +'</div></div>'}
@@ -3190,8 +3192,8 @@ function mount(){if($('root'))return;const host=document.getElementById('ev_root
 function render(){mount();const D=data(),w=curW(D),ks=wkeys(D).reverse();
  $('wk').innerHTML=ks.map(k=>'<option value="'+k+'"'+(k===SEL?' selected':'')+'>Week '+esc(D.weeks[k].minggu)+' · '+fdS(k)+'</option>').join('');
  $('sc').innerHTML=slide(D,w);fit();
- $('hb').innerHTML=ks.map(k=>{const v=D.weeks[k],K=v.keu||{};let ri=0;Object.keys(K).forEach(y=>ri+=+K[y].ri||0);const dv=(+v.realisasi||0)-(+v.rencana||0),b=v.belum||{};
-  return '<tr'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+usd(ri)+'</td><td class="num">'+(b.nilai==null?'–':(b.cur==='IDR'?'Rp':'$')+nf(b.nilai,b.cur==='IDR'?0:2))+'</td></tr>'}).join('')}
+ $('hb').innerHTML=ks.map(k=>{const v=D.weeks[k],K=v.keu||{};let ri=0;Object.keys(K).forEach(y=>ri+=+K[y].ri||0);const dv=(+v.realisasi||0)-(+v.rencana||0),TB=tag(v,D.info);
+  return '<tr'+(k===SEL?' class="on"':'')+'><td>Week '+esc(v.minggu)+'</td><td>'+fdL(k)+'</td><td class="num">'+nf(v.rencana,3)+'%</td><td class="num">'+nf(v.realisasi,3)+'%</td><td class="num '+(dv<0?'neg':'pos')+'">'+(dv>0?'+':'')+nf(dv,3)+'%</td><td class="num">'+usd(ri)+'</td><td class="num">'+'$'+nf(TB.bn,2)+' ('+nf(TB.bp,3)+'%)'+'</td></tr>'}).join('')}
 function fit(){const wr=$('wrap'),sc=$('sc');if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
  if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'}
 window.xsLoad=function(){mount();try{window.pgLoad&&window.pgLoad()}catch(_){}const xo=X();if(xo.XS!==undefined)DB=xo.XS;render()};
