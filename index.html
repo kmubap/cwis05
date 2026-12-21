@@ -2610,7 +2610,7 @@ async function boqXls(id,btn){const p=PK.find(q=>q._id===id);if(!p)return;const 
    put(r,8,{formula:'SUM(E'+r+':G'+r+')'},{b:1,nf:nf,font:{bold:true},al:{vertical:'top'}});
    put(r,9,{formula:'ROUND(D'+r+'*E'+r+',0)'},{b:1,nf:nf,al:{vertical:'top'}});put(r,10,{formula:'ROUND(D'+r+'*F'+r+',0)'},{b:1,nf:nf,al:{vertical:'top'}});put(r,11,{formula:'ROUND(D'+r+'*G'+r+',0)'},{b:1,nf:nf,al:{vertical:'top'}});
    put(r,12,{formula:'SUM(I'+r+':K'+r+')'},{b:1,nf:nf,font:{bold:true},al:{vertical:'top'}});{const cl=put(r,13,null,{b:1,fill:INP,unlock:1,al:{wrapText:true,vertical:'top'}});let ref='';try{ref=prKet(p,a).replace(/<\/span>/g,'; ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').replace(/;\s*$/,'').replace(/\bSubkon\b/g,'Pekerjaan').replace(/\bSpek\. pasal/g,'Spesifikasi teknis pasal').trim()}catch(_){}
-   let pr='Tuliskan singkat: alat (jenis, tipe/kapasitas), material (merek/spesifikasi), dan apa saja yang termasuk/tidak termasuk di harga item ini.';if(ref){const rr='Komponen acuan: '+ref;pr=(rr.length>140?rr.slice(0,137)+'...':rr)+' | '+pr}
+   let pr='Tuliskan singkat: alat (jenis, tipe/kapasitas), material (merek/spesifikasi), dan apa saja yang termasuk/tidak termasuk di harga item ini.';
    cl.dataValidation={type:'textLength',operator:'lessThanOrEqual',formulae:[2000],allowBlank:true,showInputMessage:true,promptTitle:'Keterangan '+a.no,prompt:pr.slice(0,255)}}r++});
   const last=r-1,tot=(lab,fm,bold,fill)=>{ws.mergeCells(r,1,r,8);put(r,1,lab,{font:{bold:true},b:1,al:{horizontal:'right'},fill});for(const c of [9,10,11,12])put(r,c,fm(c),{b:1,nf:nf,font:{bold:bold},fill});put(r,13,'',{b:1,fill});r++};
   const L=c=>String.fromCharCode(64+c);
