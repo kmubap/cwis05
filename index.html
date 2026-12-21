@@ -3019,15 +3019,18 @@ else mount();
 .xlg i{display:inline-block;width:6px;height:6px}
 .xlg i.b,.xlg i.g{margin-left:9px}
 .xchf .g,.xlg .g{background:#16a34a}
-.xkt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;margin-bottom:30px}
+.xkw{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center;margin-bottom:30px}
+.xkd{display:flex;flex-direction:column;align-items:center;gap:4px}
+.xkdc{font-size:9px;line-height:10.5px;text-align:center;color:#404040;font-weight:700}
+.xkt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.6px}
 .xkt th,.xkt td{border:1px solid #fff;height:26px;padding:0 4px;text-align:center}
-.xkt th:first-child,.xkt td:first-child{width:86px}
+.xkt th:first-child,.xkt td:first-child{width:50px}
 .xkt th{background:#44546a;color:#fff;font-weight:700}
 .xkt tbody tr td{background:#d9d9d9}
 .xkt tbody tr:nth-child(even) td{background:#ececec}
 .xkt tr.tot td{background:#0068ff;color:#fff;font-weight:700}
-.xbt{display:grid;grid-template-columns:80px 1fr;gap:6px;align-items:center;height:86px;margin-bottom:30px}
-.xdn svg{display:block;width:80px;height:80px}
+.xbt{height:86px;margin-bottom:30px}
+.xdn svg{display:block;width:74px;height:74px}
 .xbtb{background:#e8e8e8;border-radius:12px;height:86px;overflow:hidden}
 .xg.xgc{background-image:none;background-color:#16365e;height:23px;line-height:23px;border-radius:12px;font-size:14px}
 .xbtv{text-align:center;padding-top:9px}
@@ -3054,7 +3057,7 @@ else mount();
 .xwrap.flow .xmr .n{font-size:7px;line-height:8px;padding:0 3px}
 .xwrap.flow .xft{grid-template-columns:1fr 1fr}
 .xwrap.flow .xft img{height:110px}
-.xwrap.flow .xkt,.xwrap.flow .xbt{margin-bottom:14px}
+.xwrap.flow .xkw,.xwrap.flow .xbt{margin-bottom:14px}
 /* present & capture */
 #xs_pres{position:fixed;inset:0;z-index:9999;background:#0b1530;overflow:hidden}
 #xs_pres .xsl{position:absolute;left:50%;top:50%;transform-origin:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
@@ -3074,8 +3077,8 @@ else mount();
 .xbz{pointer-events:none;opacity:.8}.xbs{font-size:12px;font-weight:700}
 #xs_pres .prnav button.prex{min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
 
-.xdw{position:relative;width:80px;height:80px}
-.xdl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#16365e;line-height:13px;z-index:1}
+.xdw{position:relative;width:74px;height:74px}
+.xdl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#16365e;line-height:12px;z-index:1}
 .xdl small{font-size:8.5px;font-weight:700;color:#555}
 
 </style>
@@ -3164,10 +3167,10 @@ function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2
  +'</div><div class="xft">'+ft.map(u=>'<img src="'+esc(u)+'" alt="Dokumentasi lapangan">').join('')+'</div></div>'
  // kolom 4
  +'<div class="xc4"><div class="xsq">PROGRESS FISIK – WEEK '+esc(w.minggu)+'</div>'+fisik(w)
- +'<div class="xsq">PROGRESS KEUANGAN - WEEK '+esc(w.minggu)+'</div><table class="xkt"><thead><tr><th>DIPA</th><th>RA (USD)</th><th>RI (USD)</th></tr></thead><tbody>'
+ +'<div class="xsq">PROGRESS KEUANGAN - WEEK '+esc(w.minggu)+'</div><div class="xkw"><table class="xkt"><thead><tr><th>DIPA</th><th>RA (USD)</th><th>RI (USD)</th></tr></thead><tbody>'
  +yrs.map(y=>'<tr><td>'+y+'</td><td>'+usd((K[y]||{}).ra)+'</td><td>'+usd((K[y]||{}).ri)+'</td></tr>').join('')
- +'<tr class="tot"><td>TOTAL</td><td>'+usd(w.ra_total!=null?w.ra_total:I.nilai_usd)+'</td><td>'+usd(riT)+'</td></tr></tbody></table>'
- +'<div class="xbt">'+donut(riT/(+I.nilai_usd||1)*100)+'<div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(TG.bp,3)+'%)</span></div></div></div>'
+ +'<tr class="tot"><td>TOTAL</td><td>'+usd(w.ra_total!=null?w.ra_total:I.nilai_usd)+'</td><td>'+usd(riT)+'</td></tr></tbody></table><div class="xkd">'+donut(riT/(+I.nilai_usd||1)*100)+'<span class="xkdc">RI terhadap<br>nilai kontrak</span></div></div>'
+ +'<div class="xbt"><div class="xbtb"><div class="xg xgc">Progress Belum Ditagihkan</div><div class="xbtv"><b>'+bnil+'</b><span>('+nf(TG.bp,3)+'%)</span></div></div></div>'
  +'<div class="xsq">ISU STRATEGIS &amp; USULAN</div><table class="xit"><thead><tr><th>ISU</th><th>PERMASALAHAN</th><th>TINDAK LANJUT</th></tr></thead><tbody>'
  +isu.map(r=>'<tr><td>'+esc(r.isu||'')+'</td><td>'+esc(r.permasalahan||'')+'</td><td>'+esc(r.tindak_lanjut||'')+'</td></tr>').join('')+'</tbody></table></div>'
  +'</div></div>'}
