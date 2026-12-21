@@ -3067,8 +3067,9 @@ else mount();
 .xcap{position:fixed;left:0;top:0;z-index:-5;pointer-events:none;width:1280px;height:800px}
 @media (max-width:760px){.xtb{flex-wrap:nowrap}.xtb .xsp{display:none}.xwk{flex:1 1 0;min-width:0}.xwk select{flex:1;min-width:0;width:100%}.xwk span{display:none}}
 
-.xlogo{display:flex;align-items:center;gap:10px;margin:6px 0 0 45px}
-.xlogo img{height:36px;width:auto}
+.xlogo{display:flex;align-items:center;gap:10px;margin:5px 0 0 45px}
+.xin .xlogo+.xkso{margin-top:1px}
+.xlogo img{height:31px;width:auto}
 .xin .xkso b{font-size:19px;line-height:22px}.xin .xkso em{font-size:14px;line-height:18px}
 .xib{width:42px;padding:0;justify-content:center}
 .xib svg,#xs_pres .prex svg{width:24px;height:24px}
@@ -3157,7 +3158,7 @@ function slide(D,w){const I=D.info,ms=D.milestone,ym=s=>{const m=/^(\d{4})-(\d{2
  // kolom 2
  +'<div class="xc2"><div class="xinf">'
  +'<div class="xi"><img src="xs/ic_pj.png" alt=""><div><div class="xg">PENGGUNA JASA</div><p class="xtx">'+esc(I.pengguna)+'</p></div></div>'
- +'<div class="xi xin"><div class="xg">PENYEDIA JASA KSO</div><div class="xkso"><img src="xs/ic_kso.png" alt=""><div><b>'+esc(I.kso)+'</b><em>'+esc(I.porsi)+'</em></div></div><div class="xlogo"><img src="xs/logo_kmu.png" alt="KMU"><img src="xs/logo_abi.png" alt="Abipraya"></div></div>'
+ +'<div class="xi xin"><div class="xg">PENYEDIA JASA KSO</div><div class="xlogo"><img src="xs/logo_kmu.png" alt="KMU"><img src="xs/logo_abi.png" alt="Abipraya"></div><div class="xkso"><img src="xs/ic_kso.png" alt=""><div><b>'+esc(I.kso)+'</b><em>'+esc(I.porsi)+'</em></div></div></div>'
  +'<div class="xi"><img src="xs/ic_pw.png" alt=""><div><div class="xg">PENGAWAS</div><p class="xtx">'+esc(I.pengawas)+'</p></div></div>'
  +'<div class="xi xin"><div class="xg">MASA PELAKSANAAN</div><div class="xkso"><img src="xs/ic_cal.png" alt=""><em class="xms0">'+fdS(I.mulai)+' s/d  '+fdS(I.selesai)+'</em></div></div>'
  +'<div class="xi"><img src="xs/ic_nk.png" alt=""><div><div class="xg">NILAI KONTRAK</div><p class="xnk"><b>$'+nf(I.nilai_usd)+' USD</b> <small>('+esc(I.sumber_dana)+')</small></p><p class="xnk2">Rp'+nf(I.nilai_idr)+',- <small>(kurs '+nf(I.kurs,2)+')</small></p></div></div>'
