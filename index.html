@@ -3216,6 +3216,15 @@ else mount();
 .xtrh i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .xgl{stroke:var(--bd);stroke-width:1}.xgt{fill:var(--mu);font-size:11px}
 
+/* timeline milestone: posisi lewat variabel agar tampilan sempit tidak tertutup pill nilai */
+.xmsl{--x0:47%;--xw:53%}
+.xwrap.flow .xmsl{--x0:61%;--xw:39%}
+.xwrap.flow .xmr .o span{font-size:6.5px}
+/* header tampilan sempit */
+.xwrap.flow .xht0{grid-column:1/-1;grid-row:2}
+.xwrap.flow .xhd h2{font-size:19px}
+.xwrap.flow .xsub{font-size:10px}
+
 </style>
 <script>
 /* Tab Exsum (Executive Summary progress lapangan) — dashboard SCM CWIS-05.
@@ -3283,7 +3292,7 @@ function fisik(w){const r=+w.rencana||0,{x,t}=tag(w),bw=v=>Math.max(1.2,Math.min
 function donut(p){const f=Math.max(0,Math.min(100,+p||0))/100,R=34,C=2*Math.PI*R;
  return '<div class="xdw"><span class="xdl">'+nf(f*100,1)+'%<small>RI</small></span><div class="xdn" data-xskip="donut"><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#e2e8f0" stroke-width="22"/>'
  +(f>0?'<circle cx="48" cy="48" r="'+R+'" fill="none" stroke="#1d6fd6" stroke-width="22" stroke-dasharray="'+(C*f).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 48 48)"/>':'')+'</svg></div></div>'}
-function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(x.t>y.t)-(x.t<y.t)||(x.s>y.s)-(x.s<y.s)),T0=pd(I.mulai),T1=pd(I.selesai),xp=d=>Math.max(0,Math.min(1,(pd(d)-T0)/(T1-T0))),X0=47,XW=53,mS=d=>{const q=pd(d);return BL3[q.getMonth()].toUpperCase()+' '+String(q.getFullYear()%100).padStart(2,'0')};
+function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(x.t>y.t)-(x.t<y.t)||(x.s>y.s)-(x.s<y.s)),T0=pd(I.mulai),T1=pd(I.selesai),xp=d=>Math.max(0,Math.min(1,(pd(d)-T0)/(T1-T0))),X0=47,XW=53,cx=f=>'calc(var(--x0) + var(--xw) * '+f.toFixed(4)+')',mS=d=>{const q=pd(d);return BL3[q.getMonth()].toUpperCase()+' '+String(q.getFullYear()%100).padStart(2,'0')};
  const yrs0=[];for(let y=T0.getFullYear()+1;y<=T1.getFullYear();y++)yrs0.push(y);
  const sisaW=Math.max(0,Math.round((pd(I.selesai)-pd(w.tgl))/864e5));
  const yrs=['2026','2027','2028','2029'],K=w.keu||{};let riT=0;yrs.forEach(y=>riT+=+((K[y]||{}).ri)||0);
@@ -3306,8 +3315,8 @@ function slide(D,w){const I=D.info,ms=msSched(D.milestone).slice().sort((x,y)=>(
  +'<div class="xcd"><div class="xg">NILAI KONTRAK</div><div class="xcb"><span class="xicw"><img src="xs/ic_nk.png" alt=""></span><div><p class="xnk"><b>$'+nf(I.nilai_usd)+' USD</b> <small>('+esc(I.sumber_dana)+')</small></p><p class="xnk2">Rp'+nf(I.nilai_idr)+',- <small>(kurs '+nf(I.kurs,2)+')</small></p></div></div></div>'
  +'<div class="xcd"><div class="xg">SISA WAKTU PELAKSANAAN</div><div class="xcb xcs"><span class="xicw"><img src="xs/ic_time.png" alt=""></span><b>'+sisaW+'</b><span>Hari<br>Kalender</span></div></div>'
  +'</div><div class="xg xgw xmsh">MILESTONE PEKERJAAN UTAMA</div><div class="xmsl">'
- +'<div class="xmax">'+yrs0.map(y=>'<span style="left:'+(X0+xp(y+'-01-01')*XW).toFixed(2)+'%">'+y+'</span>').join('')+'</div>'
- +ms.map(m=>{const l=X0+xp(m.s)*XW,r=X0+xp(m.t)*XW,wd=Math.max(1.2,r-l),sm=wd<24;return '<div class="xmr">'+yrs0.map(y=>'<u style="left:'+(X0+xp(y+'-01-01')*XW).toFixed(2)+'%"></u>').join('')+'<i class="o'+(sm?' sm':'')+'" style="left:'+l.toFixed(2)+'%;width:'+wd.toFixed(2)+'%"><span>'+mS(m.s)+' – '+mS(m.t)+'</span></i><i class="y"><span>'+nf(m.v)+' ('+nf(m.v/(+I.nilai_idr||1)*100,1)+'%)</span></i><i class="n"><span>'+esc(m.n.toUpperCase())+'</span></i></div>'}).join('')
+ +'<div class="xmax">'+yrs0.map(y=>'<span style="left:'+cx(xp(y+'-01-01'))+'">'+y+'</span>').join('')+'</div>'
+ +ms.map(m=>{const a0=xp(m.s),a1=xp(m.t),wd=Math.max(1.2,(a1-a0)*XW),sm=wd<24;return '<div class="xmr">'+yrs0.map(y=>'<u style="left:'+cx(xp(y+'-01-01'))+'"></u>').join('')+'<i class="o'+(sm?' sm':'')+'" style="left:'+cx(a0)+';width:calc(var(--xw) * '+Math.max(0.022,a1-a0).toFixed(4)+')"><span>'+mS(m.s)+' – '+mS(m.t)+'</span></i><i class="y"><span>'+nf(m.v)+' ('+nf(m.v/(+I.nilai_idr||1)*100,1)+'%)</span></i><i class="n"><span>'+esc(m.n.toUpperCase())+'</span></i></div>'}).join('')
  +'</div><div class="xft">'+ft.map(u=>'<img src="'+esc(u)+'" alt="Dokumentasi lapangan">').join('')+'</div></div>'
  // kolom 4
  +'<div class="xc4"><div class="xsq">PROGRESS FISIK – WEEK '+esc(w.minggu)+'</div>'+fisik(w)
