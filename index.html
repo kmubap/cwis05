@@ -3424,11 +3424,37 @@ async function pptx(st,FF){const x0=X();await x0.jsLoad('jszip.min.js','JSZip');
  const w=st.w;
  const d=s.querySelector('[data-xskip=donut]');if(d){const p=pos(d),K=w.keu||{},ri=Object.keys(K).reduce((t,y)=>t+(+(K[y]||{}).ri||0),0),v=Math.max(0,Math.min(1,ri/(+st.D.info.nilai_usd||1)));sl.addChart(x.ChartType.doughnut,[{name:'%',labels:['Ri','Sisa'],values:[v,1-v]}],{x:p.x,y:p.y,w:p.w,h:p.h,holeSize:58,layout:{x:0.02,y:0.02,w:0.96,h:0.96},chartColors:['1D6FD6','E2E8F0'],showLegend:false,showValue:false,showPercent:false,showLabel:false,dataBorder:{pt:0.5,color:'FFFFFF'}})}
  return x.write({outputType:'arraybuffer'})}
+/* PDF vektor: elemen slide digambar sebagai bentuk & teks (bukan gambar layar) */
+function rgb(c){const m=String(c||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;const a=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);const al=a.length>3?a[3]:1;if(!(al>0.02))return null;return a.slice(0,3).map(v=>Math.round(v*al+255*(1-al)))}
+function pdfSlide(doc,s,w){const B=s.getBoundingClientRect(),X=v=>v-B.left,Y=v=>v-B.top;
+ const fill=c=>doc.setFillColor(c[0],c[1],c[2]),stroke=c=>doc.setDrawColor(c[0],c[1],c[2]);
+ const rad=(cs,k,r)=>{let v=parseFloat(cs['border'+k+'Radius'])||0;if(String(cs['border'+k+'Radius']).endsWith('%'))v=Math.min(r.width,r.height)*v/100;return Math.min(v,r.width/2,r.height/2)};
+ const box=(r,cs)=>{const bg=rgb(cs.backgroundColor),tl=rad(cs,'TopLeft',r),tr=rad(cs,'TopRight',r),bl=rad(cs,'BottomLeft',r),br=rad(cs,'BottomRight',r),x=X(r.left),y=Y(r.top),W=r.width,H=r.height;
+  const S=['Top','Right','Bottom','Left'].map(k=>({w:parseFloat(cs['border'+k+'Width'])||0,c:rgb(cs['border'+k+'Color']),st:cs['border'+k+'Style']})).map(o=>o.w>0&&o.c&&o.st!=='none'&&o.st!=='hidden'?o:null);
+  const uni=S.every(o=>o)&&S.every(o=>o.w===S[0].w&&o.c.join()===S[0].c.join()),R=Math.max(tl,tr,bl,br);
+  if(bg){fill(bg);if(R>0.5){doc.roundedRect(x,y,W,H,R,R,'F');if(!tl&&!tr&&(bl||br))doc.rect(x,y,W,H/2,'F');if(!bl&&!br&&(tl||tr))doc.rect(x,y+H/2,W,H/2,'F');if(!tr&&!br&&(tl||bl))doc.rect(x+W/2,y,W/2,H,'F');if(!tl&&!bl&&(tr||br))doc.rect(x,y,W/2,H,'F')}else doc.rect(x,y,W,H,'F')}
+  if(uni){stroke(S[0].c);doc.setLineWidth(S[0].w);if(S[0].st==='dashed')doc.setLineDashPattern([4,3],0);if(R>0.5)doc.roundedRect(x+S[0].w/2,y+S[0].w/2,W-S[0].w,H-S[0].w,R,R,'S');else doc.rect(x+S[0].w/2,y+S[0].w/2,W-S[0].w,H-S[0].w,'S');doc.setLineDashPattern([],0);return}
+  S.forEach((o,i)=>{if(!o)return;stroke(o.c);doc.setLineWidth(o.w);if(o.st==='dashed')doc.setLineDashPattern([4,3],0);const h=o.w/2;
+   if(i===0)doc.line(x,y+h,x+W,y+h);if(i===1)doc.line(x+W-h,y,x+W-h,y+H);if(i===2)doc.line(x,y+H-h,x+W,y+H-h);if(i===3)doc.line(x+h,y,x+h,y+H);doc.setLineDashPattern([],0)})};
+ const pseudo=(e,cs)=>{for(const ps of ['::before','::after']){const q=getComputedStyle(e,ps);if(!q.content||q.content==='none'||q.display==='none')continue;const bg=rgb(q.backgroundColor),bl=parseFloat(q.borderLeftWidth)||0,bc=rgb(q.borderLeftColor);if(!bg&&!(bl&&bc))continue;
+  const r=e.getBoundingClientRect(),l=parseFloat(q.left),t=parseFloat(q.top),W=parseFloat(q.width),H=parseFloat(q.height);if(isNaN(l)||isNaN(t))continue;const x=X(r.left)+(parseFloat(cs.borderLeftWidth)||0)+l,y=Y(r.top)+(parseFloat(cs.borderTopWidth)||0)+t;
+  if(bg&&W>0&&H>0){fill(bg);doc.rect(x,y,W,H,'F')}if(bl&&bc&&H>0){stroke(bc);doc.setLineWidth(bl);if(q.borderLeftStyle==='dashed')doc.setLineDashPattern([4,3],0);doc.line(x+bl/2,y,x+bl/2,y+H);doc.setLineDashPattern([],0)}}};
+ const text=(n,cs)=>{const t0=n.textContent;if(!t0.trim())return;const up=cs.textTransform==='uppercase',fs=parseFloat(cs.fontSize),c=rgb(cs.color)||[0,0,0],wt=+cs.fontWeight||400,it=cs.fontStyle==='italic',ls=parseFloat(cs.letterSpacing)||0;
+  doc.setFont('helvetica',(wt>=600?'bold':'')+(it?'italic':'')||'normal');doc.setFontSize(fs*0.75);doc.setTextColor(c[0],c[1],c[2]);
+  const W=[],re=/\S+/g;let m;while((m=re.exec(t0))){const rg=document.createRange();rg.setStart(n,m.index);rg.setEnd(n,m.index+m[0].length);const rs=[...rg.getClientRects()].filter(q=>q.width>0);if(!rs.length)continue;W.push({a:m.index,b:m.index+m[0].length,l:rs[0].left,t:rs[0].top,h:rs[0].height})}
+  const L=[];W.forEach(o=>{const p=L[L.length-1];if(p&&Math.abs(p.t-o.t)<o.h*0.5)p.b=o.b;else L.push({...o})});
+  L.forEach(o=>{let tx=t0.slice(o.a,o.b).replace(/\s+/g,' ');if(up)tx=tx.toUpperCase();doc.text(tx,X(o.l),Y(o.t)+(o.h-fs*1.15)/2+fs*0.905,{baseline:'alphabetic',charSpace:ls*0.75})})};
+ const img=(e,r)=>{try{const cv=document.createElement('canvas');cv.width=e.naturalWidth;cv.height=e.naturalHeight;cv.getContext('2d').drawImage(e,0,0);const png=/\.png($|\?)/i.test(e.src)||e.src.startsWith('data:image/png');doc.addImage(cv.toDataURL(png?'image/png':'image/jpeg',0.92),png?'PNG':'JPEG',X(r.left),Y(r.top),r.width,r.height,undefined,'FAST')}catch(_){}};
+ const donut=e=>{const r=e.getBoundingClientRect(),cx=X(r.left)+r.width/2,cy=Y(r.top)+r.height/2,ro=r.width/2*(45/48),ri=r.width/2*(23/48),K=w.keu||{},ri0=Object.keys(K).reduce((t,y)=>t+(+(K[y]||{}).ri||0),0),f=Math.max(0,Math.min(1,ri0/(+data().info.nilai_usd||1)));
+  fill([226,232,240]);doc.circle(cx,cy,ro,'F');if(f>0){const P=[[cx,cy]],n=Math.max(4,Math.ceil(f*96));for(let k=0;k<=n;k++){const a=-Math.PI/2+2*Math.PI*f*k/n;P.push([cx+ro*Math.cos(a),cy+ro*Math.sin(a)])}fill([29,111,214]);const seg=P.slice(1).map((p,k)=>[p[0]-P[k][0],p[1]-P[k][1]]);doc.lines(seg,P[0][0],P[0][1],[1,1],'F',true)}fill([255,255,255]);doc.circle(cx,cy,ri,'F')};
+ const walk=e=>{const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;if(e.dataset&&e.dataset.xskip==='donut'){donut(e);return}const r=e.getBoundingClientRect();
+  if(e!==s)box(r,cs);pseudo(e,cs);if(e.tagName==='IMG'){if(r.width>0)img(e,r);return}if(e.tagName==='svg'||e.tagName==='SVG')return;
+  const zi=n=>{if(n.nodeType!==1)return 0;const z=parseInt(getComputedStyle(n).zIndex);return isNaN(z)?0:z};[...e.childNodes].map((n,k)=>[n,k]).sort((p,q)=>zi(p[0])-zi(q[0])||p[1]-q[1]).forEach(([n])=>{if(n.nodeType===3)text(n,cs);else if(n.nodeType===1)walk(n)})};
+ doc.setFillColor(255,255,255);doc.rect(0,0,1280,800,'F');walk(s)}
 async function exp(fmt,btn){if(btn.dataset.busy)return;btn.dataset.busy='1';const lbl=btn.innerHTML,msg=t=>{if(t===lbl){btn.innerHTML=lbl;btn.classList.remove('xbz')}else{btn.innerHTML='<span class="xbs">'+t+'</span>';btn.classList.add('xbz')}},x0=X();let st=null;
  try{msg('…');st=await stage();const nm=fname(st.w);
   if(fmt==='pptx'){const FF='Arial';const buf=await pptx(st,FF);await x0.xlSave(nm+'.pptx',buf)}
-  else{const h2c=await x0.jsLoad('html2canvas.min.js','html2canvas');const cv=await h2c(st.s,{scale:2,backgroundColor:'#ffffff',width:1280,height:800,windowWidth:1280,windowHeight:800,logging:false});
-   const J=await x0.jsLoad('jspdf.umd.min.js','jspdf');const doc=new J.jsPDF({orientation:'landscape',unit:'px',format:[1280,800],hotfixes:['px_scaling'],compress:true});doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,1280,800);await x0.xlSave(nm+'.pdf',doc.output('arraybuffer'))}
+  else{const J=await x0.jsLoad('jspdf.umd.min.js','jspdf');const doc=new J.jsPDF({orientation:'landscape',unit:'px',format:[1280,800],hotfixes:['px_scaling'],compress:true});pdfSlide(doc,st.s,st.w);await x0.xlSave(nm+'.pdf',doc.output('arraybuffer'))}
   msg('✓');setTimeout(()=>msg(lbl),1500)}catch(e){console.error(e);msg('Gagal');setTimeout(()=>msg(lbl),2500)}finally{if(st)st.h.remove();delete btn.dataset.busy}}
 
 if(location.hash==='#exsum'||!/^#(pengadaan|tagihan|eva)$/.test(location.hash))setTimeout(()=>{window.xsLoad();const r=$('root');if(r){r.hidden=false;const m=document.querySelector('main.ct'),p=document.getElementById('pg_root');if(m)m.hidden=true;if(p)p.hidden=true;document.body.dataset.view='exsum'}},0);else mount();
