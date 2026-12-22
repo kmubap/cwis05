@@ -3678,5 +3678,77 @@ if(location.hash==='#exsum'||!/^#(pengadaan|tagihan|eva)$/.test(location.hash))s
 })();
 
 </script>
+
+<style id="kv">/* ===== Tema Kovra: palet, tipografi & komponen ===== */
+@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(xs/archivo.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(xs/archivo-ext.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+.tf{--kv-side:#0c0f1f;--kv-side2:#161a31;--kv-sline:#1f2442;--kv-stext:#9ea4c6;--lime:#c4f04b;--pr2:#8555ef;
+ --bg:#080a13;--sf:#10132a;--sb:#161a34;--sb3:#1d2240;--bd:#22284a;--bd2:#2e3560;--tx:#a9afcf;--hd:#eef0fb;--mu:#8e95b8;--pr:#857bff;--prs:#221e4e;--prl:rgba(133,123,255,.22);--c1:#857bff;--c2:#52b2ff;--c3:#2fd39d;--c5:#ffb84d;--ok:#2fd39d;--okt:#2fd39d;--wr:#ffb84d;--bad:#ff6679;--badt:#ff6679;--mini:#161a34;--sh:none;--oks:#0e2c25;--wrs:#372911;--bads:#38171f;--sks:#10263b;
+ font-family:"Archivo Variable",Archivo,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.tf.tf-light{--bg:#f2f3f8;--sf:#fff;--sb:#f7f8fc;--sb3:#eef0f7;--bd:#e6e8f1;--bd2:#d3d7e5;--tx:#4b5272;--hd:#0e1122;--mu:#626988;--pr:#5b4df5;--prs:#eeecff;--prl:rgba(91,77,245,.16);--c1:#5b4df5;--c2:#2b97ef;--c3:#10b57f;--c5:#f4a21e;--ok:#10b57f;--okt:#067652;--wr:#d98a0b;--bad:#ef4459;--badt:#cc2238;--mini:#f7f8fc;--sh:none;--oks:#e2f7ef;--wrs:#fef3df;--bads:#fde9ec;--sks:#e5f2fd}
+html:has(body.tf){background:#080a13}html:has(body.tf-light){background:#f2f3f8;--sbh:#5b4df5}
+.tf,.tf body{background:var(--bg)}
+/* header gelap ala sidebar Kovra */
+.tf:is(body,#kvx) .hdr{background:var(--kv-side);border-bottom:1px solid var(--kv-sline);backdrop-filter:none;--hd:#fff;--mu:var(--kv-stext);--sb:var(--kv-side2);--bd:var(--kv-sline)}
+.tf:is(body,#kvx) .hdr .hsr{border-radius:12px;height:42px}.tf:is(body,#kvx) .hdr .hsr input{color:#fff}
+.tf:is(body,#kvx) .hdr .jtc,.tf:is(body,#kvx) .hdr .clk{border-radius:12px;height:42px}
+.tf:is(body,#kvx) .hdr .ib{border-radius:10px;background:var(--kv-side2);color:var(--kv-stext);width:40px;height:40px}.tf:is(body,#kvx) .hdr .ib:hover{background:var(--kv-sline);color:#fff}
+.tf:is(body,#kvx) .hdr .clk svg{color:var(--lime)}
+.tf:is(body,#kvx) .hdr .jtc.bad{background:color-mix(in srgb,var(--bad) 16%,var(--kv-side2));border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.tf:is(body,#kvx) .hdr .bdg{box-shadow:0 0 0 2px var(--kv-side)}
+/* navigasi tampilan: pita gelap, aktif gradien ungu */
+.tf:is(body,#kvx) .vnav{margin-top:0;max-width:none;padding:10px clamp(12px,3vw,28px) 12px;background:var(--kv-side);border-bottom:1px solid var(--kv-sline)}
+.tf:is(body,#kvx) .vnav a{border:0;background:transparent;color:var(--kv-stext);border-radius:10px;min-height:40px;font-weight:600;transition:background .15s,color .15s}
+.tf:is(body,#kvx) .vnav a:hover{background:var(--kv-side2);color:#fff}
+.tf:is(body,#kvx) .vnav a[aria-current="page"]{color:#fff;background:linear-gradient(270deg,var(--pr),var(--pr2));font-weight:700;box-shadow:0 6px 18px -6px color-mix(in srgb,var(--pr) 70%,transparent)}
+.tf:is(body,#kvx) .vnav a[aria-current="page"] svg{color:var(--lime)}
+.tf:is(body,#kvx) .vnav>:last-child:not([data-view]){color:var(--kv-stext)}
+/* kartu */
+.tf:is(body,#kvx) .card{border-radius:16px;box-shadow:none;border:1px solid var(--bd);background:var(--sf)}
+.tf:is(body,#kvx) .card h2{font-size:16px;font-weight:700;letter-spacing:.1px;color:var(--hd)}
+.tf:is(body,#kvx) .hic{border-radius:12px;background:var(--prs);color:var(--pr)}
+.tf.tf-light:is(body,#kvx) .hic{color:#4234d6}
+/* judul halaman */
+.tf:is(body,#kvx) .ttl{font-weight:800;font-stretch:118%;letter-spacing:-.01em}
+.tf:is(body,#kvx) .crumb b{color:var(--pr);font-weight:600}
+.tf:is(body,#kvx) .tsub{color:var(--mu)}
+/* hero ringkasan (kartu .ov) */
+.tf:is(body,#kvx) .card.ov{border-radius:20px;border:0;color:#fff;--hd:#fff;--tx:#c9cde8;--mu:#9ea4c6;--mini:rgba(255,255,255,.055);--sb:rgba(255,255,255,.08);--bd:rgba(255,255,255,.12);--prl:rgba(255,255,255,.12);--okt:#2fd39d;--ok:#2fd39d;--wr:#ffb84d;--badt:#ff8a9a;--bad:#ff6679;--pr:#a79fff;
+ background:radial-gradient(70% 95% at 100% 0%,color-mix(in srgb,#5b4df5 75%,transparent),transparent 72%),radial-gradient(45% 70% at 0% 100%,color-mix(in srgb,#c4f04b 14%,transparent),transparent 70%),linear-gradient(160deg,#171a3d,#0c0f1f)}
+.tf:is(body,#kvx) .card.ov::before,.tf:is(body,#kvx) .card.ov::after{opacity:.5}
+.tf:is(body,#kvx) .card.ov .pills .pill:first-child{background:var(--lime);color:#0e1122;border-color:transparent}
+.tf:is(body,#kvx) .card.ov .mini{backdrop-filter:blur(6px);border-radius:14px}
+.tf:is(body,#kvx) .card.ov h2,.tf:is(body,#kvx) .card.ov .ovh{font-stretch:112%}
+/* angka KPI */
+.tf:is(body,#kvx) .mv,.tf:is(body,#kvx) .ov .mv{font-weight:800;font-stretch:115%;letter-spacing:-.02em}
+.tf:is(body,#kvx) .num{font-variant-numeric:tabular-nums}
+/* badge / pill: gaya k-badge */
+.tf:is(body,#kvx) .pill{border-radius:999px;border:0;background:var(--sb);font-weight:600;height:24px;padding:0 10px}
+.tf:is(body,#kvx) .pill.ok{background:var(--oks);color:var(--okt)}.tf:is(body,#kvx) .pill.wr{background:var(--wrs);color:var(--wr)}.tf:is(body,#kvx) .pill.bad{background:var(--bads);color:var(--badt)}
+/* tombol */
+.tf:is(body,#kvx) .btn{border-radius:10px;min-height:38px;font-weight:700;background:var(--sf);border-color:var(--bd2);color:var(--hd)}
+.tf:is(body,#kvx) .btn:hover{background:var(--sb);border-color:var(--bd2);color:var(--hd)}
+.tf:is(body,#kvx) .btn.pri,.tf:is(body,#kvx) .btn.primary{background:var(--pr);border-color:transparent;color:#fff}
+.tf:is(body,#kvx) .cbt{border-radius:10px;font-weight:700}
+/* tab & segmented: gaya k-tabs */
+.tf:is(body,#kvx) .tabs{border-bottom:0;padding-bottom:0;gap:2px;background:var(--sb3);border-radius:10px;padding:3px;display:inline-flex;max-width:100%;overflow-x:auto}
+.tf:is(body,#kvx) .tab{border-radius:8px;min-height:32px;color:var(--mu);font-weight:600;border:1px solid transparent}
+.tf:is(body,#kvx) .tab[aria-selected="true"]{background:var(--sf);color:var(--hd);border-color:var(--bd);font-weight:700;box-shadow:0 1px 2px rgba(14,17,34,.06)}
+.tf:is(body,#kvx) .seg{border-radius:10px;background:var(--sb3);border:0;padding:3px;gap:2px}
+.tf:is(body,#kvx) .seg button{border-radius:8px;height:28px;border:0!important}
+.tf:is(body,#kvx) .seg button[aria-pressed=true]{background:var(--sf);color:var(--hd);box-shadow:0 1px 2px rgba(14,17,34,.08)}
+/* tabel: gaya k-table */
+.tf:is(body,#kvx) .tbl th{font-size:11px;letter-spacing:.6px;text-transform:uppercase;font-weight:700;color:var(--mu);background:var(--sb);border-bottom:1px solid var(--bd)}
+.tf:is(body,#kvx) .tbl thead th{background:var(--sb)}
+.tf:is(body,#kvx) .tbl tbody tr:hover td{background:var(--sb)}
+.tf:is(body,#kvx) .tbl td{border-bottom-color:var(--bd)}
+/* kalender */
+.tf:is(body,#kvx) .cd{border-radius:10px}.tf:is(body,#kvx) .cd.td .dn{background:var(--pr);color:#fff}
+/* panel & overlay */
+.tf:is(body,#kvx) .np,.tf:is(body,#kvx) #sheet,.tf:is(body,#kvx) .ovw,.tf:is(body,#kvx) .pg-sh{border-radius:18px}
+.tf:is(body,#kvx) .np{box-shadow:0 24px 48px -12px rgba(8,10,19,.35)}
+/* scrollbar */
+.tf:is(body,#kvx) ::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:99px}
+</style>
 </body>
 </html>
