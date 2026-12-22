@@ -109,11 +109,6 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
 .kalD>.kdi{position:absolute;inset:0;overflow:auto;padding:14px}
 @media(max-width:900px){.kal2{grid-template-columns:1fr}.kalD{min-height:0}.kalD>.kdi{position:static;max-height:none}}
 
-/* kalender tagihan = kalender procurement */
-.tcal{margin-bottom:20px}.tcal.calc{contain:none;min-height:0;display:block}
-.tcal .cal{flex:none}.tcal .cd{min-height:54px;overflow:visible}
-.g3.g3one{grid-template-columns:minmax(0,1fr)}
-
 .kdlt{color:var(--bad);border-top:1px solid var(--bd);padding-top:10px;margin-top:14px}
 </style>
 </head>
@@ -265,10 +260,9 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
 .wkc{display:flex;align-items:stretch;gap:6px;height:320px;padding-top:4px}.wcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}.wcol .wb{flex:1;width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--bd) 45%,transparent);overflow:hidden}.wcol .wb i{display:block;width:100%}.wcol .wb i.p{background:var(--ok)}.wcol .wb i.l{background:var(--bad)}.wcol .wb i.u{background:var(--wr)}.wcol .wv{font-size:10.5px;color:var(--hd);font-weight:700;white-space:nowrap;min-height:14px;font-variant-numeric:tabular-nums}.wcol .wl{font-size:10.5px;color:var(--mu);white-space:nowrap}.wcol.wclk{cursor:pointer}.wcol.wclk:hover .wb,.wcol.wclk:focus-visible .wb{outline:2px solid var(--ok);outline-offset:2px}.wcol.wclk:focus-visible{outline:none}.wcol.cur .wl{color:var(--pr);font-weight:800}.wcol.cur .wb{outline:2px solid color-mix(in srgb,var(--pr) 60%,transparent);outline-offset:2px}.wleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--mu)}.wleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.wleg i.p{background:var(--ok)}.wleg i.l{background:var(--bad)}.wleg i.u{background:var(--wr)}.wleg .num{margin-left:auto;color:var(--hd);font-weight:700}
 .empty{border:1px dashed var(--bd2);border-radius:14px;color:var(--mu);font-size:13px;text-align:center;padding:22px 14px}
 </style>
-<section class="card calc tcal"><div class="ch"><div><h2><span class="hic"><svg viewBox="0 0 24 24" class="s"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg></span>Kalender Jatuh Tempo</h2><p id="calS">Libur nasional &amp; cuti bersama SKB 3 Menteri</p></div><div class="cnav"><button type="button" class="ib" data-cal="-1" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" class="s"><path d="M15 6l-6 6 6 6"/></svg></button><b id="calM"></b><button type="button" class="ib" data-cal="1" aria-label="Bulan berikutnya" id="calNx"><svg viewBox="0 0 24 24" class="s"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="cbt" data-cal="0">Hari Ini</button></div></div><div id="rek"></div></section>
-<div class="g3 g3one">
+<div class="g3">
  <section class="card"><div class="ch"><div><h2><span class="hic"><svg viewBox="0 0 24 24" class="s"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span>Antrean Jatuh Tempo</h2><p>Belum dibayar, terdekat di atas</p></div></div><ul class="dq" id="due"></ul></section>
-
+ <section class="card calc"><div class="ch"><div><h2><span class="hic"><svg viewBox="0 0 24 24" class="s"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg></span>Kalender Jatuh Tempo</h2><p id="calS">Libur nasional &amp; cuti bersama SKB 3 Menteri</p></div><div class="cnav"><button type="button" class="ib" data-cal="-1" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" class="s"><path d="M15 6l-6 6 6 6"/></svg></button><b id="calM"></b><button type="button" class="ib" data-cal="1" aria-label="Bulan berikutnya" id="calNx"><svg viewBox="0 0 24 24" class="s"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="cbt" data-cal="0">Hari Ini</button></div></div><div id="rek"></div></section>
 </div>
 
 <style>
@@ -656,7 +650,7 @@ const LIBUR={'2026-01-01':'Tahun Baru 2026 Masehi','2026-01-16':'Isra Mikraj Nab
 '2027-01-01':'Tahun Baru 2027 Masehi','2027-01-05':'Isra Mikraj Nabi Muhammad SAW','2027-02-06':'Tahun Baru Imlek 2578 Kongzili','2027-03-08':'Hari Suci Nyepi (Tahun Baru Saka 1949)','2027-03-10':'Idulfitri 1448 H','2027-03-11':'Idulfitri 1448 H','2027-03-26':'Wafat Yesus Kristus','2027-03-28':'Kebangkitan Yesus Kristus (Paskah)','2027-05-01':'Hari Buruh Internasional','2027-05-06':'Kenaikan Yesus Kristus','2027-05-17':'Iduladha 1448 H','2027-05-20':'Hari Raya Waisak 2571 BE','2027-06-01':'Hari Lahir Pancasila','2027-06-06':'1 Muharam Tahun Baru Islam 1449 H','2027-08-15':'Maulid Nabi Muhammad SAW','2027-08-17':'Proklamasi Kemerdekaan RI','2027-12-25':'Kelahiran Yesus Kristus (Natal)','2027-12-26':'Isra Mikraj Nabi Muhammad SAW'};
 const CUTI={'2026-02-16':'Cuti bersama Imlek','2026-03-18':'Cuti bersama Nyepi','2026-03-20':'Cuti bersama Idulfitri','2026-03-23':'Cuti bersama Idulfitri','2026-03-24':'Cuti bersama Idulfitri','2026-05-15':'Cuti bersama Kenaikan Yesus Kristus','2026-05-28':'Cuti bersama Iduladha','2026-12-24':'Cuti bersama Natal',
 '2027-02-05':'Cuti bersama Imlek','2027-03-09':'Cuti bersama Idulfitri','2027-03-12':'Cuti bersama Idulfitri','2027-03-15':'Cuti bersama Idulfitri','2027-03-25':'Cuti bersama Wafat Yesus Kristus','2027-05-18':'Cuti bersama Iduladha','2027-05-19':'Cuti bersama Waisak','2027-12-24':'Cuti bersama Natal'};
-let calM=null,calS=null;
+let calM=null;
 function calR(open){
  if(!calM)calM=iso(today).slice(0,7);
  const [y,m]=calM.split('-').map(Number),f=new Date(y,m-1,1),nd=new Date(y,m,0).getDate(),st=f.getDay(),tk=iso(today);
@@ -666,22 +660,15 @@ function calR(open){
  const prevN=new Date(y,m-1,0).getDate();
  for(let i=0;i<st;i++)h+='<div class="cd x"><span class="dn">'+(prevN-st+1+i)+'</span></div>';
  for(let d=1;d<=nd;d++){const k=calM+'-'+String(d).padStart(2,'0'),wd=(st+d-1)%7,lb=LIBUR[k],cb=CUTI[k],du=D[k];
-  const cls='cd'+(wd===0?' su':'')+(lb?' hl':cb?' cb':'')+(k===tk?' td':'')+(calS&&k===calS&&k!==tk?' ksel':'')+(du?(du.some(r=>days(r.tgl_jatuh_tempo)<0)?' due':' kpn'):'');
+  const cls='cd'+(wd===0?' su':'')+(lb?' hl':cb?' cb':'')+(k===tk?' td':'')+(du?' due':'');
   const tt=[lb,cb,du?du.length+' tagihan jatuh tempo · DPP '+rp(sum(du,dpp))+' · klik untuk daftar':''].filter(Boolean).join(' · ');
   h+='<div class="'+cls+'"'+(du?' role="button" tabindex="0" data-day="'+k+'"':'')+(tt?' title="'+esc(tt)+'"':'')+'><span class="dn">'+d+'</span>'+(lb||cb?'<span class="hn">'+esc((lb||cb).replace('Cuti bersama','Cuti'))+'</span>':'')+(du?'<span class="dc">'+du.length+' · '+esc(rpS(sum(du,dpp)).replace('Rp ',''))+'</span>':'')+'</div>'}
  const tail=(7-(st+nd)%7)%7;for(let i=1;i<=tail;i++)h+='<div class="cd x"><span class="dn">'+i+'</span></div>';
- h+='</div><div class="cleg"><span><i style="box-shadow:inset 0 0 0 2.5px #ef4444"></i>Lewat jatuh tempo</span><span><i style="box-shadow:inset 0 0 0 2.5px #f59e0b"></i>Jatuh tempo (belum dibayar)</span><span><i style="background:var(--bad)"></i>Libur / Minggu</span><span><i style="background:#f97316"></i>Cuti bersama</span><span><i style="box-shadow:inset 0 0 0 2px var(--pr)"></i>Hari ini</span></div>';
+ h+='</div><div class="cleg"><span><i style="box-shadow:inset 0 0 0 2.5px #ef4444"></i>Jatuh tempo (belum dibayar)</span><span><i style="background:var(--bad)"></i>Libur / Minggu</span><span><i style="background:#f97316"></i>Cuti bersama</span><span><i style="box-shadow:inset 0 0 0 2px var(--pr)"></i>Hari ini</span></div>';
  const H=Object.keys({...LIBUR,...CUTI}).filter(k=>k.slice(0,7)===calM).sort();
  h+=H.length?'<ul class="chl">'+H.map(k=>'<li><b>'+(+k.slice(8))+'</b><span class="'+(LIBUR[k]?'h':'c')+'">'+esc(LIBUR[k]||CUTI[k])+'</span></li>').join('')+'</ul>':(+y>2027||+y<2026?'<ul class="chl"><li>Data libur nasional tahun '+y+' belum tersedia.</li></ul>':'<ul class="chl"><li>Tidak ada libur nasional / cuti bersama bulan ini.</li></ul>');
- $('rek').innerHTML='<div class="kal2"><div class="kalL">'+h+'</div><aside class="kalD" aria-live="polite"><div class="kdi">'+calSide(open)+'</div></aside></div>'}
-function calSide(open){const tk=iso(today),k=calS||tk,d=pd(k),HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],O=open||rows.filter(isOpen),by=z=>O.filter(r=>r.tgl_jatuh_tempo===z).sort((x,y)=>dpp(y)-dpp(x));
- const it=L=>'<ul class="kdl">'+L.map(r=>{const x=days(r.tgl_jatuh_tempo),st=x<0?'<span class="kst bad">'+(-x)+' hari terlambat</span>':'<span class="kst wr">'+(x===0?'Jatuh tempo hari ini':'H-'+x)+'</span>';return'<li tabindex="0" data-open="'+esc(r._id)+'"><b>'+esc(r.rekanan)+'</b><small>'+esc(r.uraian||'')+(r.no_bap||r.no_invoice?' · '+esc(r.no_bap||r.no_invoice):'')+'</small><small>Dibayarkan '+esc(rp(bayar(r)))+'</small>'+st+'</li>'}).join('')+'</ul>';
- const L=by(k);let h='<div class="kdh"><p class="dsub">'+(k===tk?'Hari ini':'Tanggal dipilih')+'</p><h3>'+HR[d.getDay()]+', '+d.getDate()+' '+BLNF[d.getMonth()]+' '+d.getFullYear()+'</h3>'+(LIBUR[k]||CUTI[k]?'<small class="kdhl">'+esc(LIBUR[k]||CUTI[k])+'</small>':'')+(k!==tk?'<button type="button" class="cbt" data-day="'+tk+'">Kembali ke hari ini</button>':'')+'</div>';
- h+=L.length?'<p class="kdc">'+L.length+' tagihan jatuh tempo · DPP '+esc(rpS(sum(L,dpp)))+'</p>'+it(L):'<p class="kde">Tidak ada tagihan yang jatuh tempo pada tanggal ini.</p>';
- if(!L.length){const nx=[...new Set(O.map(r=>r.tgl_jatuh_tempo).filter(z=>z&&z>k))].sort()[0];if(nx){const n=pd(nx);h+='<p class="kdc">Berikutnya · '+n.getDate()+' '+BLNF[n.getMonth()]+' '+n.getFullYear()+'</p>'+it(by(nx))}}
- const LT=O.filter(r=>r.tgl_jatuh_tempo&&r.tgl_jatuh_tempo<tk&&r.tgl_jatuh_tempo!==k).sort((x,y)=>x.tgl_jatuh_tempo.localeCompare(y.tgl_jatuh_tempo));if(LT.length)h+='<p class="kdc kdlt">Terlambat · '+LT.length+' tagihan · DPP '+esc(rpS(sum(LT,dpp)))+'</p>'+it(LT);
- return h}
-function calNav(v){if(v==0){calM=iso(today).slice(0,7);calS=null}else{const [y,m]=calM.split('-').map(Number),d=new Date(y,m-1+v,1);calM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}calR()}
+ $('rek').innerHTML=h}
+function calNav(v){if(v==0)calM=iso(today).slice(0,7);else{const [y,m]=calM.split('-').map(Number),d=new Date(y,m-1+v,1);calM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}calR()}
 function showDay(k){openId=null;view={t:'day',k};const L=rows.filter(r=>isOpen(r)&&r.tgl_jatuh_tempo===k).sort((x,y)=>dpp(y)-dpp(x));if(!L.length){closeSheet();return}
  const d=days(k);let h=shHead('Jatuh tempo · '+L.length+' tagihan',fd(k)+(LIBUR[k]?' · '+LIBUR[k]:CUTI[k]?' · '+CUTI[k]:''));
  h+='<ul class="kl" style="margin-bottom:6px"><li style="cursor:default">'+nums([['Total DPP',esc(rp(sum(L,dpp)))],['Dibayarkan (bersih)',esc(rp(sum(L,bayar)))],['Jumlah tagihan',L.length+''],['Status',d<0?dueTxt(d):d===0?'jatuh tempo hari ini':d+' hari lagi']])+'</li></ul>';
@@ -750,7 +737,7 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('#np'))setNp(false);
  const rk=e.target.closest('[data-rek]');if(rk){setNp(false);showRek(rk.dataset.rek);return}
  const cn=e.target.closest('[data-cal]');if(cn){calNav(+cn.dataset.cal);return}
- const dy=e.target.closest('[data-day]');if(dy){calS=dy.dataset.day;if(calS.slice(0,7)!==calM)calM=calS.slice(0,7);calR();return}
+ const dy=e.target.closest('[data-day]');if(dy){setNp(false);showDay(dy.dataset.day);return}
  const wkc=e.target.closest('[data-wk]');if(wkc){setNp(false);showWk(wkc.dataset.wk);return}
  const kn=e.target.closest('[data-kon]');if(kn){setNp(false);showKon(kn.dataset.kon);return}
  const o=e.target.closest('[data-open]');if(o){setNp(false);setJt(false);sheet(o.dataset.open);return}
