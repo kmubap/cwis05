@@ -1805,7 +1805,7 @@ const fd=s=>{const d=pd(s);return d?d.getDate()+' '+BLN[d.getMonth()]+' '+d.getF
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const days=s=>{const d=pd(s);return d?Math.round((d-today)/864e5):null};
-const STG=[['rup','RUP / Rencana'],['dok','Dokumen Pemilihan'],['spph','SPPH / Undangan'],['aan','Aanwijzing'],['pnw','Penawaran Masuk'],['eval','Evaluasi Penawaran'],['nego','Klarifikasi & Negosiasi'],['setuju','Persetujuan Penunjukan'],['tetap','Penetapan Pemenang'],['kontrak','Kontrak']],NK=STG.length,LP=STG.findIndex(z=>z[0]==='pnw')+1,LN=STG.findIndex(z=>z[0]==='nego')+1;
+const STG=[['rup','RUP / Rencana'],['dok','Dokumen Pemilihan'],['spph','SPPH / Undangan'],['aan','Aanwijzing'],['pnw','Submit Penawaran'],['eval','Evaluasi Penawaran'],['nego','Klarifikasi & Negosiasi'],['setuju','Persetujuan Penunjukan'],['tetap','Penetapan Pemenang'],['kontrak','Kontrak']],NK=STG.length,LP=STG.findIndex(z=>z[0]==='pnw')+1,LN=STG.findIndex(z=>z[0]==='nego')+1;
 const CK=['U','M','A','S'],COL={U:'var(--c5)',M:'var(--c1)',A:'var(--c2)',S:'var(--c4)'},LBL={U:'Upah',M:'Material',A:'Alat',S:'Subkontraktor'};
 let ROWS=null,UPOK=false,ASX=null,IT=[],BILLS=[],db=null,openK=null,tab='',stF=null;
 const num=v=>{v=String(v??'').trim().replace(/\s|Rp/gi,'');if(!v)return 0;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return +v||0};
@@ -1895,7 +1895,7 @@ function kxRender(){const b=document.getElementById('pg_kxb');if(!b)return;const
 
 /* ===== Schedule procurement & rencana pengadaan (dari Weekly Schedule laporan mingguan) ===== */
 let SC=null,rnTab='bk',rnRg=6,rnKon=false;
-const RNS=[['rup','RUP'],['dok','Dok. Pemilihan / SPPH'],['aan','Aanwijzing'],['pnw','Penawaran masuk'],['eval','Evaluasi'],['nego','Klarifikasi & nego'],['setuju','Persetujuan KM'],['tetap','Penetapan'],['kontrak','Kontrak']];
+const RNS=[['rup','RUP'],['dok','Dok. Pemilihan / SPPH'],['aan','Aanwijzing'],['pnw','Submit Penawaran'],['eval','Evaluasi'],['nego','Klarifikasi & nego'],['setuju','Persetujuan KM'],['tetap','Penetapan'],['kontrak','Kontrak']];
 const RNJ={U:'Upah',M:'Material',A:'Alat',S:'Subkontraktor'};
 const dAdd=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const fds=d=>d?d.getDate()+' '+BLN[d.getMonth()]+' '+String(d.getFullYear()).slice(2):'–';
@@ -2082,7 +2082,7 @@ function xlRencana(){const L=window.__rnF||rnData(),D=d=>d?fds(d):'';
  const tl=rnTab==='act'?'perlu tindakan':rnTab==='bk'?'belum kontrak':rnTab==='kon'?'selesai':'semua';
  return{file:'Rencana Pengadaan CWIS-05 '+xlDate()+'.xlsx',sheet:'Rencana Pengadaan',title:'RENCANA PENGADAAN (JADWAL TAHAPAN)',sub:'Per '+xlDateL()+' · '+L.length+' paket/kelompok item ('+tl+') · dari '+SC.src+' '+SC.week,
   cols:[{h:'No',w:4,f:'c'},{h:'Paket / kelompok item',w:34,f:'t'},{h:'No. PROC / item',w:13,f:'t'},{h:'Jenis',w:10,f:'t'},{h:'Budget',w:13,f:'n'},{h:'Mulai pekerjaan',w:10,f:'c'},{h:'Minggu',w:6,f:'c'},...RNS.map(([,l])=>({h:'Target '+l,w:8.5,f:'c'})),{h:'Produksi (hari)',w:7,f:'i'},{h:'Delivery (hari)',w:7,f:'i'},{h:'Target ROS',w:8.5,f:'c'},{h:'Buffer (hari)',w:6,f:'i'},{h:'Tahap terakhir (realisasi)',w:17,f:'t'},{h:'Tahap berikut',w:15,f:'t'}],pwFit:true,fs:6.5,
-  rows,note:'Lead time = produksi/pabrikasi + delivery + buffer; target ROS (ready on site) = mulai pekerjaan − buffer. Mulai pekerjaan = minggu pertama item BOQ paket yang berbobot rencana di Weekly Schedule. Target tahapan dihitung mundur dari mulai pekerjaan: kontrak = mulai pekerjaan − lead time (default produksi + delivery + buffer: Material 10+4+7, Subkontraktor 0+7+7, Upah 0+3+4, Alat 0+3+4 hari); penetapan −3, persetujuan KM −4, klarifikasi & nego −7, evaluasi −10, penawaran masuk −12, aanwijzing −15, dokumen pemilihan/SPPH −17, RUP −19 hari dari kontrak (hari kalender).'}}
+  rows,note:'Lead time = produksi/pabrikasi + delivery + buffer; target ROS (ready on site) = mulai pekerjaan − buffer. Mulai pekerjaan = minggu pertama item BOQ paket yang berbobot rencana di Weekly Schedule. Target tahapan dihitung mundur dari mulai pekerjaan: kontrak = mulai pekerjaan − lead time (default produksi + delivery + buffer: Material 10+4+7, Subkontraktor 0+7+7, Upah 0+3+4, Alat 0+3+4 hari); penetapan −3, persetujuan KM −4, klarifikasi & nego −7, evaluasi −10, submit penawaran −12, aanwijzing −15, dokumen pemilihan/SPPH −17, RUP −19 hari dari kontrak (hari kalender).'}}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const rx=t.closest('[data-rnx]');if(rx){e.stopPropagation();e.preventDefault();const id=rx.dataset.rnx;if(RNX.has(id))RNX.delete(id);else RNX.add(id);rnRender();return}
  const ra=t.closest('[data-rnxa]');if(ra){e.stopPropagation();if(ra.dataset.rnxa==='1')(window.__rn||[]).forEach(r=>{const c=rnComp(r);if(c&&c.length)RNX.add(r.id)});else RNX.clear();rnRender();return}
