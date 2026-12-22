@@ -113,6 +113,8 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
 .tcal{margin-bottom:20px}.tcal.calc{contain:none;min-height:0;display:block}
 .tcal .cal{flex:none}.tcal .cd{min-height:54px;overflow:visible}
 .g3.g3one{grid-template-columns:minmax(0,1fr)}
+
+.kdlt{color:var(--bad);border-top:1px solid var(--bd);padding-top:10px;margin-top:14px}
 </style>
 </head>
 <body class="tf">
@@ -677,6 +679,7 @@ function calSide(open){const tk=iso(today),k=calS||tk,d=pd(k),HR=['Minggu','Seni
  const L=by(k);let h='<div class="kdh"><p class="dsub">'+(k===tk?'Hari ini':'Tanggal dipilih')+'</p><h3>'+HR[d.getDay()]+', '+d.getDate()+' '+BLNF[d.getMonth()]+' '+d.getFullYear()+'</h3>'+(LIBUR[k]||CUTI[k]?'<small class="kdhl">'+esc(LIBUR[k]||CUTI[k])+'</small>':'')+(k!==tk?'<button type="button" class="cbt" data-day="'+tk+'">Kembali ke hari ini</button>':'')+'</div>';
  h+=L.length?'<p class="kdc">'+L.length+' tagihan jatuh tempo · DPP '+esc(rpS(sum(L,dpp)))+'</p>'+it(L):'<p class="kde">Tidak ada tagihan yang jatuh tempo pada tanggal ini.</p>';
  if(!L.length){const nx=[...new Set(O.map(r=>r.tgl_jatuh_tempo).filter(z=>z&&z>k))].sort()[0];if(nx){const n=pd(nx);h+='<p class="kdc">Berikutnya · '+n.getDate()+' '+BLNF[n.getMonth()]+' '+n.getFullYear()+'</p>'+it(by(nx))}}
+ const LT=O.filter(r=>r.tgl_jatuh_tempo&&r.tgl_jatuh_tempo<tk&&r.tgl_jatuh_tempo!==k).sort((x,y)=>x.tgl_jatuh_tempo.localeCompare(y.tgl_jatuh_tempo));if(LT.length)h+='<p class="kdc kdlt">Terlambat · '+LT.length+' tagihan · DPP '+esc(rpS(sum(LT,dpp)))+'</p>'+it(LT);
  return h}
 function calNav(v){if(v==0){calM=iso(today).slice(0,7);calS=null}else{const [y,m]=calM.split('-').map(Number),d=new Date(y,m-1+v,1);calM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}calR()}
 function showDay(k){openId=null;view={t:'day',k};const L=rows.filter(r=>isOpen(r)&&r.tgl_jatuh_tempo===k).sort((x,y)=>dpp(y)-dpp(x));if(!L.length){closeSheet();return}
@@ -2697,10 +2700,11 @@ function kalR(L){const B=$('kalB');if(!B)return;L=L||window.__rn||[];if(!KM)KM=i
  const H=Object.keys(HOL).filter(k=>k.slice(0,7)===KM).sort();h+=H.length?'<ul class="chl">'+H.map(k=>'<li><b>'+(+k.slice(8))+'</b><span class="'+(/^Cuti/.test(HOL[k])?'c':'h')+'">'+esc(HOL[k])+'</span></li>').join('')+'</ul>':'';
  B.innerHTML='<div class="kal2"><div class="kalL">'+h+'</div><aside class="kalD" aria-live="polite"><div class="kdi">'+kalSide(E)+'</div></aside></div>'}
 function kalSide(E){const tk=iso(today),k=KS||tk,d=pd(k),dd=dd0(d),BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
- const it=L=>'<ul class="kdl">'+L.sort((a,b)=>(b.late-a.late)).map(e=>{const x=dd0(pd(iso(e.r.T[e.k]))),s=x<0?'<span class="kst bad">Lewat '+(-x)+' hari</span>':'<span class="kst wr">'+(x===0?'Target hari ini':'H-'+x)+'</span>';return'<li tabindex="0" data-rnk="'+esc(e.r.id)+'"><b>'+esc(e.r.nama||e.r.id)+'</b><small>'+esc(e.l)+' · '+esc(rnTag(e.r))+'</small>'+s+'</li>'}).join('')+'</ul>';
+ const it=L=>'<ul class="kdl">'+L.sort((a,b)=>(b.late-a.late)||(a.r.T[a.k]-b.r.T[b.k])).map(e=>{const x=dd0(pd(iso(e.r.T[e.k]))),s=x<0?'<span class="kst bad">Lewat '+(-x)+' hari</span>':'<span class="kst wr">'+(x===0?'Target hari ini':'H-'+x)+'</span>';return'<li tabindex="0" data-rnk="'+esc(e.r.id)+'"><b>'+esc(e.r.nama||e.r.id)+'</b><small>'+esc(e.l)+' · '+esc(rnTag(e.r))+'</small>'+s+'</li>'}).join('')+'</ul>';
  const ev=E[k]||[];let h='<div class="kdh"><p class="dsub">'+(k===tk?'Hari ini':'Tanggal dipilih')+'</p><h3>'+HR[d.getDay()]+', '+d.getDate()+' '+BL[d.getMonth()]+' '+d.getFullYear()+'</h3>'+(HOL[k]?'<small class="kdhl">'+esc(HOL[k])+'</small>':'')+(k!==tk?'<button type="button" class="cbt" data-kday="'+tk+'">Kembali ke hari ini</button>':'')+'</div>';
  h+=ev.length?'<p class="kdc">'+ev.length+' tahapan belum selesai</p>'+it(ev):'<p class="kde">Tidak ada tahapan pengadaan yang belum selesai pada tanggal ini.</p>';
  if(!ev.length){const nx=Object.keys(E).filter(z=>z>k).sort()[0];if(nx){const n=pd(nx);h+='<p class="kdc">Berikutnya · '+n.getDate()+' '+BL[n.getMonth()]+' '+n.getFullYear()+'</p>'+it(E[nx])}}
+ const LT=Object.keys(E).filter(z=>z<tk&&z!==k).sort().flatMap(z=>E[z].filter(e=>e.late));if(LT.length)h+='<p class="kdc kdlt">Terlambat · '+LT.length+' tahapan</p>'+it(LT);
  return h}
 function kalDay(k){const ev=(kalEv(window.__rn||[])[k]||[]).sort((a,b)=>(b.late-a.late)||(a.dn-b.dn));if(!ev.length)return;const d=pd(k),dd=dd0(d);
  let h=head('Kalender procurement · '+ev.length+' tahapan belum selesai',fdl(d)+(HOL[k]?' · '+HOL[k]:''));
