@@ -92,6 +92,16 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
 .cd.kdn .dn{box-shadow:0 0 0 2.5px #22c55e;color:#16a34a;font-weight:800}.cd.kdn .dc{color:#16a34a}
 .cd.kpn,.cd.kdn{cursor:pointer}
 .kst{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700}.kst.ok{color:var(--okt)}.kst.bad{color:var(--bad)}.kst.wr{color:#d97706}
+
+/* kalender 2 kolom */
+#pg_kal.calc{contain:none;min-height:0}
+.kal2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:16px;align-items:start}
+.kalD{background:var(--sb);border:1px solid var(--bd);border-radius:12px;padding:14px;max-height:520px;overflow:auto}
+.kdh{border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:10px}.kdh h3{margin:2px 0 0;font-size:16px;color:var(--hd)}.kdh .cbt{margin-top:8px}.kdhl{display:block;color:var(--bad);font-size:12px;margin-top:2px}
+.kdc{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 6px}.kde{color:var(--mu);font-size:13px;margin:6px 0}
+.kdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.kdl li{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px}.kdl li:hover{border-color:var(--pr)}.kdl b{font-size:13px;color:var(--hd)}.kdl small{font-size:11.5px;color:var(--mu)}
+.cd.ksel{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 14%,var(--sb))}
+@media(max-width:900px){.kal2{grid-template-columns:1fr}.kalD{max-height:none}}
 </style>
 </head>
 <body class="tf">
@@ -2651,7 +2661,7 @@ async function boqXls(id,btn){const p=PK.find(q=>q._id===id);if(!p)return;const 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-boqx]');if(b){e.stopImmediatePropagation();e.preventDefault();boqXls(b.dataset.boqx,b)}},true);
 
 /* ===== kalender procurement: target tahapan per tanggal ===== */
-let KM=null;
+let KM=null,KS=null;
 function kalEv(L){const E={},td=new Date(today);td.setHours(0,0,0,0);(L||[]).forEach(r=>{if(!r.need||r.swk)return;ksStg(r).forEach((z,i)=>{if(!z.t||z.dn)return;const k=iso(z.t);(E[k]=E[k]||[]).push({r,k:z.k,l:RNS[i][1],dn:z.dn,a:z.a,late:!z.dn&&z.t<td})})});return E}
 function kalR(L){const B=$('kalB');if(!B)return;L=L||window.__rn||[];if(!KM)KM=iso(today).slice(0,7);
  const [y,m]=KM.split('-').map(Number),f=new Date(y,m-1,1),nd=new Date(y,m,0).getDate(),st=f.getDay(),tk=iso(today),E=kalEv(L),BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
@@ -2660,21 +2670,27 @@ function kalR(L){const B=$('kalB');if(!B)return;L=L||window.__rn||[];if(!KM)KM=i
  let h='<div class="cal">'+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map((d,i)=>'<div class="dw'+(i?'':' su')+'">'+d+'</div>').join('');
  const pv=new Date(y,m-1,0).getDate();for(let i=0;i<st;i++)h+='<div class="cd x"><span class="dn">'+(pv-st+1+i)+'</span></div>';
  for(let d=1;d<=nd;d++){const k=KM+'-'+String(d).padStart(2,'0'),wd=(st+d-1)%7,hl=HOL[k],ev=E[k]||[],p=ev.filter(e=>!e.dn),la=ev.some(e=>e.late),cb=hl&&/^Cuti/.test(hl);
-  const cls='cd'+(wd===0?' su':'')+(hl?(cb?' cb':' hl'):'')+(k===tk?' td':'')+(ev.length?(la?' due':' kpn'):'');
+  const cls='cd'+(wd===0?' su':'')+(hl?(cb?' cb':' hl'):'')+(k===tk?' td':'')+(k===(KS||tk)&&k!==tk?' ksel':'')+(ev.length?(la?' due':' kpn'):'');
   const tt=[hl,ev.length?ev.length+' tahapan belum selesai'+(la?' · ada yang lewat target':'')+' · klik untuk daftar':''].filter(Boolean).join(' · ');
   h+='<div class="'+cls+'"'+(ev.length?' role="button" tabindex="0" data-kday="'+k+'"':'')+(tt?' title="'+esc(tt)+'"':'')+'><span class="dn">'+d+'</span>'+(hl?'<span class="hn">'+esc(hl.replace('Cuti bersama','Cuti'))+'</span>':'')+(ev.length?'<span class="dc">'+ev.length+' tahap</span>':'')+'</div>'}
  const tl=(7-(st+nd)%7)%7;for(let i=1;i<=tl;i++)h+='<div class="cd x"><span class="dn">'+i+'</span></div>';
  h+='</div><div class="cleg"><span><i style="box-shadow:inset 0 0 0 2.5px #ef4444"></i>Lewat target</span><span><i style="box-shadow:inset 0 0 0 2.5px #f59e0b"></i>Target belum selesai</span><span><i style="background:var(--bad)"></i>Libur / Minggu</span><span><i style="box-shadow:inset 0 0 0 2px var(--pr)"></i>Hari ini</span></div>';
  const H=Object.keys(HOL).filter(k=>k.slice(0,7)===KM).sort();h+=H.length?'<ul class="chl">'+H.map(k=>'<li><b>'+(+k.slice(8))+'</b><span class="'+(/^Cuti/.test(HOL[k])?'c':'h')+'">'+esc(HOL[k])+'</span></li>').join('')+'</ul>':'';
- B.innerHTML=h}
+ B.innerHTML='<div class="kal2"><div class="kalL">'+h+'</div><aside class="kalD" aria-live="polite">'+kalSide(E)+'</aside></div>'}
+function kalSide(E){const tk=iso(today),k=KS||tk,d=pd(k),dd=dd0(d),BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+ const it=L=>'<ul class="kdl">'+L.sort((a,b)=>(b.late-a.late)).map(e=>{const x=dd0(pd(iso(e.r.T[e.k]))),s=x<0?'<span class="kst bad">Lewat '+(-x)+' hari</span>':'<span class="kst wr">'+(x===0?'Target hari ini':'H-'+x)+'</span>';return'<li tabindex="0" data-rnk="'+esc(e.r.id)+'"><b>'+esc(e.r.nama||e.r.id)+'</b><small>'+esc(e.l)+' · '+esc(rnTag(e.r))+'</small>'+s+'</li>'}).join('')+'</ul>';
+ const ev=E[k]||[];let h='<div class="kdh"><p class="dsub">'+(k===tk?'Hari ini':'Tanggal dipilih')+'</p><h3>'+HR[d.getDay()]+', '+d.getDate()+' '+BL[d.getMonth()]+' '+d.getFullYear()+'</h3>'+(HOL[k]?'<small class="kdhl">'+esc(HOL[k])+'</small>':'')+(k!==tk?'<button type="button" class="cbt" data-kday="'+tk+'">Kembali ke hari ini</button>':'')+'</div>';
+ h+=ev.length?'<p class="kdc">'+ev.length+' tahapan belum selesai</p>'+it(ev):'<p class="kde">Tidak ada tahapan pengadaan yang belum selesai pada tanggal ini.</p>';
+ if(!ev.length){const nx=Object.keys(E).filter(z=>z>k).sort()[0];if(nx){const n=pd(nx);h+='<p class="kdc">Berikutnya · '+n.getDate()+' '+BL[n.getMonth()]+' '+n.getFullYear()+'</p>'+it(E[nx])}}
+ return h}
 function kalDay(k){const ev=(kalEv(window.__rn||[])[k]||[]).sort((a,b)=>(b.late-a.late)||(a.dn-b.dn));if(!ev.length)return;const d=pd(k),dd=dd0(d);
  let h=head('Kalender procurement · '+ev.length+' tahapan belum selesai',fdl(d)+(HOL[k]?' · '+HOL[k]:''));
  h+='<ul class="kl">'+ev.map(e=>{const s=e.dn?'<span class="kst ok">Selesai'+(e.a?' · '+fds(e.a):'')+'</span>':e.late?'<span class="kst bad">Lewat '+(-dd)+' hari</span>':'<span class="kst wr">'+(dd===0?'Hari ini':'H-'+dd)+'</span>';
   return '<li tabindex="0" data-rnk="'+esc(e.r.id)+'"><b>'+esc(e.r.nama||e.r.id)+'</b><small>'+esc(e.l)+' · '+esc(rnTag(e.r))+'</small>'+s+'</li>'}).join('')+'</ul>';
  openOv(h)}
-document.addEventListener('click',e=>{const t=e.target;const n=t.closest&&t.closest('[data-kal]');if(n){const v=+n.dataset.kal;if(!v)KM=iso(today).slice(0,7);else{const [y,m]=(KM||iso(today).slice(0,7)).split('-').map(Number),d=new Date(y,m-1+v,1);KM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}kalR();return}
- const c=t.closest&&t.closest('[data-kday]');if(c)kalDay(c.dataset.kday)});
-document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-kday]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();kalDay(c.dataset.kday)}});
+document.addEventListener('click',e=>{const t=e.target;const n=t.closest&&t.closest('[data-kal]');if(n){const v=+n.dataset.kal;if(!v){KM=iso(today).slice(0,7);KS=null}else{const [y,m]=(KM||iso(today).slice(0,7)).split('-').map(Number),d=new Date(y,m-1+v,1);KM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}kalR();return}
+ const c=t.closest&&t.closest('[data-kday]');if(c){KS=c.dataset.kday;if(KS.slice(0,7)!==KM)KM=KS.slice(0,7);kalR()}});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('[data-kday]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
 
 }
 
