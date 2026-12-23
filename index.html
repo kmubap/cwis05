@@ -3749,6 +3749,45 @@ html:has(body.tf){background:#080a13}html:has(body.tf-light){background:#f2f3f8;
 .tf:is(body,#kvx) .np{box-shadow:0 24px 48px -12px rgba(8,10,19,.35)}
 /* scrollbar */
 .tf:is(body,#kvx) ::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:99px}
+/* kalender bulanan: gaya Calendar Kovra (grid bergaris, chip event bergaris kiri) */
+.tf:is(body,#kvx) .cal{gap:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--sf)}
+.tf:is(body,#kvx) .cal .dw{background:var(--sb);height:38px;display:flex;align-items:center;justify-content:flex-start;padding:0 10px;font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--mu)}
+.tf:is(body,#kvx) .cal .dw+.dw{border-left:1px solid var(--bd)}
+.tf:is(body,#kvx) .cal .dw.su{color:var(--badt)}
+.tf:is(body,#kvx) .cd{border-radius:0;border:0;border-top:1px solid var(--bd);border-left:1px solid var(--bd);background:var(--sf);align-items:stretch;justify-content:flex-start;padding:6px 7px 7px;gap:4px;min-height:66px;box-shadow:none;transition:background .15s}
+.tf:is(body,#kvx) .cal>.cd:nth-child(7n+1){border-left:0}
+.tf:is(body,#kvx) .cd.su{background:var(--sb)}
+.tf:is(body,#kvx) .cd.x{background:var(--sb);border-color:var(--bd)}
+.tf:is(body,#kvx) .cd.x .dn{opacity:1;color:var(--mu);font-weight:500}
+.tf:is(body,#kvx) .cd .dn{width:28px;height:28px;font-size:13px;font-weight:700;color:var(--hd);box-shadow:none!important;align-self:flex-start}
+.tf:is(body,#kvx) .cd.su .dn,.tf:is(body,#kvx) .cd.hl .dn{color:var(--badt)}
+.tf:is(body,#kvx) .cd.cb .dn{color:var(--wr)}
+.tf:is(body,#kvx) .cd.hl{background:var(--bads)}
+.tf:is(body,#kvx) .cd.cb{background:var(--wrs)}
+.tf:is(body,#kvx) .cd.td{background:color-mix(in srgb,var(--pr) 8%,var(--sf));box-shadow:none;border-color:var(--bd)}
+.tf:is(body,#kvx) .cd.td .dn{background:var(--pr);color:#fff;font-weight:800}
+.tf:is(body,#kvx) .cd.td::after{content:"Hari ini";position:absolute;top:12px;left:40px;font-size:10.5px;font-weight:700;color:var(--pr)}
+.tf:is(body,#kvx) .cd.td:has(.dc)::after,.tf:is(body,#kvx) .cd.td:has(.hn)::after{display:none}
+.tf:is(body,#kvx) .cd.due,.tf:is(body,#kvx) .cd.kpn,.tf:is(body,#kvx) .cd.kdn{cursor:pointer}
+.tf:is(body,#kvx) .cd.due:hover,.tf:is(body,#kvx) .cd.kpn:hover,.tf:is(body,#kvx) .cd.kdn:hover{background:var(--sb3);border-color:var(--bd)}
+.tf:is(body,#kvx) .cd.due .dn,.tf:is(body,#kvx) .cd.kpn .dn,.tf:is(body,#kvx) .cd.kdn .dn{color:var(--hd);font-weight:700}
+.tf:is(body,#kvx) .cd.td.due .dn,.tf:is(body,#kvx) .cd.td.kpn .dn,.tf:is(body,#kvx) .cd.td.kdn .dn{color:#fff}
+.tf:is(body,#kvx) .cd .dc{display:block;width:100%;text-align:left;font-size:11px;font-weight:700;line-height:1.3;padding:3px 6px;border-radius:6px;border-left:3px solid var(--bad);background:var(--bads);color:var(--badt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf:is(body,#kvx) .cd.kpn .dc{border-left-color:var(--wr);background:var(--wrs);color:var(--wr)}
+.tf:is(body,#kvx) .cd.kdn .dc{border-left-color:var(--ok);background:var(--oks);color:var(--okt)}
+.tf:is(body,#kvx) .cd .hn{text-align:left;font-size:10.5px;font-weight:600;-webkit-line-clamp:2}
+.tf:is(body,#kvx) .cd.ksel{background:color-mix(in srgb,var(--pr) 12%,var(--sf));box-shadow:inset 0 0 0 2px var(--pr);border-color:var(--bd)}
+.tf:is(body,#kvx) .cnav .ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--bd2);background:var(--sf);color:var(--hd)}
+.tf:is(body,#kvx) .cnav .ib:hover{background:var(--sb)}
+.tf:is(body,#kvx) .cnav b{font-size:18px;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
+@media(max-width:560px){.tf:is(body,#kvx) .cd{padding:4px 3px;min-height:52px;gap:2px}.tf:is(body,#kvx) .cal .dw{padding:0 4px;font-size:10px;letter-spacing:.2px}.tf:is(body,#kvx) .cd .dn{width:24px;height:24px;font-size:12px}.tf:is(body,#kvx) .cd .dc{font-size:9.5px;padding:2px 3px;border-left-width:2px}.tf:is(body,#kvx) .cd.td::after{display:none}}
+.tf:is(body,#kvx) .cleg i{width:14px;height:10px;border-radius:3px;box-shadow:none!important}
+.tf:is(body,#kvx) .cleg span:first-child i{background:var(--bads)!important;border-left:3px solid var(--bad)}
+.tf:is(body,#kvx) #pg_kal .cleg span:nth-child(2) i{background:var(--wrs)!important;border-left:3px solid var(--wr)}
+.tf:is(body,#kvx) .cleg span:nth-child(n+2):not(:last-child) i{background:var(--bads)!important;border:1px solid color-mix(in srgb,var(--bad) 50%,transparent)}
+.tf:is(body,#kvx) .calc:not(#pg_kal) .cleg span:nth-child(3) i{background:var(--wrs)!important;border-color:color-mix(in srgb,var(--wr) 50%,transparent)}
+.tf:is(body,#kvx) .cleg span:last-child i{background:var(--pr)!important;border-radius:50%;width:10px;border:0}
+@media(max-width:560px){.tf:is(body,#kvx) .cd .dc{font-size:0;height:5px;padding:0;border:0;border-radius:3px;background:var(--bad)}.tf:is(body,#kvx) .cd.kpn .dc{background:var(--wr)}.tf:is(body,#kvx) .cd.kdn .dc{background:var(--ok)}}
 </style>
 </body>
 </html>
