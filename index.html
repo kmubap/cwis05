@@ -260,9 +260,20 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
 @media(max-width:560px){.cd{min-height:48px;padding:3px}.cd .hn{display:none}.cd .dn{width:26px;height:26px;font-size:12.5px}}
 .wkc{display:flex;align-items:stretch;gap:6px;height:320px;padding-top:4px}.wcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}.wcol .wb{flex:1;width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--bd) 45%,transparent);overflow:hidden}.wcol .wb i{display:block;width:100%}.wcol .wb i.p{background:var(--ok)}.wcol .wb i.l{background:var(--bad)}.wcol .wb i.u{background:var(--wr)}.wcol .wv{font-size:10.5px;color:var(--hd);font-weight:700;white-space:nowrap;min-height:14px;font-variant-numeric:tabular-nums}.wcol .wl{font-size:10.5px;color:var(--mu);white-space:nowrap}.wcol.wclk{cursor:pointer}.wcol.wclk:hover .wb,.wcol.wclk:focus-visible .wb{outline:2px solid var(--ok);outline-offset:2px}.wcol.wclk:focus-visible{outline:none}.wcol.cur .wl{color:var(--pr);font-weight:800}.wcol.cur .wb{outline:2px solid color-mix(in srgb,var(--pr) 60%,transparent);outline-offset:2px}.wleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--mu)}.wleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.wleg i.p{background:var(--ok)}.wleg i.l{background:var(--bad)}.wleg i.u{background:var(--wr)}.wleg .num{margin-left:auto;color:var(--hd);font-weight:700}
 .empty{border:1px dashed var(--bd2);border-radius:14px;color:var(--mu);font-size:13px;text-align:center;padding:22px 14px}
+
+.g3>section.dqc{display:flex;flex-direction:column}
+.g3>section.dqc .dq{flex:1 1 0;min-height:570px;overflow-y:auto;gap:6px;padding-right:4px;scrollbar-gutter:stable}
+.dq li{grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:6px 10px;border-radius:10px;min-height:50px}
+.dq li:hover{transform:none;background:var(--sb3,var(--sb))}
+.dq .d{font-size:15px;line-height:1.05}.dq .d small{font-size:9.5px;margin-top:1px;white-space:nowrap}
+.dq b{font-size:12.5px}.dq .uj2{display:block;color:var(--mu);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dq .dv{font-size:12.5px}
+@media(max-width:900px){.g3>section.dqc .dq{flex:none;max-height:600px}}
+.dq li{flex:none}#due .r .rh{padding-right:0}#due .r .rh small.cb{position:static;line-height:inherit;font-size:11px;flex:none}.g3>section.dqc .dq .d{font-size:17px!important;line-height:1.05!important}.g3>section.dqc .dq .d small{margin-top:1px!important;line-height:1.1!important}#due .r .rh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){#due .r .rh{padding-right:0}#due .r .rh small.cb{display:none}.g3>section.dqc .dq li{grid-template-columns:64px minmax(0,1fr) auto!important;gap:8px;padding:6px 8px}.g3>section.dqc .dq .dv{grid-column:auto;margin-top:0;font-size:12px;text-align:right}.g3>section.dqc .dq b{display:block;white-space:nowrap}}
 </style>
 <div class="g3">
- <section class="card"><div class="ch"><div><h2><span class="hic"><svg viewBox="0 0 24 24" class="s"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span>Antrean Jatuh Tempo</h2><p>Belum dibayar, terdekat di atas</p></div></div><ul class="dq" id="due"></ul></section>
+ <section class="card dqc"><div class="ch"><div><h2><span class="hic"><svg viewBox="0 0 24 24" class="s"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span>Antrean Jatuh Tempo</h2><p>Belum dibayar, terdekat di atas</p></div></div><ul class="dq" id="due"></ul></section>
  <section class="card calc"><div class="ch"><div><h2><span class="hic"><svg viewBox="0 0 24 24" class="s"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg></span>Kalender Jatuh Tempo</h2><p id="calS">Libur nasional &amp; cuti bersama SKB 3 Menteri</p></div><div class="cnav"><button type="button" class="ib" data-cal="-1" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" class="s"><path d="M15 6l-6 6 6 6"/></svg></button><b id="calM"></b><button type="button" class="ib" data-cal="1" aria-label="Bulan berikutnya" id="calNx"><svg viewBox="0 0 24 24" class="s"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="cbt" data-cal="0">Hari Ini</button></div></div><div id="rek"></div></section>
 </div>
 
@@ -489,8 +500,8 @@ function render(){
  /* kalender */
  calR(open);
  /* due queue */
- const dq=open.filter(r=>r.tgl_jatuh_tempo).sort((a,b)=>a.tgl_jatuh_tempo.localeCompare(b.tgl_jatuh_tempo)).slice(0,6);
- $('due').innerHTML=dq.length?dq.map(r=>{const d=days(r.tgl_jatuh_tempo),c=d<=0?'var(--bad)':d<=7?'var(--wr)':'var(--c1)';return'<li style="--c:'+c+'" data-open="'+esc(r._id)+'" tabindex="0"><div class="d">'+(d<0?-d:d===0?'0':d)+'<small>'+(d<0?'hr terlambat':d===0?'hari ini':'hari lagi')+'</small></div><div class="r"><div class="rh"><b>'+esc(r.rekanan)+'</b>'+(cbS(r)?'<small class="cb" title="'+esc(r.cara_bayar||'')+'">'+esc(cbS(r))+'</small>':'')+'</div>'+(r.uraian?'<span class="uj">'+esc(r.uraian)+'</span>':'')+'<small>'+fd(r.tgl_jatuh_tempo)+'</small>'+'</div><span class="num dv">'+esc(rp(bayar(r)))+'</span></li>'}).join(''):'<li class="empty" style="display:block;border-left:1px dashed var(--bd2)">Tidak ada tagihan yang menunggu pembayaran.</li>';
+ const dq=open.filter(r=>r.tgl_jatuh_tempo).sort((a,b)=>a.tgl_jatuh_tempo.localeCompare(b.tgl_jatuh_tempo));
+ $('due').innerHTML=dq.length?dq.map(r=>{const d=days(r.tgl_jatuh_tempo),c=d<=0?'var(--bad)':d<=7?'var(--wr)':'var(--c1)';return'<li style="--c:'+c+'" data-open="'+esc(r._id)+'" tabindex="0"><div class="d">'+(d<0?-d:d===0?'0':d)+'<small>'+(d<0?'hr terlambat':d===0?'hari ini':'hari lagi')+'</small></div><div class="r"><div class="rh"><b>'+esc(r.rekanan)+'</b>'+(cbS(r)?'<small class="cb" title="'+esc(r.cara_bayar||'')+'">'+esc(cbS(r))+'</small>':'')+'</div><small class="uj2">'+esc([r.uraian,fd(r.tgl_jatuh_tempo)].filter(Boolean).join(' · '))+'</small>'+'</div><span class="num dv">'+esc(rp(bayar(r)))+'</span></li>'}).join(''):'<li class="empty" style="display:block;border-left:1px dashed var(--bd2)">Tidak ada tagihan yang menunggu pembayaran.</li>';
  table();
  if(openId)sheet(openId,true);else if(view)(view.t==='rek'?showRek:view.t==='wk'?showWk:view.t==='day'?showDay:showKon)(view.k);
 }
