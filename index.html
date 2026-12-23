@@ -2054,7 +2054,7 @@ function ksRender(L){const el=$('ksv');if(!el)return;document.querySelectorAll('
 function rnRender(){const g=$('gt'),tb=$('rnt');if(!g||!tb)return;if(!SC){g.innerHTML='<p class="empty">Memuat schedule…</p>';return}
  const L=rnData();window.__rn=L;try{ksRender(L)}catch(x){console.error(x)}try{kalR(L)}catch(x){console.error(x)}const act=rnAct(L),late=act.filter(r=>r.nd<0),nk=L.filter(r=>!r.kon&&r.need);
  const nC=AH?sum(L,r=>(rnComp(r)||[]).length):0;
- if($('rns'))$('rns').textContent='Sumber: '+SC.src+' ('+SC.week+') · '+L.filter(r=>r.need).length+' paket/kelompok item berjadwal'+(nC?' · '+nC+' komponen AHSP':'')+' · '+nk.length+' belum kontrak · '+late.length+' lewat target, '+(act.length-late.length)+' jatuh ≤ 7 hari';
+ if($('rns'))$('rns').textContent='Sumber: '+SC.src+' ('+SC.week+') · '+L.filter(r=>r.need).length+' paket/kelompok item berjadwal'+' · '+nk.length+' belum kontrak · '+late.length+' lewat target, '+(act.length-late.length)+' jatuh ≤ 7 hari';
  /* Gantt */
  let R0,R1;if(rnRg){R0=new Date(today.getFullYear(),today.getMonth()-1,1);R1=new Date(R0.getFullYear(),R0.getMonth()+rnRg+1,1)}else{const ds=L.filter(r=>r.need).flatMap(r=>[r.T.rup,r.need]);R0=new Date(Math.min(...ds,today));R0=new Date(R0.getFullYear(),R0.getMonth(),1);const mx=new Date(Math.max(...ds));R1=new Date(mx.getFullYear(),mx.getMonth()+1,1)}
  const span=R1-R0,X=d=>Math.max(0,Math.min(100,(d-R0)/span*100)),inR=d=>d>=R0&&d<=R1;
@@ -2071,8 +2071,8 @@ function rnRender(){const g=$('gt'),tb=$('rnt');if(!g||!tb)return;if(!SC){g.inne
   nm_=inR(o.need)?'<i class="gm" style="left:'+X(o.need)+'%" title="Mulai pekerjaan '+esc(fdl(o.need))+' (W'+o.wk+')"></i>':'',
   cl=!o.kon&&k<R0?'<em class="gcl">◂ '+esc(rnLbl(o.nx))+' '+rnDue(o)+'</em>':'';return wb+lb+pb+dots+ak+nm_+cl+tdL};
  const stc=o=>o.kon?'s4':o.st==='bad'?'sb':o.st==='wr'?'s2':'s1',stt=o=>o.swk?'Swakelola':o.kon?'Kontrak':esc(rnLbl(o.nx)+' '+rnDue(o));
- g.innerHTML=GR.length?'<div class="gtw"><div class="gt'+(rnRg&&rnRg<=3?' z3':'')+'"><div class="gh"><div class="gl">Paket / kelompok item'+(AH?'<button type="button" class="rnxa" data-rnxa="'+(RNX.size?0:1)+'">'+(RNX.size?'Tutup semua rincian':'Buka semua rincian AHSP')+'</button>':'')+'</div><div class="gx">'+mh+tdL+'</div></div>'+GR.map(r=>{const C=RNX.has(r.id)?(rnComp(r)||[]):[];
-  return'<div class="gr" data-rnk="'+esc(r.id)+'" tabindex="0"><div class="gl"><div class="glr">'+rnTg(r)+'<div><b>'+esc(r.nama)+'</b><small>'+esc(rnTag(r))+' · <span class="st '+stc(r)+'">'+stt(r)+'</span></small></div></div></div><div class="gx">'+bars(r)+'</div></div>'+
+ g.innerHTML=GR.length?'<div class="gtw"><div class="gt'+(rnRg&&rnRg<=3?' z3':'')+'"><div class="gh"><div class="gl">Paket / kelompok item'+''+'</div><div class="gx">'+mh+tdL+'</div></div>'+GR.map(r=>{const C=[];
+  return'<div class="gr" data-rnk="'+esc(r.id)+'" tabindex="0"><div class="gl"><div class="glr">'+''+'<div><b>'+esc(r.nama)+'</b><small>'+esc(rnTag(r))+' · <span class="st '+stc(r)+'">'+stt(r)+'</span></small></div></div></div><div class="gx">'+bars(r)+'</div></div>'+
   C.map(c=>'<div class="gr sub" data-rnk="'+esc(r.id)+'"><div class="gl"><div class="glr">'+rnCat(c)+'<div><b title="'+esc(c.nm)+'">'+esc(rnCN(c))+'</b><small>'+(c.need?fds(c.need)+' (W'+c.wk+') · ':'tanpa jadwal · ')+'<span class="st '+stc(c)+'">'+(c.kon?stt(c):c.need?esc(rnLbl(c.nx)+' '+rnDue(c)):'–')+'</span></small></div></div></div><div class="gx">'+bars(c)+'</div></div>').join('')}).join('')+'</div></div>':'<p class="empty">Tidak ada paket pada rentang ini.</p>';
  /* tabel rencana */
  const TB=[['act','Perlu tindakan',act.length],['bk','Belum kontrak',nk.length],['kon','Selesai (kontrak/swakelola)',L.filter(r=>r.kon).length],['','Semua',L.length]];
