@@ -1655,6 +1655,20 @@ small.ted.hol{color:var(--badt,#dc2626)}
 
 .dphb{white-space:nowrap;min-height:32px;padding:0 12px;font-size:12.5px}
 
+/* COP */
+#pg_root h1.ttlc{display:flex;flex-wrap:wrap;align-items:center}
+.copb{margin-left:auto;letter-spacing:0}.copb .s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cpf{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.cpf label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--hd)}
+.cpf input,.cpf select,.cpf textarea{width:100%;box-sizing:border-box;border:1px solid var(--bd2);border-radius:8px;background:var(--sb);color:var(--hd);padding:9px 11px;font:inherit;font-size:13.5px;font-weight:400}
+.cpf textarea{resize:vertical;line-height:1.5}
+.cpf input:focus-visible,.cpf textarea:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+#pg_cpq.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cpf select{height:41px}
+.cp2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cps{margin-bottom:8px}
+.cpf summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--hd)}
+.cpb{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.cpb span{font-size:13px;color:var(--mu)}
+@media(max-width:560px){.cp2{grid-template-columns:1fr}.copb{margin-left:0;margin-top:8px}}
+
 </style>
 <style>
 #ev_root[hidden],#ev_pbar[hidden]{display:none!important}
@@ -2374,6 +2388,176 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  b.classList.remove('busy');b.disabled=false});
 function xlPrintFrame(buf){return new Promise(ok=>{try{const u=URL.createObjectURL(new Blob([buf],{type:'application/pdf'})),f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';f.src=u;f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print();ok(true)}catch(_){ok(false)}setTimeout(()=>{f.remove();URL.revokeObjectURL(u)},60000)};document.body.appendChild(f);setTimeout(()=>ok(false),8000)}catch(_){ok(false)}})}
 function tip(b,t){let e=b.querySelector('.xtp');if(!e){e=document.createElement('span');e.className='xtp';b.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(b._tt);b._tt=setTimeout(()=>e.hidden=true,3000)}
+
+/* ===== COP – Berita Acara Cut Off Pengadaan (xlsx & pdf, format file COP Abipraya) ===== */
+const CPK='pg-cop',CPB=['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'],
+ cpT=n=>n<12?CPB[n]:n<20?CPB[n-10]+' Belas':n<100?(CPB[Math.floor(n/10)]+' Puluh '+CPB[n%10]).trim():n<200?('Seratus '+cpT(n-100)).trim():n<1000?(CPB[Math.floor(n/100)]+' Ratus '+cpT(n%100)).trim():n<2000?('Seribu '+cpT(n-1000)).trim():(cpT(Math.floor(n/1000))+' Ribu '+cpT(n%1000)).trim(),
+ CPR={Material:'Supplier',Subkontraktor:'Subkon',Upah:'Upah',Alat:'Alat'},CPP='Proyek Sewerage Pipe Installation Genuk A – CWIS-05',
+ cpD=d=>String(d.getDate()).padStart(2,'0')+' '+BLNF[d.getMonth()]+' '+d.getFullYear(),
+ cpN=(v,k=2)=>v==null||v===''?'':typeof v!=='number'?String(v):Math.abs(v)<.005?'-':(v<0?'(':'')+Math.abs(v).toLocaleString('id-ID',{minimumFractionDigits:k,maximumFractionDigits:k})+(v<0?')':''),
+ cpRp=v=>(v<0?'-':'')+'Rp '+Math.round(Math.abs(v)).toLocaleString('id-ID'),
+ CPS0={dept:[['','VP SCM'],['','VP Pengendalian Operasi'],['','AVP SCM Subkon & Subupah'],['','AVP SCM Fabrikasi & Material'],['','AVP Wasdal & Perencanaan']],div:[['','Deputy SVP Divisi Operasi'],['','VP Operasi Divisi Operasi'],['','AVP Wasdal & Komersial']],prj:[['Fiky Wahyu Perdana','Project Manager'],['M. Iqbal A.P.','PEM 1']]};
+/* hitung data COP per tanggal cut off */
+function cpData(cut,from){if(!SC||!IT.length||!RAW.length)throw new Error('Data belum selesai dimuat, coba lagi');
+ const cd=iso(cut),R=[],PKT=[],use={},IX={};IT.forEach(x=>IX[x.no]=x);
+ const isK=p=>pIsKon(p)&&(!p.tgl_kontrak||p.tgl_kontrak<=cd),adj=[],btl=n=>!IX[n]&&/^BTL|^Belum diposting/i.test(n);let no=0,adjV=0,btlV=0,swV=0;
+ const rw=(x,o)=>{const q=x&&+x.q?+x.q:1,ri=!!o.ri;return{t:'it',kode:o.kode,u:o.u,s:x?x.s||'':'ls',q,h:o.pg/q,pg:o.pg,ri,rh:ri?o.kn/q:0,rn:ri?o.kn:0,hh:(o.hps!=null?o.hps:o.pg)/q,st:o.st,hs:o.hs||'',v:{pg:o.pg,pr:ri?o.pg:0,ri:ri?o.kn:0,sp:ri?0:o.pg,sh:ri?0:(o.hps!=null?o.hps:o.pg)}}};
+ const add=(nama,L,m)=>{if(!L.length)return;no++;const S=k=>sum(L,r=>r.v[k]),g={t:'pk',no,nama,proc:m.proc||'',v:{pg:S('pg'),pr:S('pr'),ri:S('ri'),sp:S('sp'),sh:S('sh')},m,n:L.length};R.push(g);PKT.push(g);L.forEach(r=>R.push(r))};
+ const sec=(k,v)=>{R.push({t:'sec',no:k,v});PKT.push({t:'sec',no:k,v})};
+ const RN={};rnData().forEach(r=>RN[r.id]=r);
+ const jd=r=>r&&r.T&&r.T.rup&&r.T.kontrak?cpD(r.T.rup)+' - '+cpD(r.T.kontrak):'';
+ const uIt=(x,a)=>{const b=nm(x)||a.no;return b};
+ sec('A','PAKET PENGADAAN');
+ const PL=RAW.filter(p=>!p.swakelola).map(p0=>PK.find(q=>q._id===p0._id)||p0).sort((a,b)=>(a.no_proc?0:1)-(b.no_proc?0:1)||pOrd(a,b));
+ PL.forEach(p=>{const raw=RAW.find(q=>q._id===p._id)||p,k=isK(p),tw=(p.tahap||{}).tetap||(p.tahap||{}).setuju||'',late=!k&&(tw?tw>cd:!!(pIsKonR(p)&&p.tgl_kontrak>cd)),win=!k&&!late&&!!p.pemenang&&+p.nilai_kontrak>0,A=(raw.items||[]).filter(a=>!(SW[a.no]&&!k)),pT=sum(raw.items||[],a=>+a.pagu||0),L=[];
+  A.forEach(a=>{const x=IX[a.no],pg=+a.pagu||0,val=(k||win)?(a.kontrak!=null?+a.kontrak:(pT?(+p.nilai_kontrak)*pg/pT:0)):null;if(!pg&&!val)return;
+   if(x)use[a.no]=(use[a.no]||0)+pg;else if(btl(a.no))btlV+=pg;else adjV+=pg;
+   L.push(rw(x,{kode:x?a.no:'',u:x?uIt(x,a):a.no,pg,ri:k,kn:val,hps:win?val:null,st:k?'Kontrak':win?'Pemenang ditetapkan':late?'Belum berkontrak':pSt(p)[0],hs:k?'':win?'Nilai pemenang':'Estimasi RBP'}))});
+  const O=pOff(p).slice().sort((a,b)=>(+a.nilai)-(+b.nilai)).map(o=>o.rekanan),rk=[...new Set([...(p.pemenang&&!late?[p.pemenang]:[]),...O])],pgS=sum(L,r=>r.pg);
+  add(p.nama||p._id,L,{proc:p.no_proc||'',role:CPR[p.jenis]||p.jenis||'',met:p.metode||(pgS<=1e8?'Pengadaan Langsung':O.length>1||!k?'Tender':''),big:pgS>1e8,jad:k?'Sudah Pengadaan':jd(RN[p._id]),pem:late?'':p.pemenang||'',late,rk:rk.filter(r=>late||r!==p.pemenang).slice(0,3),ri:k,win,uk:win&&pIsKonR(p)&&(!p.tgl_kontrak||p.tgl_kontrak<=cd),p})});
+ sec('B','PEKERJAAN SWAKELOLA');
+ Object.keys(SW).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{const x=IX[n];if(!x)return;const pg=x.T-(use[n]||0);if(pg<1)return;use[n]=x.T;swV+=pg;add(nm(x),[rw(x,{kode:n,u:nm(x),pg,st:'Swakelola',hs:'Estimasi RBP'})],{role:'Swakelola',met:'Swakelola',big:pg>1e8,jad:'',rk:[]})});
+ sec('C','PEKERJAAN BELUM DIPAKETKAN');
+ {const G={};IT.forEach(x=>{if(x.T>0&&use[x.no]==null){const k=rnGk(x.no);(G[k]=G[k]||[]).push(x)}});
+  Object.entries(G).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).forEach(([k,L])=>{const pgS=sum(L,x=>x.T);L.forEach(x=>use[x.no]=x.T);add((SC.n[k]||xlHN()[k]||L[0].u||k).replace(/\s*:\s*$/,''),L.map(x=>rw(x,{kode:x.no,u:nm(x),pg:x.T,st:'Belum dipaketkan',hs:'Estimasi RBP'})),{role:CPR[rnJen(L.map(x=>x.no))]||'',met:pgS>1e8?'Tender':'Pengadaan Langsung',big:pgS>1e8,jad:jd(RN['grp-'+k]),rk:[]})})}
+ sec('D','SISA PAGU ITEM BOQ DI LUAR PAKET');
+ BILLS.forEach(b=>{const L=[];IT.filter(x=>x.bill===b).forEach(x=>{const d=x.T-(use[x.no]||0);if(Math.abs(d)<1000)return;if(d<0)adj.push({x,d});const r=rw(x,{kode:x.no,u:(d<0?'Kelebihan pagu paket: ':'Sisa pagu: ')+nm(x),pg:d,st:d<0?'Pagu paket > RBP':'Belum dipaketkan',hs:'Estimasi RBP'});L.push(r)});
+  if(L.length)add('Sisa pagu '+b+' · '+IT.find(x=>x.bill===b).billn,L,{role:'',met:'',big:true,jad:'',rk:[],sisa:true})});
+ if(Math.abs(adjV)>1)add('Penyesuaian pagu paket yang belum dipetakan ke item BOQ',[rw(null,{kode:'',u:'Dikurangkan: pagu sudah dihitung pada paketnya di bagian A',pg:-adjV,st:'Penyesuaian',hs:'Estimasi RBP'})],{role:'',met:'',big:true,jad:'',rk:[],sisa:true});
+ const G=PKT.filter(r=>r.t==='pk'),T={};['pg','pr','ri','sp','sh'].forEach(k=>T[k]=sum(G,r=>r.v[k]));
+ T.cab=T.pr-T.ri;T.pot=T.sp-T.sh;T.rbp=sum(IT,x=>x.T);T.btl=btlV;T.sw=swV;const yr=cut.getFullYear(),Y=[{p:0,r:0},{p:0,r:0}];
+ G.filter(g=>g.m.ri).forEach(g=>{const kd=pd(g.m.p.tgl_kontrak)||cut,y=(from?kd<from:kd.getFullYear()<yr)?0:1;g.m.y=y;Y[y].p+=g.v.pr;Y[y].r+=g.v.ri});
+ return{R,PKT,G,T,Y,adj,cut,from}}
+/* pilihan periode: bulanan, triwulan, tahunan, rentang, atau kumulatif s.d. tanggal */
+const CPQ=['I','II','III','IV'],cpMin=()=>RAW.map(p=>p.tgl_kontrak).filter(Boolean).sort()[0]||iso(today),cpEnd=d=>d>today?today:d;
+function cpOpt(m){const a=pd(cpMin()),o=[];if(m==='thn')for(let y=today.getFullYear();y>=a.getFullYear();y--)o.push([String(y),'Tahun '+y]);
+ else if(m==='tw'){let y=today.getFullYear(),q=Math.floor(today.getMonth()/3);while(new Date(y,q*3+3,0)>=a){o.push([y+'-'+q,'Triwulan '+CPQ[q]+' '+y]);if(--q<0){q=3;y--}}}
+ else{let d=new Date(today.getFullYear(),today.getMonth(),1);while(new Date(d.getFullYear(),d.getMonth()+1,0)>=a){o.push([d.getFullYear()+'-'+d.getMonth(),BLNF[d.getMonth()]+' '+d.getFullYear()]);d=new Date(d.getFullYear(),d.getMonth()-1,1)}}return o}
+function cpPer(){const g=i=>{const e=document.getElementById(i);return e?e.value:''},m=g('pg_cpr'),rg=(a,b)=>cpD(a)+' s.d. '+cpD(b);let a=null,b,n='';
+ if(m==='kum'){b=pd(g('pg_cpd'));if(!b||b>today)return{err:'Tanggal cut off tidak valid.'};return{m,from:null,to:b,lbl:cpD(b),f:iso(b)}}
+ if(m==='rng'){a=pd(g('pg_cpa'));b=pd(g('pg_cpd'));if(!a||!b||b>today)return{err:'Tanggal periode tidak valid.'};if(a>b)return{err:'Tanggal awal harus sebelum tanggal akhir.'};return{m,from:a,to:b,lbl:rg(a,b),f:iso(a)+' sd '+iso(b)}}
+ const v=g('pg_cpv').split('-').map(Number),y=v[0];if(m==='thn'){a=new Date(y,0,1);b=new Date(y,11,31);n='Tahun '+y}else if(m==='tw'){a=new Date(y,v[1]*3,1);b=new Date(y,v[1]*3+3,0);n='Triwulan '+CPQ[v[1]]+' '+y}else{a=new Date(y,v[1],1);b=new Date(y,v[1]+1,0);n=BLNF[v[1]]+' '+y}
+ b=cpEnd(b);return{m,from:a,to:b,lbl:n+' ('+rg(a,b)+')',f:n}}
+function cpFld(){const m=document.getElementById('pg_cpr').value,b=document.getElementById('pg_cpq'),t=iso(today),dt=(id,l,v)=>'<label>'+l+'<input type="date" id="'+id+'" value="'+v+'" max="'+t+'"></label>';
+ b.innerHTML=m==='kum'?dt('pg_cpd','Tanggal cut off',t):m==='rng'?dt('pg_cpa','Dari tanggal',iso(new Date(today.getFullYear(),today.getMonth(),1)))+dt('pg_cpd','Sampai tanggal',t):'<label>'+({bln:'Bulan',tw:'Triwulan',thn:'Tahun'})[m]+'<select id="pg_cpv">'+cpOpt(m).map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></label>';b.classList.toggle('two',m==='rng')}
+function cpUpd(){const m=document.getElementById('pg_cpm'),q=cpPer();if(q.err){m.textContent=q.err;return}m.textContent='';const C=cpData(q.to,q.from),a=document.getElementById('pg_cp4'),b=document.getElementById('pg_cp6'),n={t4:cpTxt(C),t6:cpNot(C)};if(a.value===CPW.t4)a.value=n.t4;if(b.value===CPW.t6)b.value=n.t6;CPW=n;const p=cpProg(iso(q.to));document.getElementById('pg_cpp').value=p?String(Math.round(p.v*1e4)/1e4).replace('.',','):'';cpKpi(C)}
+function cpTxt(C){const K=C.G.filter(g=>g.m.ri),o=['- Realisasi pengadaan s.d. cut off '+K.length+' paket senilai '+cpRp(C.T.ri)+' terhadap pagu terpakai '+cpRp(C.T.pr)+', '+(C.T.cab<0?'budget failed ':'CAB ')+cpRp(Math.abs(C.T.cab))];
+ if(C.from){const Z=K.filter(g=>g.m.y===1);o.push('- Realisasi pada periode ini '+Z.length+' paket senilai '+cpRp(C.Y[1].r)+' terhadap pagu '+cpRp(C.Y[1].p))}
+ K.filter(g=>Math.abs(g.v.pr-g.v.ri)>=1e6).sort((a,b)=>Math.abs(b.v.pr-b.v.ri)-Math.abs(a.v.pr-a.v.ri)).slice(0,5).forEach(g=>{const d=g.v.pr-g.v.ri;o.push('- '+(d<0?'Budget failed ':'CAB ')+g.nama+(g.m.pem?' ('+g.m.pem+')':'')+' '+cpRp(Math.abs(d))+': pagu '+cpRp(g.v.pr)+' menjadi '+cpRp(g.v.ri))});
+ C.G.filter(g=>g.m.win&&Math.abs(g.v.sp-g.v.sh)>=1e6).sort((a,b)=>Math.abs(b.v.sp-b.v.sh)-Math.abs(a.v.sp-a.v.sh)).slice(0,4).forEach(g=>{const d=g.v.sp-g.v.sh;o.push('- Potensi '+(d<0?'budget failed ':'CAB ')+g.nama+(g.m.pem?' ('+g.m.pem+')':'')+' '+cpRp(Math.abs(d))+(g.m.uk?': kontrak belum bertanda tangan lengkap':': pemenang sudah ditetapkan, belum berkontrak'))});
+ return o.join('\n')}
+function cpNot(C){const o=['- Pagu awal = budget RBP 10,13 '+cpRp(C.T.rbp)+(C.T.btl?' ditambah pagu paket di luar item BOQ '+cpRp(C.T.btl):'')+'; nilai DPP tanpa PPN',
+  '- HPS sisa pengadaan memakai nilai pemenang untuk paket yang sudah ditetapkan; paket lain memakai pagu RBP'];
+ if(C.T.sw)o.push('- Pekerjaan swakelola '+cpRp(C.T.sw)+' belum dihitung sebagai RI pengadaan');
+ {const U=C.G.filter(g=>g.m.uk);if(U.length)o.push('- '+U.length+' paket dengan kontrak belum bertanda tangan lengkap senilai '+cpRp(sum(U,g=>g.v.sh))+' belum dihitung sebagai RI pengadaan')}
+ C.adj.filter(a=>a.d<-1e6).sort((a,b)=>a.d-b.d).slice(0,3).forEach(a=>o.push('- Pagu paket item '+a.x.no+' '+nm(a.x)+' melebihi RBP '+cpRp(-a.d)+', perlu dikoreksi'));return o.join('\n')}
+const cpProg=cd=>{try{const W=(window.SCMX&&window.SCMX.XS&&window.SCMX.XS.weeks)||{},k=Object.keys(W).filter(z=>z<=cd&&W[z]&&W[z].realisasi!=null).sort().pop();return k?{v:W[k].realisasi,k}:null}catch(_){return null}};
+const cpLoad=()=>{let s={};try{s=JSON.parse(localStorage.getItem(CPK)||'{}')||{}}catch(_){}const g={};Object.keys(CPS0).forEach(k=>g[k]=CPS0[k].map((d,i)=>(s.sig&&s.sig[k]&&s.sig[k][i])||d));return g};
+let CPW=null;
+function cpOpen(){let C;try{C=cpData(today)}catch(x){openOv(head('COP',"Cut Off Pengadaan")+'<p class="empty">'+esc(x.message)+'</p>');return}
+ const pr=cpProg(iso(today)),S=cpLoad(),LB={dept:'Dept. Produksi & SCM',div:'Divisi Operasi terkait',prj:'Proyek CWIS-05'};view2={t:'cop'};openK='cop';CPW={t4:cpTxt(C),t6:cpNot(C)};
+ openOv(head('Export Excel & PDF','Cut Off Pengadaan (COP)')+'<div class="cpf"><div id="pg_cpk"></div><div class="cp2"><label>Periode cut off<select id="pg_cpr"><option value="kum">Kumulatif s.d. tanggal</option><option value="bln">Bulanan</option><option value="tw">Triwulan</option><option value="thn">Tahunan</option><option value="rng">Rentang tanggal</option></select></label><div id="pg_cpq"></div></div><div class="cp2"><label>Progress fisik (%)<input type="text" inputmode="decimal" id="pg_cpp" value="'+(pr?String(Math.round(pr.v*1e4)/1e4).replace('.',','):'')+'"></label></div>'
+  +'<label>Poin 4 · Penambahan budget failed / CAB<textarea id="pg_cp4" rows="7">'+esc(CPW.t4)+'</textarea></label><label>Poin 6 · Catatan penting<textarea id="pg_cp6" rows="5">'+esc(CPW.t6)+'</textarea></label>'
+  +'<details><summary>Penanda tangan</summary>'+Object.keys(LB).map(k=>'<p class="dsec">'+esc(LB[k])+'</p>'+S[k].map((r,i)=>'<div class="cp2 cps"><input data-cps="'+k+'.'+i+'.0" placeholder="Nama" aria-label="Nama '+esc(r[1])+'" value="'+esc(r[0])+'"><input data-cps="'+k+'.'+i+'.1" placeholder="Jabatan" aria-label="Jabatan" value="'+esc(r[1])+'"></div>').join('')).join('')+'</details>'
+  +'<div class="cpb"><button type="button" class="btn pri" data-cop="xlsx">Download Excel</button><button type="button" class="btn" data-cop="pdf">Download PDF</button><span id="pg_cpm" role="status"></span></div></div>');cpFld();cpKpi(C)}
+function cpKpi(C){const e=document.getElementById('pg_cpk');if(e)e.innerHTML=stats([['Pagu awal',rpS(C.T.pg)],['RI pengadaan',rpS(C.T.ri),C.G.filter(g=>g.m.ri).length+' paket'],...(C.from?[['RI periode ini',rpS(C.Y[1].r),C.G.filter(g=>g.m.ri&&g.m.y===1).length+' paket']]:[]),['CAB awal',rpS(C.T.cab)],['Sisa pengadaan',rpS(C.T.sp)],['CAB potensi',rpS(C.T.pot)]])}
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='pg_cpr')cpFld();if(['pg_cpr','pg_cpv','pg_cpa','pg_cpd'].includes(i))cpUpd()});
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;if(t.closest('#pg_copb')){cpOpen();return}const b=t.closest('[data-cop]');if(!b||b.disabled)return;
+ const m=document.getElementById('pg_cpm'),per=cpPer(),d=per.to;if(per.err){m.textContent=per.err;return}
+ const pt=document.getElementById('pg_cpp').value.trim().replace('%','').replace(',','.'),pv=pt===''?null:+pt;if(pv!=null&&!(pv>=0&&pv<=100)){m.textContent='Progress diisi angka 0–100.';return}
+ const sig=cpLoad();document.querySelectorAll('[data-cps]').forEach(i=>{const[k,n,c]=i.dataset.cps.split('.');sig[k][n]=sig[k][n].slice();sig[k][n][+c]=i.value.trim()});try{localStorage.setItem(CPK,JSON.stringify({sig}))}catch(_){}
+ const BB=document.querySelectorAll('[data-cop]');BB.forEach(z=>z.disabled=true);m.textContent='Menyiapkan file…';
+ try{const C=cpData(d,per.from),o={C,cut:d,per,prog:pv,t4:document.getElementById('pg_cp4').value.trim(),t6:document.getElementById('pg_cp6').value.trim(),sig},f=b.dataset.cop,buf=f==='pdf'?await cpPdf(o):await cpXlsx(o);await xlSave('COP CWIS-05 '+per.f+'.'+f,buf);m.textContent='Selesai diunduh.'}
+ catch(x){m.textContent=x&&x.code==='declined'?'Dibatalkan.':'Gagal: '+String(x&&(x.message||x.code)||x).slice(0,120)}
+ BB.forEach(z=>z.disabled=false)});
+const cpIntro=c=>'Pada hari ini '+['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][c.getDay()]+' tanggal '+cpT(c.getDate())+' Bulan '+BLNF[c.getMonth()]+' tahun '+cpT(c.getFullYear())+' ('+String(c.getDate()).padStart(2,'0')+'-'+String(c.getMonth()+1).padStart(2,'0')+'-'+c.getFullYear()+') telah dilakukan Cut Off dengan hasil sebagai berikut :',
+ CPX={t29:'Berdasarkan resume pada poin 2 di atas, detil realisasi dari cara pengadaan barang/jasa adalah sebagai berikut (dalam juta Rupiah):',t5:'Tim Proyek akan merevisi ERP sesuai dengan data Cut off Pengadaan yang telah disetujui.',end:'Demikian berita acara cut off pengadaan ini dibuat agar dilaksanakan dengan sebaik-baiknya dan penuh dengan tanggung jawab.',h4:'Penambahan budget failed / CAB'},
+ cpNm=n=>n||'(……………………………)';
+/* ---- tata letak ekspor: dipakai bersama oleh xlsx & pdf ---- */
+const CPK1={nv:'1F3864',sec:'D6DFEC',pk:'EEF2F8',tot:'DCE6F2',ln:'BFC7D1',gr:'E3F1DF',bl:'E1ECF9',am:'FDF0D5',mu:'5B6675'},
+ CPC=[{h:'No',w:5,f:'c'},{h:'No. BOQ / PROC',w:13,f:'t'},{h:'Uraian',w:52,f:'t'},{h:'Sat',w:6,f:'c'},{h:'Volume',w:11,f:'q'},{g:'Pagu RBP',h:'Harga satuan',w:15,f:'n'},{g:'Pagu RBP',h:'Jumlah',w:17,f:'n'},{g:'Realisasi',h:'Harga satuan',w:15,f:'n'},{g:'Realisasi',h:'Jumlah',w:16,f:'n'},{g:'Realisasi',h:'CAB',w:15,f:'n'},{g:'Sisa pengadaan',h:'Pagu',w:17,f:'n'},{g:'Sisa pengadaan',h:'HPS',w:17,f:'n'},{g:'Sisa pengadaan',h:'CAB potensi',w:14,f:'n'},{h:'Total pengadaan',w:17,f:'n'},{h:'Status',w:20,f:'s'}],
+ CPM=[{h:'No',w:5,f:'c'},{h:'No. PROC',w:10,f:'c'},{h:'Nama paket',w:46,f:'t'},{h:'Role usaha',w:11,f:'c'},{h:'Metode',w:19,f:'c'},{h:'Kategori',w:10,f:'c'},{h:'Pagu RBP',w:17,f:'n'},{h:'Kontrak / HPS',w:17,f:'n'},{h:'Efisiensi / budget fail',w:15,f:'n'},{h:'Status',w:20,f:'s'},{h:'Jadwal pengadaan',w:22,f:'c'},{h:'Rekanan terpilih',w:28,f:'t'},{h:'Calon Rekanan',w:38,f:'t'}],
+ cpSt=g=>g.m.ri?'Kontrak':g.m.uk?'Kontrak belum ttd':g.m.win?'Pemenang ditetapkan':g.m.late?'Belum berkontrak':g.m.p?pSt(g.m.p)[0]:g.m.role==='Swakelola'?'Swakelola':g.m.sisa?'Sisa pagu':'Belum dipaketkan',
+ cpSc=t=>/^Kontrak$/.test(t)?CPK1.gr:/^Pemenang/.test(t)?CPK1.bl:/belum ttd|> RBP/.test(t)?CPK1.am:'',
+ cpVI=(x,g)=>{const st=x.ri?'Kontrak':g.m.uk?'Kontrak belum ttd':x.st;return[null,x.kode,x.u,x.s,x.q,x.h,x.pg,x.ri?x.rh:null,x.v.ri,x.v.pr-x.v.ri,x.v.sp,x.v.sh,x.v.sp-x.v.sh,x.v.ri+x.v.sp,st]},
+ cpVP=x=>[x.no,x.proc||'',x.nama,'',null,null,x.v.pg,null,x.v.ri,x.v.pr-x.v.ri,x.v.sp,x.v.sh,x.v.sp-x.v.sh,x.v.ri+x.v.sp,cpSt(x)],
+ cpJd=s=>String(s||'').replace(/(\d{4}) - /,'$1\n– ');
+function cpRows(C){let g=null;const R=C.R.map(x=>{if(x.t==='pk'){g=x;return{t:'pk',x,v:cpVP(x)}}return x.t==='sec'?{t:'sec',x,v:[x.no,'',x.v]}:{t:'it',x,v:cpVI(x,g)}}),T=C.T;
+ R.push({t:'tot',v:['','','TOTAL','',null,null,T.pg,null,T.ri,T.cab,T.sp,T.sh,T.pot,T.ri+T.sp,'']});
+ const P=[];let s=null;C.PKT.forEach(q=>{if(q.t==='sec'){s={t:'sec',v:[q.no,'',q.v,'','','',0,0,0,'','','',''],n:0};P.push(s);return}const h=q.v.ri+q.v.sh,m=q.m;s.v[6]+=q.v.pg;s.v[7]+=h;s.v[8]+=q.v.pg-h;s.n++;
+  P.push({t:'it',x:q,v:[q.no,(q.proc||'').replace('PROC-',''),q.nama,m.role,m.met,m.sisa?'':m.big?'Mayor':'Minor',q.v.pg,h,q.v.pg-h,cpSt(q),m.ri?'Sudah pengadaan':cpJd(m.jad),m.pem||'',m.rk.join('\n')]})});
+ P.push({t:'tot',v:['','','TOTAL','','','',T.pg,T.ri+T.sh,T.cab+T.pot,'','','','']});return{R,P}}
+const cpBA=C=>{const T=C.T;return[['PAGU AWAL',T.pg,1],['Pagu sesuai RI pengadaan',T.pr],['RI pengadaan',T.ri],['CAB AWAL',T.cab,1],['Sisa pengadaan (pagu)',T.sp],['Sisa pengadaan (secara HPS)',T.sh],['CAB POTENSI',T.pot,1],['Total pengadaan (RI + sisa)',T.ri+T.sp],['EFISIENSI TERHADAP PAGU AWAL',T.cab+T.pot,2]]},
+ cpSg=S=>[['Dept. Produksi & SCM',S.dept],['Divisi Operasi terkait',S.div,'Proyek CWIS-05',S.prj]];
+async function cpXlsx(o){const X=await xlLoad(),wb=new X.Workbook(),{C}=o,{R,P}=cpRows(C);wb.creator='KMU-Abipraya JO CWIS-05';wb.created=new Date();wb.calcProperties={fullCalcOnLoad:true};
+ let im=null;try{im=wb.addImage({base64:XLOGO,extension:'png'})}catch(_){}
+ const FN='Arial',NF='#,##0_);[Red](#,##0);"-"_)',QF='#,##0.00_);[Red](#,##0.00);"-"_)',th={style:'thin',color:{argb:'FF'+CPK1.ln}},BD={top:th,left:th,bottom:th,right:th},fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:'FF'+c}}),L=n=>String.fromCharCode(64+n),F=(f,v)=>({formula:f,result:Math.abs(v)<1e-6?0:v});
+ const ba=wb.addWorksheet('Berita Acara',{views:[{showGridLines:false}]}),pm=wb.addWorksheet('Pemaketan',{views:[{showGridLines:false,state:'frozen',xSplit:3,ySplit:6}]}),cp=wb.addWorksheet('Rincian COP',{views:[{showGridLines:false,state:'frozen',xSplit:3,ySplit:6}],properties:{outlineLevelRow:1}});
+ cp.properties.outlineProperties={summaryBelow:false};
+ const sheet=(ws,ttl,cols)=>{const N=cols.length;cols.forEach((c,k)=>ws.getColumn(k+1).width=c.w);
+  [[1,ttl,15,1,26],[2,CPP+' · KMU–Abipraya Joint Operation',10,0,17],[3,'Periode cut off '+o.per.lbl+' · nilai dalam Rupiah, DPP (tanpa PPN)',9,0,16]].forEach(([r,t,s,b,h])=>{ws.mergeCells(r,1,r,N);const c=ws.getCell(r,1);c.value=t;c.font={name:FN,size:s,bold:!!b,color:{argb:'FF'+(b?CPK1.nv:CPK1.mu)}};c.alignment={horizontal:'center',vertical:'middle'};ws.getRow(r).height=h});ws.getRow(4).height=8;
+  if(im!=null)ws.addImage(im,{tl:{col:.1,row:.1},ext:{width:170,height:68},editAs:'oneCell'});
+  const hs=(r,k,v)=>{const c=ws.getCell(r,k+1);if(v!=null)c.value=v;c.font={name:FN,size:9,bold:true,color:{argb:'FFFFFFFF'}};c.fill=fill(CPK1.nv);c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border={top:th,left:th,bottom:th,right:th}};
+  for(let k=0;k<N;){const c=cols[k];if(c.g){let e=k;while(e+1<N&&cols[e+1].g===c.g)e++;for(let j=k;j<=e;j++){hs(5,j,j===k?c.g:null);hs(6,j,cols[j].h)}ws.mergeCells(5,k+1,5,e+1);k=e+1}else{hs(5,k,c.h);hs(6,k);ws.mergeCells(5,k+1,6,k+1);k++}}ws.getRow(5).height=18;ws.getRow(6).height=18};
+ const put=(ws,cols,r,x,V)=>{const row=ws.getRow(r),b=x.t!=='it';let ln=1;cols.forEach((cd,k)=>{const c=row.getCell(k+1),v=V[k];c.value=v===''||v===undefined?null:v;c.font={name:FN,size:9,bold:b||(ws===pm&&k===2),color:{argb:'FF'+(x.t==='sec'?CPK1.nv:'1A1A1A')}};c.border=BD;c.alignment={vertical:'middle',horizontal:cd.f==='c'||cd.f==='s'?'center':cd.f==='t'?'left':'right',wrapText:cd.f!=='n'&&cd.f!=='q',indent:cd.f!=='t'?0:x.t==='it'&&k===2&&ws===cp?2:1};if(cd.f==='n')c.numFmt=NF;if(cd.f==='q')c.numFmt=QF;
+   const bg=x.t==='sec'?CPK1.sec:x.t==='pk'?CPK1.pk:x.t==='tot'?CPK1.tot:'';if(bg)c.fill=fill(bg);if(cd.f==='s'&&x.t!=='sec'&&cpSc(String(x.v[k])))c.fill=fill(cpSc(x.v[k]));
+   if(typeof x.v[k]==='string'&&cd.f!=='n')ln=Math.max(ln,x.v[k].split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length*(b?1.12:1)/(cd.w*1.05-(k===2&&ws===cp&&!b?3:1)))),0))});row.height=Math.max(b?18:16,ln*12+5)};
+ const sign=(ws,r,cols)=>{const S=o.sig,A=[['Diperiksa dan disetujui oleh,',S.dept[1]],['',S.dept[0]],['',S.div[1]],['',S.div[0]],['Dibuat oleh,',S.prj[0]]],sg=xlSegs(cols,cols.length,5);A.forEach(([t,p],i)=>{const[a,b]=sg[i],m=(q,v,f)=>{if(b>a)ws.mergeCells(q,a,q,b);const c=ws.getCell(q,a);c.value=v||null;c.font=Object.assign({name:FN,size:9},f);c.alignment={horizontal:'center',vertical:'middle',wrapText:true}};m(r,t,{});m(r+2,cpNm(p[0]),{bold:true,underline:true});m(r+3,p[1],{color:{argb:'FF'+CPK1.mu}})});ws.getRow(r+1).height=52;return r+3};
+ const page=(ws,a,x)=>{ws.pageSetup=Object.assign({paperSize:8,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,printTitlesRow:'1:6',margins:{left:.4,right:.4,top:.4,bottom:.5,header:.2,footer:.25}},x);ws.pageSetup.printArea=a;ws.headerFooter={oddFooter:'&L&"Arial"&8COP CWIS-05 · '+cpD(o.cut)+'&R&"Arial"&8Halaman &P dari &N'}};
+ /* rincian */
+ sheet(cp,'RINCIAN CUT OFF PENGADAAN',CPC);const PR={};let r=7;const e=6+R.length-1,tr=7+R.length-1,NK_=[7,9,10,11,12,13,14];
+ R.forEach(x=>{const V=x.v.slice();if(x.t==='pk'){PR[x.x.no]=r;NK_.forEach(k=>V[k-1]=F('SUM('+L(k)+(r+1)+':'+L(k)+(r+x.x.n)+')',x.v[k-1]))}
+  else if(x.t==='it'){const K='O'+r+'="Kontrak"';V[6]=F('E'+r+'*F'+r,x.v[6]);if(x.x.ri)V[8]=F('E'+r+'*H'+r,x.v[8]);V[9]=F('IF('+K+',G'+r+'-I'+r+',0)',x.v[9]);V[10]=F('IF('+K+',0,G'+r+')',x.v[10]);if(!x.x.ri&&Math.abs(x.v[11]-x.v[10])<.01)V[11]=F('K'+r,x.v[11]);V[12]=F('K'+r+'-L'+r,x.v[12]);V[13]=F('I'+r+'+K'+r,x.v[13])}
+  else if(x.t==='tot')NK_.forEach(k=>V[k-1]=F('SUMIF($A$7:$A$'+e+',">0",'+L(k)+'7:'+L(k)+e+')',x.v[k-1]));
+  put(cp,CPC,r,x,V);if(x.t==='it')cp.getRow(r).outlineLevel=1;r++});
+ page(cp,'A1:O'+sign(cp,r+1,CPC));
+ /* pemaketan */
+ sheet(pm,'PEMAKETAN PENGADAAN',CPM);r=7;const SR=[];
+ P.forEach(x=>{const V=x.v.slice();if(x.t==='it'){const a=PR[x.x.no];V[6]=F("'Rincian COP'!G"+a,x.v[6]);V[7]=F("'Rincian COP'!I"+a+"+'Rincian COP'!L"+a,x.v[7]);V[8]=F('G'+r+'-H'+r,x.v[8])}else if(x.t==='sec'){SR.push(r);[7,8,9].forEach(k=>V[k-1]=F('SUM('+L(k)+(r+1)+':'+L(k)+(r+x.n)+')',x.v[k-1]))}else[7,8,9].forEach(k=>V[k-1]=F(SR.map(q=>L(k)+q).join('+'),x.v[k-1]));put(pm,CPM,r,x,V);r++});
+ page(pm,'A1:M'+sign(pm,r+1,CPM));
+ /* berita acara: kolom nomor + 10 kolom sama lebar */
+ for(let k=1;k<=11;k++)ba.getColumn(k).width=9.6;ba.getColumn(1).width=4;
+ const m=(q,a,b,v,f,al,x)=>{if(b>a)ba.mergeCells(q,a,q,b);for(let k=a;k<=b;k++){if(x&&x.bd)ba.getCell(q,k).border=BD;if(x&&x.bg)ba.getCell(q,k).fill=fill(x.bg)}const c=ba.getCell(q,a);c.value=v===''?null:v;c.font=Object.assign({name:FN,size:10},f);c.alignment=Object.assign({vertical:'middle',wrapText:true},al);if(x&&x.nf)c.numFmt=x.nf},H=(q,h)=>ba.getRow(q).height=h,lines=(t,n)=>String(t||'-').split('\n').reduce((s,l)=>s+Math.max(1,Math.ceil(l.length/n)),0),WH={bold:true,color:{argb:'FFFFFFFF'},size:9},CE={horizontal:'center'},RT={horizontal:'right'};
+ if(im!=null)ba.addImage(im,{tl:{col:.05,row:.1},ext:{width:170,height:68},editAs:'oneCell'});H(1,30);H(2,26);H(3,28);
+ m(3,1,11,'BERITA ACARA CUT OFF PENGADAAN',{size:14,bold:true,color:{argb:'FF'+CPK1.nv}},CE);m(4,1,11,cpIntro(o.cut),null,{horizontal:'justify'});H(4,30);H(5,6);
+ let q=6;const hd=(n,t)=>{m(q,1,1,n,{bold:true,color:{argb:'FF'+CPK1.nv}},{horizontal:'left'});m(q,2,11,t,{bold:true,color:{argb:'FF'+CPK1.nv}});H(q,18);q++};
+ hd('1.','Informasi Proyek');[['Nama proyek','Sewerage Pipe Installation Genuk A – CWIS-05'],['Periode cut off',o.per.lbl],['Progress fisik',o.prog==null?'-':o.prog/100]].forEach(([a,v])=>{m(q,2,3,a,{color:{argb:'FF'+CPK1.mu}});m(q,4,11,v,null,{horizontal:'left'},{nf:'0.00%'});H(q,15);q++});H(q,6);q++;
+ hd('2.','Kondisi Rencana, Realisasi serta Sisa Pagu');m(q,2,6,'Uraian',WH,CE,{bd:1,bg:CPK1.nv});m(q,7,8,'Nilai (Rp)',WH,CE,{bd:1,bg:CPK1.nv});m(q,9,11,'% terhadap pagu awal',WH,CE,{bd:1,bg:CPK1.nv});H(q,17);q++;
+ const b0=q,rc=k=>"'Rincian COP'!"+k+tr,cx=i=>'G'+(b0+i),FX=[rc('G'),rc('G')+'-'+rc('K'),rc('I'),cx(1)+'-'+cx(2),rc('K'),rc('L'),cx(4)+'-'+cx(5),cx(2)+'+'+cx(4),cx(3)+'+'+cx(6)];
+ cpBA(C).forEach(([t,v,b],i)=>{const x={bd:1,bg:b===2?CPK1.tot:b?CPK1.pk:null};m(q,2,6,t,{bold:!!b},{horizontal:'left',indent:b?0:1},x);m(q,7,8,F(FX[i],v),{bold:!!b},RT,Object.assign({nf:NF},x));m(q,9,11,F('IF('+cx(0)+'=0,0,'+cx(i)+'/'+cx(0)+')',C.T.pg?v/C.T.pg:0),{bold:!!b},RT,Object.assign({nf:'0.00%_);[Red](0.00%);"-"_)'},x));H(q,16);q++});H(q,6);q++;
+ hd('3.','Realisasi per Cara Pengadaan (juta Rupiah)');m(q,2,2,'Uraian',WH,CE,{bd:1,bg:CPK1.nv});m(q,3,5,o.per.from?'s.d. periode lalu':'Tahun lalu',WH,CE,{bd:1,bg:CPK1.nv});m(q,6,8,o.per.from?'Periode ini':'Tahun ini',WH,CE,{bd:1,bg:CPK1.nv});m(q,9,11,o.per.from?'s.d. periode ini':'s.d. tahun ini',WH,CE,{bd:1,bg:CPK1.nv});q++;['','Pagu','PO','CAB','Pagu','PO','CAB','Pagu','PO','CAB'].forEach((t,i)=>m(q,2+i,2+i,t,WH,CE,{bd:1,bg:CPK1.nv}));q++;
+ const Y=C.Y,M6=1e6,q3=q;[['RUP',Y[0].p,Y[0].r,Y[1].p,Y[1].r],['RKBJ',0,0,0,0],['RKpBJ',0,0,0,0]].forEach(z=>{const[a,p0,r0,p1,r1]=z,f=(c,v)=>m(q,c,c,v,{size:9},RT,{bd:1,nf:QF});m(q,2,2,a,{size:9},CE,{bd:1});f(3,p0/M6);f(4,r0/M6);f(5,F('C'+q+'-D'+q,(p0-r0)/M6));f(6,p1/M6);f(7,r1/M6);f(8,F('F'+q+'-G'+q,(p1-r1)/M6));f(9,F('C'+q+'+F'+q,(p0+p1)/M6));f(10,F('D'+q+'+G'+q,(r0+r1)/M6));f(11,F('I'+q+'-J'+q,(p0+p1-r0-r1)/M6));H(q,15);q++});
+ m(q,2,2,'Total',{bold:true,size:9},CE,{bd:1,bg:CPK1.tot});[Y[0].p,Y[0].r,Y[0].p-Y[0].r,Y[1].p,Y[1].r,Y[1].p-Y[1].r,Y[0].p+Y[1].p,Y[0].r+Y[1].r,Y[0].p+Y[1].p-Y[0].r-Y[1].r].forEach((v,i)=>m(q,3+i,3+i,F('SUM('+L(3+i)+q3+':'+L(3+i)+(q-1)+')',v/M6),{bold:true,size:9},RT,{bd:1,bg:CPK1.tot,nf:QF}));q++;H(q,6);q++;
+ const tx=(n,h,t)=>{hd(n,h);String(t||'-').split('\n').forEach(l=>{m(q,2,11,l,{size:9},{horizontal:'left',vertical:'top'});H(q,lines(l,118)*12.5+2);q++});H(q,6);q++};
+ tx('4.',CPX.h4,o.t4);tx('5.','Tindak Lanjut',CPX.t5);tx('6.','Catatan Penting',o.t6);m(q,1,11,CPX.end,null,{horizontal:'justify'});H(q,28);q++;H(q,6);q++;
+ cpSg(o.sig).forEach(([t1,A,t2,B])=>{const S=[...A,...(B||[])],n=A.length;m(q,2,n*2+1,t1,WH,CE,{bd:1,bg:CPK1.nv});if(B)m(q,n*2+2,11,t2,WH,CE,{bd:1,bg:CPK1.nv});H(q,16);q++;S.forEach((p,i)=>{const a=i*2+2;m(q,a,a+1,'',null,null,{bd:1});m(q+1,a,a+1,cpNm(p[0]),{bold:true,size:8.5},CE);m(q+2,a,a+1,p[1],{size:8,color:{argb:'FF'+CPK1.mu}},Object.assign({},CE,{vertical:'top'}));for(let k=a;k<=a+1;k++){const lf=k===a?{left:th}:{right:th};ba.getCell(q,k).border=Object.assign({top:th},lf);ba.getCell(q+1,k).border=lf;ba.getCell(q+2,k).border=Object.assign({bottom:th},lf)}});H(q,44);H(q+1,15);H(q+2,24);q+=3});
+ page(ba,'A1:K'+(q-1),{paperSize:9,orientation:'portrait',fitToHeight:1,printTitlesRow:undefined,margins:{left:.55,right:.55,top:.4,bottom:.5,header:.2,footer:.25}});
+ return wb.xlsx.writeBuffer()}
+async function cpPdf(o){const J=await pdfLoad(),d=new J({orientation:'portrait',unit:'mm',format:'a4',compress:true}),{C}=o,{R,P}=cpRows(C),FN='helvetica',NV=hexRGB(CPK1.nv),MU=hexRGB(CPK1.mu),LN=hexRGB(CPK1.ln),cl=v=>typeof v==='string'?v.replace(/[−‒–]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/…/g,'.').replace(/[\u2009\u202f]/g,' '):v;
+ const logo=(x,y,h)=>{try{d.addImage('data:image/png;base64,'+XLOGO,'PNG',x,y,h*2.5,h,'kop','FAST')}catch(_){}},T=(t,x,y,f)=>{f=f||{};d.setFont(FN,f.b?'bold':'normal');d.setFontSize(f.s||9);d.setTextColor(...(f.c||[26,26,26]));d.text(typeof t==='string'?cl(t):t,x,y,{align:f.a||'left'})};
+ const nm0=p=>p[0]||'(..............................)',M=18,RR=192,X=M+6,W=RR-X;let y;
+ const hd=(n,t)=>{if(y>268){d.addPage();y=20}T(n,M,y,{b:1,c:NV,s:9.5});T(t,X,y,{b:1,c:NV,s:9.5});y+=4.6},para=(t,x,s)=>{s=s||8.6;cl(String(t||'-')).split('\n').forEach(l=>{const bl=/^- /.test(l),xx=bl?x+3:x;d.setFont(FN,'normal');d.setFontSize(s);const L=d.splitTextToSize(bl?l.slice(2):l,RR-xx);L.forEach((q,i)=>{if(y>280){d.addPage();y=20}if(bl&&!i)T('-',x,y,{s});T(q,xx,y,{s});y+=3.9})})};
+ const st={font:FN,fontSize:8.4,cellPadding:{top:.95,bottom:.95,left:1.6,right:1.6},lineColor:LN,lineWidth:.15,textColor:[26,26,26],valign:'middle',overflow:'linebreak'},hs={fillColor:NV,textColor:255,fontStyle:'bold',halign:'center',lineColor:LN,lineWidth:.15};
+ logo(M,9,15);d.setDrawColor(...NV);d.setLineWidth(.5);d.line(M,26,RR,26);T('BERITA ACARA CUT OFF PENGADAAN',105,34,{b:1,s:13,a:'center',c:NV});y=41;para(cpIntro(o.cut),M,9);y+=3;
+ hd('1.','Informasi Proyek');[['Nama proyek','Sewerage Pipe Installation Genuk A – CWIS-05'],['Periode cut off',o.per.lbl],['Progress fisik',o.prog==null?'-':cpN(o.prog,2)+'%']].forEach(q=>{T(q[0],X,y,{c:MU});T(':',X+27,y);T(q[1],X+30,y);y+=4.2});y+=2.5;
+ hd('2.','Kondisi Rencana, Realisasi serta Sisa Pagu');const B=cpBA(C),red=h=>{if(h.section==='body'&&/^\([\d.,]+%?\)$/.test(String(h.cell.raw&&h.cell.raw.content!=null?h.cell.raw.content:h.cell.raw)))h.cell.styles.textColor=[192,0,0]},pc=v=>{const p=C.T.pg?v/C.T.pg*100:0;return(p<0?'(':'')+cpN(Math.abs(p),2)+'%'+(p<0?')':'')};
+ d.autoTable({startY:y-1.6,margin:{left:X,right:210-RR},theme:'grid',styles:st,headStyles:hs,head:[['Uraian','Nilai (Rp)','% terhadap pagu awal']],columnStyles:{1:{halign:'right',cellWidth:44},2:{halign:'right',cellWidth:38}},body:B.map(q=>[q[0],cpN(q[1],0),pc(q[1])]),didParseCell:h=>{red(h);if(h.section!=='body')return;const b=B[h.row.index][2];if(b){h.cell.styles.fontStyle='bold';h.cell.styles.fillColor=hexRGB(b===2?CPK1.tot:CPK1.pk)}else if(h.column.index===0)h.cell.styles.cellPadding={top:.95,bottom:.95,left:5,right:1.6}}});y=d.lastAutoTable.finalY+6;
+ hd('3.','Realisasi per Cara Pengadaan (juta Rupiah)');const Y=C.Y,r3=(l,a,b,c,e)=>[l,...[a,b,a-b,c,e,c-e,a+c,b+e,a-b+c-e].map(z=>cpN(z/1e6))],G=['Pagu','PO','CAB'];
+ d.autoTable({startY:y-1.6,margin:{left:X,right:210-RR},theme:'grid',styles:{...st,fontSize:7.8,halign:'right'},headStyles:{...hs,fontSize:7.8},columnStyles:{0:{cellWidth:16,halign:'center'}},head:[[{content:'Uraian',rowSpan:2},...(o.per.from?['s.d. periode lalu','Periode ini','s.d. periode ini']:['Tahun lalu','Tahun ini','s.d. tahun ini']).map(t=>({content:t,colSpan:3}))],[...G,...G,...G]],body:[r3('RUP',Y[0].p,Y[0].r,Y[1].p,Y[1].r),r3('RKBJ',0,0,0,0),r3('RKpBJ',0,0,0,0),r3('Total',Y[0].p,Y[0].r,Y[1].p,Y[1].r)],didParseCell:h=>{red(h);if(h.section==='body'&&h.row.index===3){h.cell.styles.fontStyle='bold';h.cell.styles.fillColor=hexRGB(CPK1.tot)}}});y=d.lastAutoTable.finalY+6;
+ hd('4.',CPX.h4);para(o.t4,X);y+=2.5;hd('5.','Tindak Lanjut');para(CPX.t5,X);y+=2.5;hd('6.','Catatan Penting');para(o.t6,X);y+=2;
+ if(y+82>286){d.addPage();y=22}para(CPX.end,M,9);y+=1.5;
+ const cw=(RR-M)/5,box=(t,x,n,S,yy)=>{d.setFillColor(...NV);d.setDrawColor(...LN);d.setLineWidth(.15);d.rect(x,yy,cw*n,5.2,'FD');T(t,x+cw*n/2,yy+3.6,{b:1,s:8,c:[255,255,255],a:'center'});S.forEach((p,i)=>{const x0=x+cw*i,cx=x0+cw/2;d.rect(x0,yy+5.2,cw,28);T(nm0(p),cx,yy+25,{b:1,s:7.6,a:'center'});d.setFont(FN,'normal');d.setFontSize(7);d.splitTextToSize(cl(p[1]),cw-2).slice(0,2).forEach((l,k)=>T(l,cx,yy+28.6+k*2.9,{s:7,c:MU,a:'center'}))})};
+ cpSg(o.sig).forEach(([t1,A,t2,B2])=>{box(t1,M,A.length,A,y);if(B2)box(t2,M+cw*A.length,B2.length,B2,y);y+=35.5});
+ const nBA=d.getNumberOfPages(),PW=420,LM=10;
+ const tbl=(ttl,cols,rows)=>{d.addPage('a3','l');const sc=(PW-2*LM)/cols.reduce((a,q)=>a+q.w,0),cs={},h1=[],h2=[];cols.forEach((q,i)=>{cs[i]={cellWidth:q.w*sc,halign:q.f==='t'?'left':q.f==='c'||q.f==='s'?'center':'right'};if(q.g){if(!i||cols[i-1].g!==q.g)h1.push({content:q.g,colSpan:cols.filter(a=>a.g===q.g).length});h2.push(q.h)}else h1.push({content:q.h,rowSpan:2})});
+  d.autoTable({startY:30,margin:{left:LM,right:LM,top:30,bottom:15},theme:'grid',rowPageBreak:'avoid',styles:{...st,fontSize:7.6,cellPadding:{top:.9,bottom:.9,left:1.2,right:1.2}},headStyles:{...hs,fontSize:7.8},columnStyles:cs,head:h2.length?[h1,h2]:[h1.map(z=>z.content)],body:rows.map(x=>cols.map((q,k)=>{const v=x.v[k];return q.f==='n'?(typeof v==='number'?cpN(v,0):''):q.f==='q'?(typeof v==='number'?cpN(v,2):''):cl(String(v??''))})),
+   didParseCell:h=>{if(h.section!=='body')return;red(h);const x=rows[h.row.index],s=h.cell.styles,k=h.column.index;if(x.t!=='it')s.fontStyle='bold';if(x.t==='sec'){s.fillColor=hexRGB(CPK1.sec);if(!String(h.cell.raw).startsWith('('))s.textColor=NV}else if(x.t==='pk')s.fillColor=hexRGB(CPK1.pk);else if(x.t==='tot')s.fillColor=hexRGB(CPK1.tot);else if(k===2&&cols===CPM)s.fontStyle='bold';else if(k===2)s.cellPadding={top:.9,bottom:.9,left:3.5,right:1.2};if(cols[k].f==='s'&&x.t!=='sec'&&cpSc(String(x.v[k])))s.fillColor=hexRGB(cpSc(x.v[k]))},
+   didDrawPage:()=>{logo(LM,8,15);T(ttl,PW/2,13,{b:1,s:14,a:'center',c:NV});T(CPP+' · KMU-Abipraya Joint Operation',PW/2,18.5,{s:9.5,a:'center',c:MU});T('Periode cut off '+o.per.lbl+' · nilai dalam Rupiah, DPP (tanpa PPN)',PW/2,23.2,{s:8.5,a:'center',c:MU})}});
+  let yy=d.lastAutoTable.finalY+9;if(yy+34>283){d.addPage('a3','l');yy=20}const S=o.sig,w=(PW-2*LM)/5;[S.dept[1],S.dept[0],S.div[1],S.div[0],S.prj[0]].forEach((p,i)=>{const c=LM+w*i+w/2;if(i===4)T('Dibuat oleh,',c,yy,{a:'center'});T(nm0(p),c,yy+25,{b:1,a:'center'});d.setDrawColor(26);d.setLineWidth(.2);d.line(c-26,yy+26.3,c+26,yy+26.3);T(p[1],c,yy+30,{s:8,c:MU,a:'center'})});T('Diperiksa dan disetujui oleh,',LM+w*2,yy,{a:'center'})};
+ tbl('PEMAKETAN PENGADAAN',CPM,P);tbl('RINCIAN CUT OFF PENGADAAN',CPC,R);
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);const a=i<=nBA,l=a?M:LM,r=(a?210:420)-l;d.setDrawColor(...LN);d.setLineWidth(.2);d.line(l,286.5,r,286.5);T('COP CWIS-05 · '+cpD(o.cut),l,290.5,{s:7,c:MU});T('Halaman '+i+' dari '+n,r,290.5,{s:7,c:MU,a:'right'})}
+ return d.output('arraybuffer')}
+{const h=document.querySelector('#pg_root h1.ttl');if(h&&!document.getElementById('pg_copb')){h.classList.add('ttlc');h.insertAdjacentHTML('beforeend','<button type="button" class="btn pri copb" id="pg_copb"><svg viewBox="0 0 24 24" class="s"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download COP</button>')}}
 
 /* ===== panel rincian item & paket ===== */
 const stats=a=>'<div class="dg">'+a.map(([k,v,e,c])=>'<div class="ds'+(c?' '+c:'')+'"><small>'+k+'</small><b>'+v+'</b>'+(e?'<em>'+e+'</em>':'')+'</div>').join('')+'</div>';
