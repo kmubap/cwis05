@@ -1668,6 +1668,7 @@ small.ted.hol{color:var(--badt,#dc2626)}
 .cpf summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--hd)}
 .cpb{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.cpb span{font-size:13px;color:var(--mu)}
 @media(max-width:560px){.cp2{grid-template-columns:1fr}.copb{margin-left:0;margin-top:8px}}
+.cpk{max-width:340px}.cpb span{color:var(--hd)}
 
 </style>
 <style>
@@ -2459,12 +2460,13 @@ function cpOpen(){let C;try{C=cpData(today)}catch(x){openOv(head('COP',"Cut Off 
  openOv(head('Export Excel & PDF','Cut Off Pengadaan (COP)')+'<div class="cpf"><div id="pg_cpk"></div><div class="cp2"><label>Periode cut off<select id="pg_cpr"><option value="kum">Kumulatif s.d. tanggal</option><option value="bln">Bulanan</option><option value="tw">Triwulan</option><option value="thn">Tahunan</option><option value="rng">Rentang tanggal</option></select></label><div id="pg_cpq"></div></div><div class="cp2"><label>Progress fisik (%)<input type="text" inputmode="decimal" id="pg_cpp" value="'+(pr?String(Math.round(pr.v*1e4)/1e4).replace('.',','):'')+'"></label></div>'
   +'<label>Poin 4 · Penambahan budget failed / CAB<textarea id="pg_cp4" rows="7">'+esc(CPW.t4)+'</textarea></label><label>Poin 6 · Catatan penting<textarea id="pg_cp6" rows="5">'+esc(CPW.t6)+'</textarea></label>'
   +'<details><summary>Penanda tangan</summary>'+Object.keys(LB).map(k=>'<p class="dsec">'+esc(LB[k])+'</p>'+S[k].map((r,i)=>'<div class="cp2 cps"><input data-cps="'+k+'.'+i+'.0" placeholder="Nama" aria-label="Nama '+esc(r[1])+'" value="'+esc(r[0])+'"><input data-cps="'+k+'.'+i+'.1" placeholder="Jabatan" aria-label="Jabatan" value="'+esc(r[1])+'"></div>').join('')).join('')+'</details>'
-  +'<div class="cpb"><button type="button" class="btn pri" data-cop="xlsx">Download Excel</button><button type="button" class="btn" data-cop="pdf">Download PDF</button><span id="pg_cpm" role="status"></span></div></div>');cpFld();cpKpi(C)}
+  +'<label class="cpk">Kode konfirmasi<input type="password" id="pg_cpc" autocomplete="off" placeholder="Wajib diisi sebelum download"></label><div class="cpb"><button type="button" class="btn pri" data-cop="xlsx">Download Excel</button><button type="button" class="btn" data-cop="pdf">Download PDF</button><span id="pg_cpm" role="status"></span></div></div>');cpFld();cpKpi(C)}
 function cpKpi(C){const e=document.getElementById('pg_cpk');if(e)e.innerHTML=stats([['Pagu awal',rpS(C.T.pg)],['RI pengadaan',rpS(C.T.ri),C.G.filter(g=>g.m.ri).length+' paket'],...(C.from?[['RI periode ini',rpS(C.Y[1].r),C.G.filter(g=>g.m.ri&&g.m.y===1).length+' paket']]:[]),['CAB awal',rpS(C.T.cab)],['Sisa pengadaan',rpS(C.T.sp)],['CAB potensi',rpS(C.T.pot)]])}
 document.addEventListener('change',e=>{const i=e.target.id;if(i==='pg_cpr')cpFld();if(['pg_cpr','pg_cpv','pg_cpa','pg_cpd'].includes(i))cpUpd()});
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)return;if(t.closest('#pg_copb')){cpOpen();return}const b=t.closest('[data-cop]');if(!b||b.disabled)return;
  const m=document.getElementById('pg_cpm'),per=cpPer(),d=per.to;if(per.err){m.textContent=per.err;return}
  const pt=document.getElementById('pg_cpp').value.trim().replace('%','').replace(',','.'),pv=pt===''?null:+pt;if(pv!=null&&!(pv>=0&&pv<=100)){m.textContent='Progress diisi angka 0–100.';return}
+ {const ci=document.getElementById('pg_cpc');if(!ci.value){m.textContent='Isi kode konfirmasi dulu.';ci.focus();return}const hx=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ci.value.trim())))).map(v=>v.toString(16).padStart(2,'0')).join('');if(hx!==SWH){m.textContent='Kode konfirmasi salah.';ci.value='';ci.focus();return}}
  const sig=cpLoad();document.querySelectorAll('[data-cps]').forEach(i=>{const[k,n,c]=i.dataset.cps.split('.');sig[k][n]=sig[k][n].slice();sig[k][n][+c]=i.value.trim()});try{localStorage.setItem(CPK,JSON.stringify({sig}))}catch(_){}
  const BB=document.querySelectorAll('[data-cop]');BB.forEach(z=>z.disabled=true);m.textContent='Menyiapkan file…';
  try{const C=cpData(d,per.from),o={C,cut:d,per,prog:pv,t4:document.getElementById('pg_cp4').value.trim(),t6:document.getElementById('pg_cp6').value.trim(),sig},f=b.dataset.cop,buf=f==='pdf'?await cpPdf(o):await cpXlsx(o);await xlSave('COP CWIS-05 '+per.f+'.'+f,buf);m.textContent='Selesai diunduh.'}
