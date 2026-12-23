@@ -3373,7 +3373,7 @@ else mount();
 .xga{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd2);background:var(--sf);color:var(--hd);font-size:26px;line-height:40px;cursor:pointer;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;padding:0 0 3px}
 .xga:disabled{opacity:.3;cursor:default}
 .xgp{left:-14px}.xgn{right:-14px}
-.xgd{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.xgd{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .xgd button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--bd2);background:var(--sf);color:var(--mu);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
 .xgd button b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--sb);align-items:center;justify-content:center;font-size:11px}
 .xgd button.on{background:var(--pr,#17325c);border-color:var(--pr,#17325c);color:#fff}.xgd button.on b{background:rgba(255,255,255,.25);color:#fff}
@@ -3544,10 +3544,10 @@ function mount(){if($('root'))return;const host=document.getElementById('ev_root
  +'<h1 class="ttl"><span class="hic">'+ICS+'</span>Executive Summary</h1><p class="tsub">Ringkasan progress pekerjaan di lapangan per minggu · progress fisik, keuangan, milestone, isu strategis dan dokumentasi</p></div>'
  +'<div class="xtb"><label class="xwk"><span>Minggu</span><select id="xs_wk" aria-label="Pilih minggu laporan"></select></label><span class="xsp"></span>'
  +'<button type="button" class="btn xie" data-xs="isu" title="Isi / ubah Isu Strategis & Usulan minggu ini"><svg viewBox="0 0 24 24" class="s"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></svg><span>Isu strategis</span></button><button type="button" class="btn xib" data-xs="pres" title="Present (layar penuh)" aria-label="Present">'+IPR+'</button><button type="button" class="btn xib" data-xs="pdf" title="Export PDF" aria-label="Export PDF">'+IFL('PDF','#dc2626')+'</button><button type="button" class="btn xib" data-xs="pptx" title="Export PowerPoint (PPTX)" aria-label="Export PPTX">'+IFL('PPTX','#d24726')+'</button></div>'
- +'<div class="xgd" id="xs_gd">'+['Ringkasan','Kurva S & Action Plan','Dokumentasi'].map((t,i)=>'<button type="button" data-xgi="'+i+'"'+(i?'':' class="on"')+'><b>'+(i+1)+'</b>'+esc(t)+'</button>').join('')+'</div>'
  +'<div class="xgal"><button type="button" class="xga xgp" data-xg="-1" aria-label="Slide sebelumnya">‹</button><div class="xgt" id="xs_gt" tabindex="0" aria-label="Galeri slide Exsum">'
  +'<div class="xwrap" id="xs_wrap"><div class="xscale" id="xs_sc"></div></div><div class="xwrap" id="xs_wrap2"><div class="xscale" id="xs_sc2"></div></div><div class="xwrap" id="xs_wrap3"><div class="xscale" id="xs_sc3"></div></div>'
  +'</div><button type="button" class="xga xgn" data-xg="1" aria-label="Slide berikutnya">›</button></div>'
+ +'<div class="xgd" id="xs_gd">'+['Ringkasan','Kurva S & Action Plan','Dokumentasi'].map((t,i)=>'<button type="button" data-xgi="'+i+'"'+(i?'':' class="on"')+'><b>'+(i+1)+'</b>'+esc(t)+'</button>').join('')+'</div>'
 
  +'<section class="xhist"><h3>Riwayat progress mingguan</h3><div class="xhw"><table class="xht"><thead><tr><th>Minggu</th><th>Tanggal laporan</th><th class="num">Rencana</th><th class="num">Realisasi</th><th class="num">Tren realisasi</th><th class="num">Deviasi</th><th class="num">Tren deviasi</th><th class="num">RI kumulatif (USD)</th><th class="num">Belum ditagihkan</th><th class="num">Tren belum ditagihkan</th></tr></thead><tbody id="xs_hb"></tbody></table></div>'
  +'<p class="xnote">Data mingguan diisi dari data progress pekerjaan weekly. Kirim data minggu terbaru lewat chat untuk menambah minggu baru.</p></section></div>');
