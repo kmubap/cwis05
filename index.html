@@ -219,7 +219,7 @@ html{--sbt:#334155;--sbh:#818cf8;background:#020617;color-scheme:dark}html:has(b
 </style>
 <section class="card ov">
  <div class="pills" id="pills"><span class="pill acc">Monitoring tagihan</span></div>
- <h2 class="hl" id="hl">Memuat ringkasan…</h2>
+ <h2 class="hl" id="hl" style="display:none">Memuat ringkasan…</h2>
  <div class="minis" id="kpis"></div>
 </section>
 
@@ -3790,6 +3790,30 @@ html:has(body.tf){background:#0f1115}html:has(body.tf-light){background:#f6f7f8;
 .tf:is(body,#kvx) .calc:not(#pg_kal) .cleg span:nth-child(3) i{background:var(--wrs)!important;border-color:color-mix(in srgb,var(--wr) 50%,transparent)}
 .tf:is(body,#kvx) .cleg span:last-child i{background:var(--pr)!important;border-radius:50%;width:10px;border:0}
 @media(max-width:560px){.tf:is(body,#kvx) .cd .dc{font-size:0;height:5px;padding:0;border:0;border-radius:3px;background:var(--bad)}.tf:is(body,#kvx) .cd.kpn .dc{background:var(--wr)}.tf:is(body,#kvx) .cd.kdn .dc{background:var(--ok)}}
+/* kalender gaya Fuse: kepala polos, angka di tengah, label event berupa bar solid */
+.tf:is(body,#kvx) .cal .dw{background:var(--sf);justify-content:center;padding:0 4px;font-size:12.5px;font-weight:700;letter-spacing:.3px;color:var(--hd);height:34px;border-bottom:1px solid var(--bd)}
+.tf:is(body,#kvx) .cal .dw+.dw{border-left:0}
+.tf:is(body,#kvx) .cal .dw.su{color:var(--hd)}
+.tf:is(body,#kvx) .cd{border-top:0;border-bottom:1px solid var(--bd);border-left:1px solid var(--bd);padding:6px 5px;gap:3px}
+.tf:is(body,#kvx) .cd.su,.tf:is(body,#kvx) .cd.x{background:var(--sf)}
+.tf:is(body,#kvx) .cd .dn{align-self:center;width:24px;height:24px;font-size:12px;font-weight:500}
+.tf:is(body,#kvx) .cd.su .dn,.tf:is(body,#kvx) .cd.hl .dn{color:var(--badt)}
+.tf:is(body,#kvx) .cd.x .dn{color:color-mix(in srgb,var(--mu) 70%,transparent);font-weight:400}
+.tf:is(body,#kvx) .cd.td{background:var(--sf)}
+.tf:is(body,#kvx) .cd.td .dn{background:var(--pr);color:#fff;font-weight:600}
+.tf:is(body,#kvx) .cd.td::after{display:none}
+.tf:is(body,#kvx) .cd.due .dn,.tf:is(body,#kvx) .cd.kpn .dn,.tf:is(body,#kvx) .cd.kdn .dn{font-weight:500}
+.tf:is(body,#kvx) .cd .dc{height:22px;line-height:22px;padding:0 6px;border:0;border-radius:3px;background:var(--bad);color:#fff;font-size:11px;font-weight:600}
+.tf:is(body,#kvx) .cd.kpn .dc{background:var(--wr);color:#fff}
+.tf:is(body,#kvx) .cd.kdn .dc{background:var(--ok);color:#fff}
+.tf:is(body,#kvx) .cd.hl{background:color-mix(in srgb,var(--bad) 6%,var(--sf))}
+.tf:is(body,#kvx) .cd.cb{background:color-mix(in srgb,var(--wr) 8%,var(--sf))}
+.tf:is(body,#kvx) .cd .hn{text-align:center}
+.tf:is(body,#kvx) .cd.ksel{background:color-mix(in srgb,var(--pr) 8%,var(--sf))}
+.tf:is(body,#kvx) .cleg span:first-child i{background:var(--bad)!important;border:0;border-radius:3px}
+.tf:is(body,#kvx) #pg_kal .cleg span:nth-child(2) i{background:var(--wr)!important;border:0;border-radius:3px}
+@media(max-width:560px){.tf:is(body,#kvx) .cal .dw{font-size:10.5px;letter-spacing:0}.tf:is(body,#kvx) .cd .dc{height:5px;line-height:5px;padding:0;font-size:0}}
+.tf:is(body,#kvx) .cal>.cd:nth-last-child(-n+7){border-bottom:0}
 </style>
 </body>
 </html>
