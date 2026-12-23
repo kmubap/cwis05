@@ -1756,6 +1756,36 @@ small.ted.hol{color:var(--badt,#dc2626)}
 @media(max-width:560px){.cp2{grid-template-columns:1fr}.copb{margin-left:0;margin-top:8px}}
 .cpk{max-width:340px}.cpb span{color:var(--hd)}
 
+/* ===== audit responsif 23 Des 2026 ===== */
+.scr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 calc(100% - 36px),rgba(0,0,0,.25))}
+/* jarak breadcrumb → judul */
+:is(html,#z) .tf:is(body,#kvx) .crumb{margin-bottom:8px}
+/* tombol ekspor GitHub jadi ikon di layar kecil, tidak memakan satu baris */
+@media(max-width:1100px){:is(html,#z) .tf:is(body,#kvx) .vnav{flex-wrap:nowrap}
+ :is(html,#z) .tf:is(body,#kvx) .vnav .ghx:not([hidden]){flex:0 0 38px;width:38px;height:36px;padding:0;font-size:0;display:inline-flex;align-items:center;justify-content:center}
+ :is(html,#z) .tf:is(body,#kvx) .vnav .ghx::before{content:"⤓";font-size:18px;line-height:1}}
+@media(max-width:560px){:is(html,#z) .tf:is(body,#kvx) .vnav a{padding:0 4px;font-size:12.5px;gap:5px;min-height:40px}}
+/* kartu KPI tanpa sel kosong */
+@media(max-width:600px){#kpis.minis>.mini:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:601px) and (max-width:1100px){#kpis.minis{grid-template-columns:repeat(4,minmax(0,1fr))!important}#kpis.minis>.mini:last-child:nth-child(4n+3){grid-column:span 2}#pg_kpis.minis{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* daftar terlambat di samping kalender: digulir di dalam kartu */
+@media(max-width:1100px){.kalD .kdi{max-height:520px;overflow-y:auto;overscroll-behavior:auto}}
+/* status di jadwal tidak terpotong */
+@media(max-width:700px){.gl .glr small{white-space:normal!important;height:auto!important;max-height:none!important;overflow:visible!important;line-height:12.5px!important;font-size:10.5px!important}.gl .glr small .st{white-space:normal;letter-spacing:0!important;font-size:10px!important;line-height:1.25;align-items:flex-start}}
+/* antrean: jarak kanan sama dengan kiri */
+.g3>section.dqc .dq{scrollbar-gutter:auto!important;padding-right:0!important}
+/* register tagihan: kolom BAP cukup lebar */
+@media(min-width:1101px){#tbl thead th:nth-child(3){width:200px}#tbl thead th:nth-child(8){width:172px}#tbl thead th:nth-child(9){width:144px}}
+/* area sentuh minimal ±40 px tanpa mengubah tampilan */
+@media(pointer:coarse){.lnk,.ldb{position:relative}.lnk::after,.ldb::after{content:"";position:absolute;inset:-11px -8px}.ldb::after{inset:-9px -4px}
+ :is(html,#z) .tf:is(body,#kvx) .tab{min-height:38px}:is(html,#z) .tf:is(body,#kvx) .seg button{height:36px}}
+/* kontras teks */
+:is(html,#z) .tf:is(body,#kvx) .tag.lk,:is(html,#z) .tf:is(body,#kvx) .cd.kpn .dc{color:#241600}
+:is(html,#z) .tf:not(.tf-light):is(body,#kvx) .tag.bad,:is(html,#z) .tf:not(.tf-light):is(body,#kvx) .cd:not(.kpn):not(.kdn) .dc{background:#d92d2d;border-color:#d92d2d}
+:is(html,#z) .tf:not(.tf-light):is(body,#kvx) :is(a.dl:not(.bb):not(.ok),.btn.pri,.btn.primary,.btn.p){background-color:#2b6fc0}
+:is(html,#z) .tf:not(.tf-light):is(body,#kvx) :is(td.no,.rnno,.st.s3,p.dsub,.pill.acc){color:#6aa5ea}
+:is(html,#z) .tf:not(.tf-light):is(body,#kvx) :is(.kst.bad,#due .d){color:#f87171}
+
 </style>
 <style>
 #ev_root[hidden],#ev_pbar[hidden]{display:none!important}
@@ -3056,6 +3086,13 @@ function ap(on){document.querySelectorAll('.dpbox').forEach(function(bx){var t=b
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dphb]');if(!b)return;e.stopPropagation();var on=b.getAttribute('aria-pressed')!=='true';try{localStorage.setItem(K,on?'1':'0')}catch(x){}ap(on)},true);
 var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(!st())return;document.querySelectorAll('.dpbox:not(.nobud)').forEach(function(){ap(true)})})}).observe(document.documentElement,{childList:true,subtree:true});})();
 
+/* audit 23 Des: petunjuk bahwa tabel masih bisa digeser ke kanan */
+(()=>{const Q='.gtw,.rnw,.tw,.xhw,.xksc,.vnav',f=e=>{const m=e.scrollWidth-e.clientWidth;e.classList.toggle('scr',m>4&&e.scrollLeft<m-4)};let t;
+const all=()=>{clearTimeout(t);t=setTimeout(()=>document.querySelectorAll(Q).forEach(f),150)};
+addEventListener('scroll',e=>{if(e.target.matches&&e.target.matches(Q))f(e.target)},{capture:true,passive:true});
+addEventListener('resize',all);addEventListener('click',all);addEventListener('hashchange',all);addEventListener('load',all);
+new MutationObserver(all).observe(document.documentElement,{childList:true,subtree:true})})();
+
 </script>
 <script>
 /* Tab Earned Value Analysis (internal) — dashboard SCM CWIS-05.
@@ -3679,6 +3716,41 @@ else mount();
 .xgt:focus-visible{box-shadow:0 0 0 2px var(--pr)}
 @media (max-width:760px){.xga{display:none}.xgd button{padding:0 10px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.xgt{scroll-behavior:auto}}
+/* ===== audit 23 Des: slide 1 otomatis dipadatkan bila isinya melebihi tinggi slide ===== */
+.xsl.xf1 .xkt th,.xsl.xf1 .xkt td{height:20px}.xsl.xf1 .xdn svg{width:64px;height:64px}
+.xsl.xf1 .xchf{padding-top:4px}.xsl.xf1 .xbr{height:19px}
+.xsl.xf1 .xsq,.xsl.xf1 .xbt{margin-top:7px}.xsl.xf1 .xc4>.xsq:first-child,.xsl.xf1 .xc1>.xsq:first-child{margin-top:0}
+.xsl.xf1 .xbtv{padding:3px 8px 5px}
+.xsl.xf1 .xit{font-size:10px}.xsl.xf1 .xit td{padding:3px 5px;line-height:12px}.xsl.xf1 .xit th{height:21px;font-size:10px}
+.xsl.xf1 .xit th:first-child,.xsl.xf1 .xit td:first-child{width:23%}.xsl.xf1 .xit th:nth-child(2),.xsl.xf1 .xit td:nth-child(2){width:36%}
+.xsl.xf1 .xol{margin:4px 0 6px}.xsl.xf1 .xol li{min-height:19px;padding-top:0;padding-bottom:0}
+.xsl.xf1 .xsd{margin-top:4px}.xsl.xf1 .xsd td{height:16.5px}.xsl.xf1 .xsd tr.xsg td{height:16px}
+.xsl.xf2 .xit{font-size:9.3px}.xsl.xf2 .xit td{padding:2px 4px;line-height:10.8px}
+.xsl.xf2 .xkt th,.xsl.xf2 .xkt td{height:18px}.xsl.xf2 .xmap{height:160px}.xsl.xf2 .xsd td{height:15.5px}
+.xsl.xf3 .xit{font-size:8.6px}.xsl.xf3 .xit td{line-height:9.8px;padding:1px 4px}.xsl.xf3 .xmap{height:140px}
+/* ponsel & tablet kecil: milestone dua baris, teks terbaca */
+.xwrap.flow{container-type:inline-size}
+.xwrap.flow .xsq{height:auto;min-height:24px;line-height:16px;padding:4px 8px}
+.xwrap.flow .xsl{font-size:13px}
+.xwrap.flow .xsd{font-size:12px}.xwrap.flow .xsd td{height:23px}.xwrap.flow .xsd th,.xwrap.flow .xsd tr.xsg td{font-size:11px}
+.xwrap.flow .xol .xlt,.xwrap.flow .xit,.xwrap.flow .xkt{font-size:12px}.xwrap.flow .xit td{line-height:15px}
+.xwrap.flow .xsub{font-size:11px}.xwrap.flow .xnk small,.xwrap.flow .xnk2 small,.xwrap.flow .xbti small{font-size:11px}
+@container (max-width:600px){
+ .xmax{display:none}.xmr u{display:none}
+ .xwrap.flow .xmr{height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;margin:0;padding:7px 2px;border-bottom:1px solid #e2e8f0}
+ .xwrap.flow .xmr i{position:static;width:auto;background:none;padding:0;font-size:12px;line-height:16px;border-radius:0}
+ .xwrap.flow .xmr .n{order:1;width:auto;color:#17325c;justify-content:flex-start;text-align:left;font-size:12px;line-height:16px;padding:0}
+ .xwrap.flow .xmr .y{order:2;width:auto;color:#374151}.xwrap.flow .xmr .y span{position:static}
+ .xwrap.flow .xmr .o,.xwrap.flow .xmr .o.sm{order:3;grid-column:1/-1;width:auto!important;justify-content:flex-start;color:#2f6db5}
+ .xwrap.flow .xmr .o span,.xwrap.flow .xmr .o.sm span{position:static;color:#2f6db5;font-size:12px!important}
+ .xwrap.flow .xmr .n span,.xwrap.flow .xmr .y span{font-size:12px!important}
+ .xwrap.flow .xmr .o::before{content:"";width:8px;height:8px;border-radius:50%;background:#2f6db5;margin-right:6px;flex:none}
+}
+/* grafik kurva S di ponsel: digeser, bukan dikecilkan */
+@media(max-width:600px){.xwrap.flow .xkc{width:640px!important;max-width:none!important;height:auto!important}.xksc{overflow-x:auto;-webkit-overflow-scrolling:touch}}
+.xsl .xst.op{color:#8a5200}.xsl .xsd td.xsn{color:#64748b}.xsl .xsub{color:#526077}
+/* panah galeri tidak menutupi isi slide */
+@media(min-width:601px) and (max-width:1100px){.xga{opacity:.55}.xga:active{opacity:1}}
 
 </style>
 <script>
@@ -3873,8 +3945,10 @@ function trChart(D,asc){const el=$('tr');if(!el)return;if(asc.length<2){el.inner
  el.innerHTML='<div class="xtrh"><b>Tren progress fisik kumulatif</b><span><i style="background:#e0a100"></i>Rencana</span><span><i style="background:#1d6fd6"></i>Realisasi</span></div><svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="Tren rencana dan realisasi progress fisik per minggu">'
  +g.map(v=>'<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" class="xgl"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" class="xgt">'+nf(v,2)+'%</text>').join('')
  +P.map((v,i)=>'<text x="'+X(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" class="xgt">W'+esc(v.minggu)+'</text>').join('')+ln(v=>v.rencana,'#e0a100')+ln(v=>v.realisasi,'#1d6fd6')+'</svg>'}
+/* padatkan slide bila isi melebihi tinggi 800 px (layar, present, PDF & PPTX) */
+function sFit(sl){if(!sl||!sl.classList.contains('xsl'))return;const L=['xf1','xf2','xf3'];sl.classList.remove(...L);for(const c of L){if(sl.scrollHeight<=sl.clientHeight+1)break;sl.classList.add(c)}}
 function fit(){setTimeout(()=>window.__xsGH&&window.__xsGH(),0);[['wrap','sc'],['wrap2','sc2'],['wrap3','sc3']].forEach(([a,b])=>{const wr=$(a),sc=$(b);if(!wr||!sc)return;const sl=sc.firstElementChild;if(!sl)return;const W=wr.clientWidth;
- if(W<760){wr.classList.add('flow');sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'})}
+ if(W<760){wr.classList.add('flow');sl.classList.remove('xf1','xf2','xf3');sl.querySelectorAll('.xkc').forEach(v=>{if(!v.parentElement.classList.contains('xksc')){const d=document.createElement('div');d.className='xksc';v.replaceWith(d);d.appendChild(v)}});sl.style.transform='';wr.style.height='';return}wr.classList.remove('flow');sFit(sl);const k=W/1280;sl.style.transform='scale('+k+')';wr.style.height=Math.ceil(800*k)+'px'})}
 let SUB=false;
 async function xsSub(){if(SUB)return;SUB=true;try{const db=await window.claude?.use?.('db');if(!db)return;db.collection('pengadaan').onSnapshot(q=>{const d=q.docs.find(x=>x.id==='exsum');DB=d?(d.data()||null):null;const ks=wkeys(data());if(SEL&&SEL!==ks[ks.length-1]&&!SEL_U)SEL=null;if($('root')&&!$('root').hidden)render()},()=>{})}catch(_){}}
 let SEL_U=false;
@@ -3910,7 +3984,7 @@ function present(){schLoad();const D=data(),w=curW(D);let o=document.getElementB
  o=document.getElementById('xs_pres');PI=0;pgo(0);
  o.addEventListener('click',e=>{const b=e.target.closest('[data-xpx]');if(b){e.stopPropagation();exp(b.dataset.xpx,b);return}if(e.target.closest('[data-xpc]')){pclose();return}const v=e.target.closest('[data-xpv]');if(v)pgo(PI+(+v.dataset.xpv))});
  try{const q=o.requestFullscreen||o.webkitRequestFullscreen;if(q)q.call(o).catch(()=>{})}catch(_){}}
-let PI=0;function pgo(i){const o=document.getElementById('xs_pres');if(!o)return;const L=[...o.querySelectorAll('.xpst>.xsl')];PI=Math.max(0,Math.min(L.length-1,i));L.forEach((s,k)=>s.style.display=k===PI?'':'none');const c=document.getElementById('xs_pc');if(c)c.textContent=(PI+1)+' / '+L.length;pfit()}
+let PI=0;function pgo(i){const o=document.getElementById('xs_pres');if(!o)return;const L=[...o.querySelectorAll('.xpst>.xsl')];PI=Math.max(0,Math.min(L.length-1,i));L.forEach((s,k)=>s.style.display=k===PI?'':'none');sFit(L[PI]);const c=document.getElementById('xs_pc');if(c)c.textContent=(PI+1)+' / '+L.length;pfit()}
 function pfit(){const o=document.getElementById('xs_pres');if(!o)return;const k=Math.min(innerWidth/1280,innerHeight/800)*0.98;o.querySelectorAll('.xpst>.xsl').forEach(s=>s.style.transform='translate(-50%,-50%) scale('+k+')')}
 function pclose(){const o=document.getElementById('xs_pres');if(!o)return;try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}o.remove()}
 addEventListener('resize',pfit);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.getElementById('xs_pres'))setTimeout(pfit,50)});
@@ -3920,6 +3994,7 @@ document.addEventListener('keydown',e=>{if(!document.getElementById('xs_pres'))r
 async function stage(){const D=data(),w=curW(D),h=document.createElement('div');h.className='xcap';h.innerHTML=slide(D,w)+slide2(D,w)+slide3(D,w);document.body.appendChild(h);const S=[...h.children],s=S[0];
  await Promise.all([...h.querySelectorAll('img')].map(im=>im.complete&&im.naturalWidth?0:new Promise(r=>{im.onload=im.onerror=r})));
  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+ S.forEach(sFit);
  // potong gambar 'cover' sesuai kotak agar tidak gepeng di PDF/PPTX
  for(const im of h.querySelectorAll('.xmap,.xft img,.xdf img')){try{const r=im.getBoundingClientRect(),k=2,cv=document.createElement('canvas');cv.width=Math.round(r.width*k);cv.height=Math.round(r.height*k);
   const nw=im.naturalWidth,nh=im.naturalHeight,ra=r.width/r.height;let sw=nw,sh=nh,sx=0,sy=0;if(nw/nh>ra){sw=nh*ra;sx=(nw-sw)/2}else{sh=nw/ra;sy=(nh-sh)/2}
