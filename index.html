@@ -1837,6 +1837,13 @@ body #xs_pres .prnav .prgo span,body #pg_pres .prnav .prgo span{color:inherit;fo
 @media(min-width:761px){.tf:is(body,#kvx) :is(.sheet,.xep){border-radius:16px!important}}
 body #xs_pres .prnav button,body #pg_pres .prnav button{border-radius:16px}
 @media(max-width:700px){#jtp{position:fixed;left:12px;right:12px;top:62px;width:auto}#jtp .nph{flex-wrap:wrap;gap:0 8px}}
+/* efek geser saat ganti tab */
+.vnav{position:relative}.vni{position:absolute;left:0;top:0;border-radius:16px;background:color-mix(in srgb,var(--hd) 9%,transparent);pointer-events:none}
+.vnav.vnr .vni{transition:transform .32s cubic-bezier(.2,.8,.3,1),width .32s cubic-bezier(.2,.8,.3,1)}
+.tf:is(body,#kvx) .vnav a{position:relative;z-index:1}.tf:is(body,#kvx) .vnav a[aria-current=page]{background:transparent!important}
+@keyframes vslide{from{opacity:.2;translate:var(--sx,0) 0}to{opacity:1;translate:0 0}}
+.vin{animation:vslide .32s cubic-bezier(.2,.8,.3,1) backwards}
+@media(prefers-reduced-motion:reduce){.vin{animation:none}.vnav.vnr .vni{transition:none}}
 
 </style>
 <style>
@@ -3059,7 +3066,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest)retur
 dvMount();
 {const mainT=document.querySelector('main.ct'),pgR=document.getElementById('pg_root');
 let view=function(){const p=location.hash==='#pengadaan';mainT.hidden=p;pgR.hidden=!p;document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===(p?'pengadaan':'tagihan')?'page':'false'));document.title=p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';if(p&&window.pgLoad)window.pgLoad()}
-const EVA_OFF=true;const H2V=()=>location.hash==='#pengadaan'?'pengadaan':location.hash==='#tagihan'?'tagihan':location.hash==='#delivery'?'delivery':location.hash==='#eva'&&!EVA_OFF?'eva':'exsum';let cur=H2V();const _v=view;view=function(){const p=cur==='pengadaan',ev=cur==='eva',xs=cur==='exsum',dl=cur==='delivery',dlR=document.getElementById('dl_root'),evR=document.getElementById('ev_root'),xsR=document.getElementById('xs_root');document.body.dataset.view=cur;mainT.hidden=p||ev||xs||dl;if(dlR)dlR.hidden=!dl;pgR.hidden=!p;if(evR)evR.hidden=!ev;if(xsR)xsR.hidden=!xs;{const sh=dl?dlR:xs?xsR:ev?evR:p?pgR:mainT;if(sh&&window.__lastView!==cur){sh.classList.remove('vin');void sh.offsetWidth;sh.classList.add('vin')}window.__lastView=cur}if(xs&&window.xsLoad)window.xsLoad();if(dl&&window.dlLoad)window.dlLoad();if(ev){window.pgLoad&&window.pgLoad();window.evLoad&&window.evLoad()}document.title=dl?'Monitoring Delivery CWIS-05':xs?'Executive Summary CWIS-05':ev?'Earned Value Analysis CWIS-05':p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===cur?'page':'false'));if(p&&window.pgLoad)window.pgLoad();scrollTo(0,0)};
+const EVA_OFF=true;const H2V=()=>location.hash==='#pengadaan'?'pengadaan':location.hash==='#tagihan'?'tagihan':location.hash==='#delivery'?'delivery':location.hash==='#eva'&&!EVA_OFF?'eva':'exsum';let cur=H2V();const _v=view;view=function(){const p=cur==='pengadaan',ev=cur==='eva',xs=cur==='exsum',dl=cur==='delivery',dlR=document.getElementById('dl_root'),evR=document.getElementById('ev_root'),xsR=document.getElementById('xs_root');document.body.dataset.view=cur;mainT.hidden=p||ev||xs||dl;if(dlR)dlR.hidden=!dl;pgR.hidden=!p;if(evR)evR.hidden=!ev;if(xsR)xsR.hidden=!xs;{const sh=dl?dlR:xs?xsR:ev?evR:p?pgR:mainT;if(sh&&window.__lastView!==cur){const vo=['exsum','pengadaan','delivery','tagihan'],a=vo.indexOf(window.__lastView),z=vo.indexOf(cur);sh.style.setProperty('--sx',a<0?'0px':z>a?'min(90px,18vw)':'max(-90px,-18vw)');sh.classList.remove('vin');void sh.offsetWidth;sh.classList.add('vin')}window.__lastView=cur}if(xs&&window.xsLoad)window.xsLoad();if(dl&&window.dlLoad)window.dlLoad();if(ev){window.pgLoad&&window.pgLoad();window.evLoad&&window.evLoad()}document.title=dl?'Monitoring Delivery CWIS-05':xs?'Executive Summary CWIS-05':ev?'Earned Value Analysis CWIS-05':p?'Monitoring Pengadaan CWIS-05':'Monitoring Tagihan Rekanan CWIS-05';document.querySelectorAll('.vnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===cur?'page':'false'));if(p&&window.pgLoad)window.pgLoad();scrollTo(0,0)};
 document.querySelectorAll('.vnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();cur=a.dataset.view;try{history.replaceState(null,'','#'+cur)}catch(_){}view()}));
 const tq=document.getElementById('q'),pq=$('q'),PH0=tq?tq.placeholder:'',PH1='Cari item BOQ, paket, no. PROC, rekanan, pemenang…';if(tq){tq.addEventListener('input',()=>{if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}});tq.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur==='pengadaan'){e.preventDefault();$('reg').scrollIntoView({behavior:'smooth'})}});pq.addEventListener('input',()=>{if(tq.value!==pq.value){tq.value=pq.value;tq.dispatchEvent(new Event('input'))}});const _w=view;view=function(){_w();tq.placeholder=cur==='pengadaan'?PH1:PH0;tq.setAttribute('aria-label',cur==='pengadaan'?'Cari pengadaan':'Cari tagihan');if(pq.value!==tq.value){pq.value=tq.value;if(IT.length)table()}}}
 addEventListener('hashchange',()=>{cur=H2V();view()});view()}
@@ -3340,6 +3347,11 @@ new MutationObserver(all).observe(document.documentElement,{childList:true,subtr
 
 /* panel notifikasi di bar atas: hanya satu yang terbuka */
 addEventListener('click',e=>{const t=e.target;if(!t.closest)return;[['jtp','#jtb'],['pg_rmp','#pg_rmb'],['pg_kxp','#pg_kxb,#pg_kxa .kxo']].forEach(([p,b])=>{const n=document.getElementById(p);if(!n||n.hidden||t.closest(b)||t.closest('#'+p)&&!t.closest('li[data-open]'))return;n.hidden=true;const k=document.querySelector(b.split(',')[0]);if(k)k.setAttribute('aria-expanded','false')})},true);
+
+/* penanda menu aktif bergeser mengikuti tab */
+{const nv=document.querySelector('.vnav'),m=document.createElement('i');m.className='vni';m.setAttribute('aria-hidden','true');nv.prepend(m);
+const mv=()=>{const a=nv.querySelector('a[aria-current="page"]');if(!a||!a.offsetWidth)return;m.style.cssText='width:'+a.offsetWidth+'px;height:'+a.offsetHeight+'px;transform:translate('+a.offsetLeft+'px,'+a.offsetTop+'px)'};
+mv();requestAnimationFrame(()=>requestAnimationFrame(()=>nv.classList.add('vnr')));new MutationObserver(mv).observe(nv,{subtree:true,attributes:true,attributeFilter:['aria-current']});new ResizeObserver(mv).observe(nv);if(document.fonts)document.fonts.ready.then(mv)}
 
 </script>
 <script>
