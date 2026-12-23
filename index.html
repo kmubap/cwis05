@@ -2122,7 +2122,7 @@ function rmRender(A){const b=document.getElementById('pg_rmb');if(!b)return;cons
 function xlRencana(){const L=window.__rnF||rnData(),D=d=>d?fds(d):'';
  const rows=[];L.forEach((r,i)=>{rows.push({v:[i+1,r.nama,r.grp?'Item '+r.grp:(r.proc||'Belum ada PROC'),r.jenis||'',r.bud||null,r.need?D(r.need):'tanpa jadwal',r.wk?'W'+r.wk:'',...RNS.map(([k])=>D(r.T[k])),r.need?r.LT.p:null,r.need?r.LT.dl:null,D(r.ros),r.need?r.LT.b:null,r.swk?'Swakelola':r.kon?'Kontrak'+(r.A.kontrak?' '+D(r.A.kontrak):''):STG[r.lv-1]?STG[r.lv-1][1]+(r.A[STG[r.lv-1][0]]?' '+D(r.A[STG[r.lv-1][0]]):''):'Belum mulai',r.kon?'':(rnLbl(r.nx)+(r.nd!=null?' · '+rnDue(r):''))]});if(0)([]).forEach((c,ci)=>rows.push({v:[(i+1)+'.'+(ci+1),'   '+rnCN(c)+' ('+fv(Math.round(c.vol*100)/100)+' '+(c.sat||'')+')','Item '+c.nos.slice(0,3).join(', ')+(c.nos.length>3?' +'+(c.nos.length-3):''),LBL[c.cat]||c.cat,c.nil||null,c.need?D(c.need):'tanpa jadwal',c.wk?'W'+c.wk:'',...RNS.map(([k])=>D(c.T[k])),c.need?c.LT.p:null,c.need?c.LT.dl:null,D(c.ros),c.need?c.LT.b:null,'',c.kon?'':(c.nx?rnLbl(c.nx)+(c.nd!=null?' · '+rnDue(c):''):'')]}))});
  const tl=rnTab==='act'?'perlu tindakan':rnTab==='bk'?'belum kontrak':rnTab==='kon'?'selesai':'semua';
- return{file:'Rencana Pengadaan CWIS-05 '+xlDate()+'.xlsx',sheet:'Rencana Pengadaan',title:'RENCANA PENGADAAN (JADWAL TAHAPAN)',sub:'Per '+xlDateL()+' · '+L.length+' paket/kelompok item ('+tl+') · dari '+SC.src+' '+SC.week,
+ return{file:'Rencana Pengadaan CWIS-05.xlsx',sheet:'Rencana Pengadaan',title:'RENCANA PENGADAAN (JADWAL TAHAPAN)',sub:'Per '+xlDateL()+' · '+L.length+' paket/kelompok item ('+tl+') · dari '+SC.src+' '+SC.week,
   cols:[{h:'No',w:4,f:'c'},{h:'Paket / kelompok item',w:34,f:'t'},{h:'No. PROC / item',w:13,f:'t'},{h:'Jenis',w:10,f:'t'},{h:'Budget',w:13,f:'n'},{h:'Mulai pekerjaan',w:10,f:'c'},{h:'Minggu',w:6,f:'c'},...RNS.map(([,l])=>({h:'Target '+l,w:8.5,f:'c'})),{h:'Produksi (hari)',w:7,f:'i'},{h:'Delivery (hari)',w:7,f:'i'},{h:'Target ROS',w:8.5,f:'c'},{h:'Buffer (hari)',w:6,f:'i'},{h:'Tahap terakhir (realisasi)',w:17,f:'t'},{h:'Tahap berikut',w:15,f:'t'}],pwFit:true,fs:6.5,
   rows,note:'Lead time = produksi/pabrikasi + delivery + buffer; target ROS (ready on site) = mulai pekerjaan − buffer. Mulai pekerjaan = minggu pertama item BOQ paket yang berbobot rencana di Weekly Schedule. Target tahapan dihitung mundur dari mulai pekerjaan: kontrak = mulai pekerjaan − lead time (default produksi + delivery + buffer: Material 10+4+7, Subkontraktor 0+7+7, Upah 0+3+4, Alat 0+3+4 hari); penetapan −3, persetujuan KM −4, klarifikasi & nego −7, evaluasi −10, submit penawaran −12, aanwijzing −15, dokumen pemilihan/SPPH −17, RUP −19 hari dari kontrak (hari kalender).'}}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
@@ -2221,7 +2221,11 @@ const XLOGO='iVBORw0KGgoAAAANSUhEUgAAAZAAAACgCAMAAAAVbMrnAAAAwFBMVEUBA2b7+vq8vcC
 /* ===== Export Excel (A4 siap cetak) ===== */
 function jsLoad(src,g){return window[g]?Promise.resolve(window[g]):new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=()=>window[g]?ok(window[g]):no(new Error(g+' tidak termuat'));s.onerror=()=>no(new Error('Gagal memuat '+src));document.head.appendChild(s)})}
 function xlLoad(){return window.ExcelJS?Promise.resolve(window.ExcelJS):window.__xlP||(window.__xlP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='exceljs.min.js';s.onload=()=>window.ExcelJS?ok(window.ExcelJS):no(new Error('ExcelJS tidak termuat'));s.onerror=()=>{window.__xlP=null;no(new Error('Gagal memuat pustaka Excel'))};document.head.appendChild(s)}))}
-async function xlSave(name,buf){let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(_){dl=null}
+/* cap tanggal & waktu unduh (WIB) untuk nama file dan footer semua ekspor */
+const dlP=()=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(q=>[q.type,q.value])),
+ dlTag=()=>{const q=dlP();return q.year+'-'+q.month+'-'+q.day+' '+q.hour+'.'+q.minute},dlTxt=()=>{const q=dlP();return'Diunduh '+q.day+' '+BLNF[+q.month-1]+' '+q.year+' '+q.hour+'.'+q.minute+' WIB'},
+ dlName=n=>n.replace(/(\.[a-z0-9]+)$/i,' - diunduh '+dlTag()+'$1');
+async function xlSave(name0,buf){const name=dlName(name0);let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(_){dl=null}
  if(dl){await dl.save({filename:name,data:new Blob([buf])});return}
  const u=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 const SG_KM=[['Surya Hadi Kusuma','Anggota KM'],['Adi Nugroho Yugo Utomo','Anggota KM']],SG_TP=[['Fiky Wahyu Perdana','Project Manager'],['Arif Setiyafudin','Deputy Project Manager']],SG_DB=[['M. Iqbal A.P.','PEM 1'],['Joko Santoso','PEM 2']],SG_TIM=['Joko Santoso','M. Iqbal A.P.','Agung Hadi S.','Suprapto','Eko Prasetyo','Tommy Timur K.'],SG_PAR=['DPM','PFM','PEM 1','PEM 2'];
@@ -2271,7 +2275,7 @@ async function xlBuild(o0){const X=await xlLoad(),wb=new X.Workbook();wb.creator
  if(o.note){r++;ws.mergeCells(r,1,r,N);const c=ws.getCell(r,1);c.value=o.note;c.font={name:F,size:8,italic:true,color:{argb:'FF555555'}};c.alignment={wrapText:true,vertical:'top'};ws.getRow(r).height=Math.max(24,Math.ceil(o.note.length/(o.cols.reduce((a,c)=>a+c.w,0)*1.1))*11.5)}
  r=xlSig(ws,o,r,F);
  ws.pageSetup={paperSize:9,orientation:'landscape',...(o.scale?{scale:o.scale,fitToPage:false,pageOrder:'overThenDown'}:{fitToPage:true,fitToWidth:1,fitToHeight:0}),horizontalCentered:!o.scale,printTitlesRow:'6:'+HR,...(o.tcol?{printTitlesColumn:o.tcol}:{}),margins:{left:0.35,right:0.35,top:0.45,bottom:0.55,header:0.25,footer:0.25}};
- ws.headerFooter={oddFooter:'&L&"Arial"&8'+o.title.replace(/&/g,'&&')+'&C&"Arial"&8Halaman &P dari &N&R&"Arial"&8Paraf:  DPM ____  PFM ____  PEM 1 ____  PEM 2 ____'};
+ ws.headerFooter={oddFooter:'&L&"Arial"&8'+o.title.replace(/&/g,'&&')+' · '+dlTxt()+'&C&"Arial"&8Halaman &P dari &N&R&"Arial"&8Paraf:  DPM ____  PFM ____  PEM 1 ____  PEM 2 ____'};
  ws.pageSetup.printArea='A1:'+ws.getColumn(N).letter+(r);}
  const buf=await wb.xlsx.writeBuffer();if(!BR.some(b=>b.length))return buf;
  const Z=await jsLoad('jszip.min.js','JSZip'),z=await Z.loadAsync(buf);
@@ -2301,7 +2305,7 @@ async function pdfBuild(o0){const cl=v=>typeof v==='string'?v.replace(/[−‒]/
    d.setFont('helvetica','bold');d.setFontSize(12);d.setTextColor(0);d.text(o.title,PW/2,10,{align:'center'});
    d.setFont('helvetica','normal');d.setFontSize(8);d.text('Proyek Sewerage Pipe Installation Genuk A – CWIS-05 · KMU–Abipraya Joint Operation',PW/2,15,{align:'center'});
    d.setFontSize(7);d.text(o.sub||'',PW/2,19.5,{align:'center',maxWidth:PW-110});
-   d.setFontSize(6.5);d.setTextColor(90);d.text(o.title,M,205)};
+   d.setFontSize(6.5);d.setTextColor(90);d.text(o.title+' · '+dlTxt(),M,205)};
  // ukur tinggi baris & header tiap bagian kolom agar halaman sejajar
  let HB=null,H1=0,H2=0,HT=0;
  if(CH.length>1){HB=o.rows.map(()=>0);const S=new J({orientation:'landscape',unit:'mm',format:'a4'});
@@ -2331,7 +2335,7 @@ function xlPkd(){const X=window.__pkx;if(!X)throw new Error('Data paket tidak di
  r1.push({t:'tot',v:['','TOTAL','',null,sum(its,a=>fI(a).T||0),pg,pKon(p)||null,e]});
  const parts=[{sheet:'Item dan Pagu',title:'PAKET PENGADAAN: '+(p.nama||'').toUpperCase(),sub,cols:[{h:'No',w:10,f:'t'},{h:'Item pekerjaan',w:44,f:'t'},{h:'Sat',w:6,f:'c'},{h:'Volume',w:11,f:'q'},{h:'Total budget',w:17,f:'n'},{h:'Pagu paket',w:17,f:'n'},{h:'Nilai kontrak',w:17,f:'n'},{h:'Efisiensi / Budget Fail',w:16,f:'n'}],pwFit:true,fs:7.5,rows:r1,note:p.pagu_ket||''}];
  CC.forEach(C=>parts.push(xlEvPart(C,X,sub)));
- return{file:nmF+' '+xlDate()+'.xlsx',parts}}
+ return{file:nmF+'.xlsx',parts}}
 function xlEvPart(C,X,sub){const{p,its}=X,fI=a=>IT.find(i=>i.no===a.no)||{},pgB=a=>+(a.pagu0!=null?a.pagu0:a.pagu)||0;{const O=C.O,nO=O.length,pgT=sum(its,pgB),S2=new Set(),rows=its.flatMap(a=>{const x=fI(a),b=pgB(a),v=[a.no,x.u?nm(x):'',x.s||'',x.q??null,x.q?b/x.q:null,b];O.forEach(o=>{const r=C.i(o,a,x);if(r&&r.j)v.push(r.h,r.j,b?r.j/b:null);else v.push('tidak ditawar',null,null)});return[...xlHd(a.no,S2),{v}]});
   const tr=(lb,f)=>{const v=['',lb,'',null,null,f==='j'?pgT:null];O.forEach(o=>{const val=C.v(o);if(f==='j')v.push(null,val,pgT?val/pgT:null);else if(f==='d')v.push(null,pgT-val,pgT?(pgT-val)/pgT:null);else v.push(null,C.rk[o.id||o.rekanan]||'tidak lengkap',null)});return{t:'tot',v}};
   rows.push(tr('Jumlah (tidak termasuk PPN)','j'),tr('Deviasi terhadap budget (budget − harga)','d'),tr('Peringkat harga terendah','r'));
@@ -2355,7 +2359,7 @@ function xlDpx(st){const X=window.__pkx,C=(window.__pkC||[]).find(c=>c.st===st);
  const sub=[p.no_proc||'Belum ada PROC','Tahap: '+sl,'Per '+xlDateL(),'nilai dalam Rupiah, DPP (tanpa PPN)'].filter(Boolean).join(' · ');
  const parts=[xlEvPart(C,X,sub),...C.O.map((o,k)=>xlRkPart(C,o,k,X,sub))];parts[0].sheet='Rekap';
  const nmF=((C.st==='nego'?'Evaluasi Hasil Nego ':'Evaluasi Penawaran ')+(p.no_proc?p.no_proc+' ':'')+(p.nama||'')).replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,120);
- return{file:nmF+' '+xlDate()+'.xlsx',parts}}
+ return{file:nmF+'.xlsx',parts}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dtb]');if(!b)return;const bx=b.closest('.dpbox');if(!bx)return;const k=b.dataset.dtb;bx.querySelectorAll(':scope>.dtabs [data-dtb]').forEach(t=>t.setAttribute('aria-selected',String(t===b)));bx.querySelectorAll(':scope>.dtp').forEach(p=>p.hidden=p.dataset.dtp!==k)});
 const xlDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const xlDateL=()=>new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
@@ -2372,13 +2376,13 @@ function xlRegister(){const S=window.__pgx||{R:[],sf:false,all:false},R=S.R,rows
  else R.forEach(x=>rows.push(it(x)));
  if(R.length)rows.push(sub('TOTAL '+R.length+' item',R,'tot'));
  const fl=[];const g=$('fGrp'),m=$('fMet'),q=$('q').value.trim(),tb=document.querySelector('#pg_tabs [aria-selected="true"]');if(tb&&tb.dataset.ptab)fl.push('Tab: '+tb.firstChild.textContent);if(g.value)fl.push(g.options[g.selectedIndex].text);if(m.value)fl.push(m.options[m.selectedIndex].text);if(q)fl.push('Cari: "'+q+'"');
- return{file:'Register Item Pekerjaan CWIS-05 '+xlDate()+'.xlsx',sheet:'Register Item',title:'REGISTER ITEM PEKERJAAN & BUDGET PENGADAAN',sub:'Per '+xlDateL()+' · '+R.length+' dari '+IT.length+' item'+(fl.length?' · Filter: '+fl.join('; '):'')+' · nilai dalam Rupiah, DPP (tanpa PPN)',
+ return{file:'Register Item Pekerjaan CWIS-05.xlsx',sheet:'Register Item',title:'REGISTER ITEM PEKERJAAN & BUDGET PENGADAAN',sub:'Per '+xlDateL()+' · '+R.length+' dari '+IT.length+' item'+(fl.length?' · Filter: '+fl.join('; '):'')+' · nilai dalam Rupiah, DPP (tanpa PPN)',
   cols:[{h:'No',w:10,f:'t'},{h:'Item pekerjaan',w:36,f:'t'},{h:'Sat',w:6,f:'c'},{h:'Volume',w:10,f:'q'},{h:'Nilai kontrak BOQ',w:15,f:'n'},{h:'Total budget',w:15,f:'n'},{h:'Budget digunakan',w:15,f:'n'},{h:'Sisa budget',w:14,f:'n'},{h:'Jumlah penawaran',w:10,f:'i'},{h:'Tahap',w:13,f:'t'},{h:'Nilai kontrak / usulan pemenang',w:15,f:'n'},{h:'Efisiensi / Budget Fail',w:14,f:'n'},...[1,2,3,4,5].flatMap(i=>[{g:'Rekanan '+i,h:'Nama Rekanan',w:18,f:'t'},{g:'Rekanan '+i,h:'Harga Satuan',w:12,f:'n'},{g:'Rekanan '+i,h:'Total',w:14,f:'n'}])],scale:72,tcol:'A:B',xs:2,tw:12,cbrk:[12,21],chunks:[[0,1,2,3,4,5,6,7,8,9,10,11],[0,1,12,13,14,15,16,17,18,19,20],[0,1,21,22,23,24,25,26]],pw:[18,52,10,16,22,22,22,22,14,22,22,21,...[1,2,3,4,5].flatMap(()=>[30,18,22])],
   rows,note:'Sumber budget: Draft RBP CWIS-05 (10,13), sheet 3.3 REKAP BL. Budget digunakan = pagu pengadaan item (bila belum diatur sama dengan total budget). Sisa budget = total budget − budget digunakan. Efisiensi = budget digunakan − nilai kontrak rekanan, hanya item berkontrak. Rekanan 1–5 = penawaran per item diurutkan dari total terendah (Rekanan 1 = terendah); harga satuan dan total adalah harga penawaran per item. Halaman dicetak tiga bagian ke samping (kolom utama, Rekanan 1–3, Rekanan 4–5); kolom No dan Item pekerjaan diulang di setiap halaman.'}}
 function xlPaket(){const L=plData(),T=k=>sum(L,r=>r[k]||0),kP=sum(L.filter(r=>r.kn!=null),r=>r.pg||0),cT=T('cab');
  const rows=L.map((r,i)=>({v:[i+1,r.p.nama||'',r.p.no_proc||'Belum ada PROC',(r.p.items||[]).length,pOff(r.p).length,r.pg??null,r.l||'',r.ht??null,r.hl||'',r.kn??null,r.cab??null,r.cab!=null&&r.pg?r.cab/r.pg:null]}));
  rows.push({t:'tot',v:['','TOTAL '+L.length+' paket','',sum(L,r=>(r.p.items||[]).length),sum(L,r=>pOff(r.p).length),T('pg'),'',T('ht'),'',T('kn'),cT,kP?cT/kP:null]});
- return{file:'Daftar Paket Pengadaan CWIS-05 '+xlDate()+'.xlsx',sheet:'Daftar Paket',title:'DAFTAR PAKET PENGADAAN',sub:'Per '+xlDateL()+' · '+L.length+' paket · nilai dalam Rupiah, DPP (tanpa PPN)',
+ return{file:'Daftar Paket Pengadaan CWIS-05.xlsx',sheet:'Daftar Paket',title:'DAFTAR PAKET PENGADAAN',sub:'Per '+xlDateL()+' · '+L.length+' paket · nilai dalam Rupiah, DPP (tanpa PPN)',
   cols:[{h:'No',w:5,f:'c'},{h:'Nama paket',w:46,f:'t'},{h:'No. PROC',w:16,f:'t'},{h:'Jml item',w:8,f:'i'},{h:'Jumlah penawaran',w:11,f:'i'},{h:'Budget digunakan',w:17,f:'n'},{h:'Tahap terakhir',w:18,f:'t'},{h:'Harga terendah',w:17,f:'n'},{h:'Dasar harga',w:11,f:'t'},{h:'Nilai kontrak',w:17,f:'n'},{h:'CAB',w:16,f:'n'},{h:'% CAB',w:8,f:'p'}],pwFit:true,fs:7.5,
   rows,note:'Hanya paket yang sudah ada penawaran, pemenang atau kontrak. Harga terendah = harga pemenang bila pemenang sudah ditetapkan, hasil nego terendah bila sudah negosiasi, selain itu penawaran awal terendah. CAB = budget digunakan − nilai kontrak, hanya paket berkontrak; % CAB total dihitung terhadap budget paket berkontrak.'}}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-xlx]');if(!b||b.disabled)return;e.preventDefault();b.disabled=true;b.classList.add('busy');
@@ -2435,7 +2439,7 @@ function cpOpt(m){const a=pd(cpMin()),o=[];if(m==='thn')for(let y=today.getFullY
  else if(m==='tw'){let y=today.getFullYear(),q=Math.floor(today.getMonth()/3);while(new Date(y,q*3+3,0)>=a){o.push([y+'-'+q,'Triwulan '+CPQ[q]+' '+y]);if(--q<0){q=3;y--}}}
  else{let d=new Date(today.getFullYear(),today.getMonth(),1);while(new Date(d.getFullYear(),d.getMonth()+1,0)>=a){o.push([d.getFullYear()+'-'+d.getMonth(),BLNF[d.getMonth()]+' '+d.getFullYear()]);d=new Date(d.getFullYear(),d.getMonth()-1,1)}}return o}
 function cpPer(){const g=i=>{const e=document.getElementById(i);return e?e.value:''},m=g('pg_cpr'),rg=(a,b)=>cpD(a)+' s.d. '+cpD(b);let a=null,b,n='';
- if(m==='kum'){b=pd(g('pg_cpd'));if(!b||b>today)return{err:'Tanggal cut off tidak valid.'};return{m,from:null,to:b,lbl:cpD(b),f:iso(b)}}
+ if(m==='kum'){b=pd(g('pg_cpd'));if(!b||b>today)return{err:'Tanggal cut off tidak valid.'};return{m,from:null,to:b,lbl:cpD(b),f:'sd '+iso(b)}}
  if(m==='rng'){a=pd(g('pg_cpa'));b=pd(g('pg_cpd'));if(!a||!b||b>today)return{err:'Tanggal periode tidak valid.'};if(a>b)return{err:'Tanggal awal harus sebelum tanggal akhir.'};return{m,from:a,to:b,lbl:rg(a,b),f:iso(a)+' sd '+iso(b)}}
  const v=g('pg_cpv').split('-').map(Number),y=v[0];if(m==='thn'){a=new Date(y,0,1);b=new Date(y,11,31);n='Tahun '+y}else if(m==='tw'){a=new Date(y,v[1]*3,1);b=new Date(y,v[1]*3+3,0);n='Triwulan '+CPQ[v[1]]+' '+y}else{a=new Date(y,v[1],1);b=new Date(y,v[1]+1,0);n=BLNF[v[1]]+' '+y}
  b=cpEnd(b);return{m,from:a,to:b,lbl:n+' ('+rg(a,b)+')',f:n}}
@@ -2505,7 +2509,7 @@ async function cpXlsx(o){const X=await xlLoad(),wb=new X.Workbook(),{C}=o,{R,P}=
    const bg=x.t==='sec'?CPK1.sec:x.t==='pk'?CPK1.pk:x.t==='tot'?CPK1.tot:'';if(bg)c.fill=fill(bg);if(cd.f==='s'&&x.t!=='sec'&&cpSc(String(x.v[k])))c.fill=fill(cpSc(x.v[k]));
    if(typeof x.v[k]==='string'&&cd.f!=='n')ln=Math.max(ln,x.v[k].split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length*(b?1.12:1)/(cd.w*1.05-(k===2&&ws===cp&&!b?3:1)))),0))});row.height=Math.max(b?18:16,ln*12+5)};
  const sign=(ws,r,cols)=>{const S=o.sig,A=[['Diperiksa dan disetujui oleh,',S.dept[1]],['',S.dept[0]],['',S.div[1]],['',S.div[0]],['Dibuat oleh,',S.prj[0]]],sg=xlSegs(cols,cols.length,5);A.forEach(([t,p],i)=>{const[a,b]=sg[i],m=(q,v,f)=>{if(b>a)ws.mergeCells(q,a,q,b);const c=ws.getCell(q,a);c.value=v||null;c.font=Object.assign({name:FN,size:9},f);c.alignment={horizontal:'center',vertical:'middle',wrapText:true}};m(r,t,{});m(r+2,cpNm(p[0]),{bold:true,underline:true});m(r+3,p[1],{color:{argb:'FF'+CPK1.mu}})});ws.getRow(r+1).height=52;return r+3};
- const page=(ws,a,x)=>{ws.pageSetup=Object.assign({paperSize:8,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,printTitlesRow:'1:6',margins:{left:.4,right:.4,top:.4,bottom:.5,header:.2,footer:.25}},x);ws.pageSetup.printArea=a;ws.headerFooter={oddFooter:'&L&"Arial"&8COP CWIS-05 · '+cpD(o.cut)+'&R&"Arial"&8Halaman &P dari &N'}};
+ const page=(ws,a,x)=>{ws.pageSetup=Object.assign({paperSize:8,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,printTitlesRow:'1:6',margins:{left:.4,right:.4,top:.4,bottom:.5,header:.2,footer:.25}},x);ws.pageSetup.printArea=a;ws.headerFooter={oddFooter:'&L&"Arial"&8COP CWIS-05 · cut off '+cpD(o.cut)+'&C&"Arial"&8'+dlTxt()+'&R&"Arial"&8Halaman &P dari &N'}};
  /* rincian */
  sheet(cp,'RINCIAN CUT OFF PENGADAAN',CPC);const PR={};let r=7;const e=6+R.length-1,tr=7+R.length-1,NK_=[7,9,10,11,12,13,14];
  R.forEach(x=>{const V=x.v.slice();if(x.t==='pk'){PR[x.x.no]=r;NK_.forEach(k=>V[k-1]=F('SUM('+L(k)+(r+1)+':'+L(k)+(r+x.x.n)+')',x.v[k-1]))}
@@ -2534,7 +2538,9 @@ async function cpXlsx(o){const X=await xlLoad(),wb=new X.Workbook(),{C}=o,{R,P}=
  tx('4.',CPX.h4,o.t4);tx('5.','Tindak Lanjut',CPX.t5);tx('6.','Catatan Penting',o.t6);m(q,1,11,CPX.end,null,{horizontal:'justify'});H(q,28);q++;H(q,6);q++;
  cpSg(o.sig).forEach(([t1,A,t2,B])=>{const S=[...A,...(B||[])],n=A.length;m(q,2,n*2+1,t1,WH,CE,{bd:1,bg:CPK1.nv});if(B)m(q,n*2+2,11,t2,WH,CE,{bd:1,bg:CPK1.nv});H(q,16);q++;S.forEach((p,i)=>{const a=i*2+2;m(q,a,a+1,'',null,null,{bd:1});m(q+1,a,a+1,cpNm(p[0]),{bold:true,size:8.5},CE);m(q+2,a,a+1,p[1],{size:8,color:{argb:'FF'+CPK1.mu}},Object.assign({},CE,{vertical:'top'}));for(let k=a;k<=a+1;k++){const lf=k===a?{left:th}:{right:th};ba.getCell(q,k).border=Object.assign({top:th},lf);ba.getCell(q+1,k).border=lf;ba.getCell(q+2,k).border=Object.assign({bottom:th},lf)}});H(q,44);H(q+1,15);H(q+2,24);q+=3});
  page(ba,'A1:K'+(q-1),{paperSize:9,orientation:'portrait',fitToHeight:1,printTitlesRow:undefined,margins:{left:.55,right:.55,top:.4,bottom:.5,header:.2,footer:.25}});
- return wb.xlsx.writeBuffer()}
+ /* ExcelJS menulis outlinePr sesudah pageSetUpPr; Excel menolak urutan itu dan mengosongkan sheet, jadi urutannya dibetulkan */
+ const Z=await jsLoad('jszip.min.js','JSZip'),z=await Z.loadAsync(await wb.xlsx.writeBuffer());for(const f of Object.keys(z.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n))){const t=await z.file(f).async('string'),u=t.replace(/(<pageSetUpPr[^>]*\/>)(<outlinePr[^>]*\/>)/,'$2$1');if(u!==t)z.file(f,u)}
+ return z.generateAsync({type:'arraybuffer',compression:'DEFLATE'})}
 async function cpPdf(o){const J=await pdfLoad(),d=new J({orientation:'portrait',unit:'mm',format:'a4',compress:true}),{C}=o,{R,P}=cpRows(C),FN='helvetica',NV=hexRGB(CPK1.nv),MU=hexRGB(CPK1.mu),LN=hexRGB(CPK1.ln),cl=v=>typeof v==='string'?v.replace(/[−‒–]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/…/g,'.').replace(/[\u2009\u202f]/g,' '):v;
  const logo=(x,y,h)=>{try{d.addImage('data:image/png;base64,'+XLOGO,'PNG',x,y,h*2.5,h,'kop','FAST')}catch(_){}},T=(t,x,y,f)=>{f=f||{};d.setFont(FN,f.b?'bold':'normal');d.setFontSize(f.s||9);d.setTextColor(...(f.c||[26,26,26]));d.text(typeof t==='string'?cl(t):t,x,y,{align:f.a||'left'})};
  const nm0=p=>p[0]||'(..............................)',M=18,RR=192,X=M+6,W=RR-X;let y;
@@ -2557,7 +2563,7 @@ async function cpPdf(o){const J=await pdfLoad(),d=new J({orientation:'portrait',
    didDrawPage:()=>{logo(LM,8,15);T(ttl,PW/2,13,{b:1,s:14,a:'center',c:NV});T(CPP+' · KMU-Abipraya Joint Operation',PW/2,18.5,{s:9.5,a:'center',c:MU});T('Periode cut off '+o.per.lbl+' · nilai dalam Rupiah, DPP (tanpa PPN)',PW/2,23.2,{s:8.5,a:'center',c:MU})}});
   let yy=d.lastAutoTable.finalY+9;if(yy+34>283){d.addPage('a3','l');yy=20}const S=o.sig,w=(PW-2*LM)/5;[S.dept[1],S.dept[0],S.div[1],S.div[0],S.prj[0]].forEach((p,i)=>{const c=LM+w*i+w/2;if(i===4)T('Dibuat oleh,',c,yy,{a:'center'});T(nm0(p),c,yy+25,{b:1,a:'center'});d.setDrawColor(26);d.setLineWidth(.2);d.line(c-26,yy+26.3,c+26,yy+26.3);T(p[1],c,yy+30,{s:8,c:MU,a:'center'})});T('Diperiksa dan disetujui oleh,',LM+w*2,yy,{a:'center'})};
  tbl('PEMAKETAN PENGADAAN',CPM,P);tbl('RINCIAN CUT OFF PENGADAAN',CPC,R);
- const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);const a=i<=nBA,l=a?M:LM,r=(a?210:420)-l;d.setDrawColor(...LN);d.setLineWidth(.2);d.line(l,286.5,r,286.5);T('COP CWIS-05 · '+cpD(o.cut),l,290.5,{s:7,c:MU});T('Halaman '+i+' dari '+n,r,290.5,{s:7,c:MU,a:'right'})}
+ const dl=dlTxt(),n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);const a=i<=nBA,l=a?M:LM,r=(a?210:420)-l;d.setDrawColor(...LN);d.setLineWidth(.2);d.line(l,286.5,r,286.5);T('COP CWIS-05 · cut off '+cpD(o.cut),l,290.5,{s:7,c:MU});T(dl,(l+r)/2,290.5,{s:7,c:MU,a:'center'});T('Halaman '+i+' dari '+n,r,290.5,{s:7,c:MU,a:'right'})}
  return d.output('arraybuffer')}
 {const h=document.querySelector('#pg_root h1.ttl');if(h&&!document.getElementById('pg_copb')){h.classList.add('ttlc');h.insertAdjacentHTML('beforeend','<button type="button" class="btn pri copb" id="pg_copb"><svg viewBox="0 0 24 24" class="s"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download COP</button>')}}
 
@@ -2875,7 +2881,7 @@ async function boqXls(id,btn){const p=PK.find(q=>q._id===id);if(!p)return;const 
   r++;const sg=r;ws.mergeCells(r,10,r,12);put(r,10,'..................., ....................... 20....',{al:{horizontal:'center'}});r++;ws.mergeCells(r,10,r,12);put(r,10,'Nama Perusahaan',{font:{bold:true},al:{horizontal:'center'}});r+=4;ws.mergeCells(r,10,r,12);put(r,10,'( tanda tangan, nama jelas & stempel )',{font:{size:9,italic:true},al:{horizontal:'center'}});
   
   await ws.protect('',{selectLockedCells:true,selectUnlockedCells:true,formatColumns:true,formatRows:true});
-  ws.headerFooter={oddFooter:'&L&7'+(p.no_proc||'')+' · '+p.nama.replace(/&/g,'&&')+' · BOQ Penawaran&R&7Hal. &P / &N'};ws.pageSetup.printArea='A1:M'+r;
+  ws.headerFooter={oddFooter:'&L&7'+(p.no_proc||'')+' · '+p.nama.replace(/&/g,'&&')+' · BOQ Penawaran · '+dlTxt()+'&R&7Hal. &P / &N'};ws.pageSetup.printArea='A1:M'+r;
   const buf=await wb.xlsx.writeBuffer();const nmF=((p.no_proc?p.no_proc+' - ':'')+p.nama).replace(/[^\w .\-]+/g,' ').replace(/\s+/g,' ').trim();
   await xlSave('BOQ Penawaran '+nmF+'.xlsx',buf);btn.innerHTML=lbl}catch(e){console.error(e);btn.textContent='Gagal';setTimeout(()=>btn.innerHTML=lbl,2500)}finally{btn.disabled=false}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-boqx]');if(b){e.stopImmediatePropagation();e.preventDefault();boqXls(b.dataset.boqx,b)}},true);
