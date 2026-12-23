@@ -1855,6 +1855,11 @@ body #xs_pres .prnav button,body #pg_pres .prnav button{border-radius:16px}
 .tf:is(body,#kvx) textarea::-webkit-scrollbar-track{margin:9px}
 .tf:is(body,#kvx) textarea::-webkit-scrollbar-thumb{min-height:14px}
 html::-webkit-scrollbar{width:10px}html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:padding-box;border-radius:99px}
+.xgs{position:relative;isolation:isolate}.xgs button{position:relative;z-index:1;transition:color .2s}
+.xgi{position:absolute;left:0;top:0;border-radius:18px;background:var(--pr);pointer-events:none}
+.xgr .xgi{transition:transform .32s cubic-bezier(.2,.8,.3,1),width .32s cubic-bezier(.2,.8,.3,1)}
+.xgs button,.xgs button.on{background:transparent!important}.xgs button.on{border-color:transparent!important}
+@media(prefers-reduced-motion:reduce){.xgr .xgi{transition:none}}
 
 </style>
 <style>
@@ -3363,6 +3368,13 @@ addEventListener('click',e=>{const t=e.target;if(!t.closest)return;[['jtp','#jtb
 {const nv=document.querySelector('.vnav'),m=document.createElement('i');m.className='vni';m.setAttribute('aria-hidden','true');nv.prepend(m);
 const mv=()=>{const a=nv.querySelector('a[aria-current="page"]');if(!a||!a.offsetWidth)return;m.style.cssText='width:'+a.offsetWidth+'px;height:'+a.offsetHeight+'px;transform:translate('+a.offsetLeft+'px,'+a.offsetTop+'px)'};
 mv();requestAnimationFrame(()=>requestAnimationFrame(()=>nv.classList.add('vnr')));new MutationObserver(mv).observe(nv,{subtree:true,attributes:true,attributeFilter:['aria-current']});new ResizeObserver(mv).observe(nv);if(document.fonts)document.fonts.ready.then(mv)}
+
+/* penanda slide aktif di Summary (Ringkasan / Kurva S / Dokumentasi) ikut bergeser */
+{const go=g=>{const m=document.createElement('i');m.className='xgi';m.setAttribute('aria-hidden','true');g.append(m);g.classList.add('xgs');let last=null;
+const mv=()=>{const a=g.querySelector('button.on');if(!a||!a.offsetWidth)return;m.style.cssText='width:'+a.offsetWidth+'px;height:'+a.offsetHeight+'px;transform:translate('+a.offsetLeft+'px,'+a.offsetTop+'px)';if(!last)requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add('xgr')));last=a};
+const B=[...g.querySelectorAll('button')],set=i=>B.forEach((b,k)=>b.classList.toggle('on',k===i));document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#xs_gd button,#xs_root [data-xg]');if(!t)return;const c=B.findIndex(b=>b.classList.contains('on'));set(t.dataset.xg?Math.max(0,Math.min(B.length-1,c+(+t.dataset.xg))):B.indexOf(t))});
+mv();new MutationObserver(mv).observe(g,{subtree:true,attributes:true,attributeFilter:['class']});new ResizeObserver(mv).observe(g);if(document.fonts)document.fonts.ready.then(mv)};
+const g=document.getElementById('xs_gd');if(g)go(g);else{const o=new MutationObserver(()=>{const q=document.getElementById('xs_gd');if(q){o.disconnect();go(q)}});o.observe(document.body,{childList:true,subtree:true})}}
 
 </script>
 <script>
