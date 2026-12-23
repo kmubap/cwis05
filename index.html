@@ -1844,6 +1844,17 @@ body #xs_pres .prnav button,body #pg_pres .prnav button{border-radius:16px}
 @keyframes vslide{from{opacity:.2;translate:var(--sx,0) 0}to{opacity:1;translate:0 0}}
 .vin{animation:vslide .32s cubic-bezier(.2,.8,.3,1) backwards}
 @media(prefers-reduced-motion:reduce){.vin{animation:none}.vnav.vnr .vni{transition:none}}
+/* scroll bar ramping, ujungnya berhenti sebelum sudut membulat */
+::-webkit-scrollbar{width:8px;height:8px}
+.tf:is(body,#kvx) ::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:padding-box!important;background-color:color-mix(in srgb,var(--mu) 55%,transparent)!important;border-radius:99px;min-height:32px;min-width:32px}
+.tf:is(body,#kvx) ::-webkit-scrollbar-thumb:hover{border-width:1.5px;background-color:var(--mu)!important}
+.tf:is(body,#kvx) ::-webkit-scrollbar-button{display:none;width:0;height:0}
+.tf:is(body,#kvx) ::-webkit-scrollbar-track{margin:4px}
+.tf:is(body,#kvx) :is(.gtw,.bqw,.ppw,.kdi,.np,.rnw,.xhw,.tw)::-webkit-scrollbar-track{margin:14px}
+.tf:is(body,#kvx) .sheet::-webkit-scrollbar-track{margin:18px}
+.tf:is(body,#kvx) textarea::-webkit-scrollbar-track{margin:9px}
+.tf:is(body,#kvx) textarea::-webkit-scrollbar-thumb{min-height:14px}
+html::-webkit-scrollbar{width:10px}html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:padding-box;border-radius:99px}
 
 </style>
 <style>
