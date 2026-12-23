@@ -1827,6 +1827,15 @@ body #xs_pres .prnav .prgo span,body #pg_pres .prnav .prgo span{color:inherit;fo
 .dvb.nr i:after{box-sizing:border-box;background:var(--sf);border:2px solid var(--mu)}
 .dvb u{top:9px}.dvb em{top:-5px}
 .dvl .p{width:20px;height:4px;border-radius:2px;position:relative}.dvl .p:after{content:"";position:absolute;right:-2px;top:-3px;width:10px;height:10px;border-radius:50%;background:inherit}
+/* sudut membulat: kartu 16px, kontrol +-40% tinggi, label & kolom cari pil */
+.tf:is(body,#kvx) :is(section.card,.card,.brand,.kxa,.xhist,.xwrap){border-radius:16px!important}
+.tf:is(body,#kvx) :is(.hsr,.hsr input,input[type=search],.pill,.st,.tag,.tb){border-radius:999px!important}
+.tf:is(body,#kvx) :is(.jtc,.clk,.ib,.ghx,.vnav a,.tabs,.seg,.xlb,select,input:not([type=search],[type=checkbox],[type=radio],[type=file],[type=range])){border-radius:16px!important}
+.tf:is(body,#kvx) :is(.btn,.cbt,.kxo,.dl,.prb,.hic,.xed){border-radius:14px!important}
+.tf:is(body,#kvx) :is(.tabs button,.seg button,.crumb,textarea,.ppw,.bqw,.gtw){border-radius:12px!important}
+.tf:is(body,#kvx) :is(h2 .hic){border-radius:11px!important}
+@media(min-width:761px){.tf:is(body,#kvx) :is(.sheet,.xep){border-radius:16px!important}}
+body #xs_pres .prnav button,body #pg_pres .prnav button{border-radius:16px}
 
 </style>
 <style>
