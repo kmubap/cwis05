@@ -36,7 +36,7 @@
     var rd=r.body.getReader(),ch=[],n=0;for(;;){var q=await rd.read();if(q.done)break;ch.push(q.value);n+=q.value.length;dl.p=Math.min(.97,n/(tot&&!enc?tot:1800000))}
     dl.p=1;return JSON.parse(await new Blob(ch).text())})().catch(function(x){PKG=null;throw x}))}
   load().catch(function(){});
-  var css=`html.gl body>*:not(#gate){display:none!important}
+  var css=`html.gl body>*:not(#gate){display:none!important}#gate{overflow:hidden}
 #gate{--gb:#0f1115;--gs:#1a1d22;--gi:#22262c;--gl:rgba(255,255,255,.14);--gh:#e5e7eb;--gm:#a5abb5;--ga:#3c83d6;--ge:#f87171;--gp:#2a2e35;--gw:#fff;position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:var(--gb);color:var(--gh);font-family:"Geist Variable",Geist,Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .45s ease,visibility .45s}
 #gate.li{--gb:#f6f7f8;--gs:#fff;--gi:#f3f4f6;--gl:#d1d5db;--gh:#1f232b;--gm:#4b5563;--ga:#1565c0;--ge:#b91c1c;--gp:#e5e7eb}
 #gate *{box-sizing:border-box}
@@ -104,6 +104,38 @@
       '<path class="g-gr" d="M0 120.5H562"/>'+l('g-l g-w1',31)+l('g-l g-w2',27)+l('g-l g-w3',23)+l('g-l g-bo',21)+
       '<g mask="url(#gmk)">'+l('g-l g-a1',21)+l('g-l g-a2',16)+l('g-l g-a3',8)+'<path class="g-l g-f1" d="'+PTH+'" stroke-width="2.8" transform="translate(0 -4.5)"/><path class="g-l g-f2" d="'+PTH+'" stroke-width="2.2" transform="translate(0 4)"/></g>'+
       '<path class="g-l g-hl" d="'+PTH+'" stroke-width="2" transform="translate(0 -7.5)"/>'+j+house+wwtp+'</svg>'}
+  /* terbang menembus pipa: kamera masuk ke pipa di layar muat, melaju di dalamnya, keluar di dashboard */
+  function fly(g){
+    var de=document.documentElement,bd=document.body,W=innerWidth,H=innerHeight,dp=Math.min(1.5,devicePixelRatio||1),pp=g.querySelector('.g-pp').getBoundingClientRect(),k=pp.width/562;
+    var a=10.5*k,mx=pp.left+275*k,my=pp.top+103*k,DG=Math.hypot(W,H)*.56,LEN=.2,N=16,T1=720,T2=1250,li=g.classList.contains('li'),bx=g.querySelector('.g-bx'),t0=0,off=false;
+    var c=document.createElement('canvas');c.id='gate_fly';c.width=W*dp;c.height=H*dp;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:100000;pointer-events:none';
+    de.appendChild(g);de.appendChild(c);var x=c.getContext('2d');x.scale(dp,dp);
+    var r0=bx.getBoundingClientRect();bx.style.transformOrigin=(mx-r0.left)+'px '+(my-r0.top)+'px';bx.style.willChange='transform,opacity';
+    bd.style.transformOrigin='50% '+(H/2)+'px';bd.style.willChange='scale';de.style.overflow='hidden';
+    var io=function(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2},base=li?[188,197,208]:[96,106,119],bg=li?'246,247,248':'15,17,21';
+    function ring(r,cx,cy,sh){var q=function(v){return Math.round(Math.min(255,v*sh))};
+      x.fillStyle='rgb('+q(base[0])+','+q(base[1])+','+q(base[2])+')';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
+    function frame(now){if(!t0)t0=now;var t=now-t0,u1=Math.min(1,t/T1),e1=u1*u1*(1.6-.6*u1),u2=Math.max(0,Math.min(1,(t-T1*.82)/T2)),e2=io(u2);
+      /* jarak kamera ke mulut pipa (dm) dan ke ujung pipa (de2); jari-jari tampak = a/jarak */
+      var rm=a*Math.pow(DG*1.25/a,e1),dm=a/rm,ex=LEN+dm;if(u2>0)ex=Math.min(ex,LEN*Math.pow((a/(DG*1.3))/LEN,e2));var re=a/ex,cam=1+LEN-ex;
+      var cx=mx+(W/2-mx)*e1,cy=my+(H/2-my)*e1,i,z,r;x.clearRect(0,0,W,H);
+      if(!off){var s=Math.min(rm/a,14);bx.style.transform='translate('+(cx-mx)+'px,'+(cy-my)+'px) scale('+s+')';if(rm>=DG){off=true;g.style.display='none'}}
+      x.save();if(rm<DG*1.2){x.beginPath();x.arc(cx,cy,rm,0,7);x.clip()}
+      ring(Math.min(rm,DG*1.3),cx,cy,.5);
+      for(i=0;i<=N*2;i++){z=1+LEN*i/(N*2);if(z<=cam+1e-4)continue;r=a/(z-cam);if(r>DG*2.2)continue;if(r<re)break;
+        ring(r,cx,cy,.52+.62*i/(N*2));if(i%4===0){x.strokeStyle='rgba(0,0,0,.38)';x.lineWidth=Math.max(.6,r*.022);x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=Math.max(.4,r*.008);x.beginPath();x.arc(cx,cy,r*.985,0,7);x.stroke()}}
+      /* permukaan air: bidang datar dari dekat sampai ujung pipa, dengan riak yang ikut mendekat */
+      var A0=.4,ro=Math.min(rm,DG*1.3),wg=x.createRadialGradient(cx,cy,re,cx,cy,Math.max(ro,re+1)),j;wg.addColorStop(0,'#7dbcf5');wg.addColorStop(.18,'#3f95e6');wg.addColorStop(1,'#154f93');
+      x.save();x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,ro,A0,Math.PI-A0);x.closePath();x.clip();x.fillStyle=wg;x.fillRect(cx-ro,cy,ro*2,ro+2);x.lineCap='round';
+      for(j=0;j<46;j++){z=1+LEN*((j*.6180339)%1);if(z<=cam+2e-4)continue;r=a/(z-cam);if(r<re||r>DG*3)continue;var yy=cy+r*Math.sin(A0),hw=r*Math.cos(A0),px=((j*.381966)%1)*2-1,ln=.1+.16*((j*.754877)%1);x.strokeStyle='rgba(214,235,255,'+(.2+.28*((j*.5698)%1))+')';x.lineWidth=Math.max(.6,r*.012);x.beginPath();x.moveTo(cx+hw*(px*.8-ln),yy);x.lineTo(cx+hw*(px*.8+ln),yy);x.stroke()}
+      x.restore();x.strokeStyle='rgba(220,238,255,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(cx+re*Math.cos(A0),cy+re*Math.sin(A0));x.lineTo(cx+ro*Math.cos(A0),cy+ro*Math.sin(A0));x.moveTo(cx-re*Math.cos(A0),cy+re*Math.sin(A0));x.lineTo(cx-ro*Math.cos(A0),cy+ro*Math.sin(A0));x.stroke();
+      x.globalCompositeOperation='destination-out';x.beginPath();x.arc(cx,cy,re,0,7);x.fill();x.globalCompositeOperation='source-over';
+      /* cahaya di ujung pipa, memudar menjadi dashboard */
+      var gl=off?Math.max(0,1-e2*2.2):1;if(gl>0){x.fillStyle='rgba('+(li?'255,255,255':'201,225,255')+','+gl+')';x.beginPath();x.arc(cx,cy,re+.6,0,7);x.fill()}
+      x.restore();
+      if(off)bd.style.scale=String(.9+.1*io(Math.min(1,u2*1.02)));
+      if(u2<1&&t<4000)requestAnimationFrame(frame);else{c.remove();g.remove();bd.style.scale=bd.style.willChange=bd.style.transformOrigin='';de.style.overflow=''}}
+    requestAnimationFrame(frame)}
   function show(){
     var g=document.createElement('div');g.id='gate';try{if(localStorage.getItem('tg-theme')==='light')g.className='li'}catch(_){}
     g.innerHTML='<div class="g-bx"><div class="g-lg"><img src="xs/logo_jo.png" width="147" height="64" alt="KMU-Abipraya Joint Operation"></div><h1>CWIS-05</h1><p class="g-sb" id="gate_s">Masukkan kode akses untuk membuka dashboard.</p><div class="g-st"><form autocomplete="off"><div class="g-f"><input type="password" id="gate_c" placeholder="Kode akses" aria-label="Kode akses" aria-describedby="gate_e" autofocus><button type="button" class="g-ey" aria-label="Tampilkan kode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div><button type="submit" class="g-go">Buka</button><div class="g-er" id="gate_e" role="alert"></div></form><div class="g-ld" role="progressbar" aria-label="Memuat dashboard" aria-valuemin="0" aria-valuemax="100">'+pipe()+'<div class="g-pr"><span id="gate_t">Membuka data</span><b id="gate_n">0%</b></div></div></div></div>';
@@ -120,7 +152,7 @@
         var v=(tgt-cur)*(rm?20:3.4);if(!rm)v=Math.min(v,.95);cur+=Math.max(v*dt,Math.min(tgt-cur,.12*dt));if(tgt-cur<.004)cur=tgt;
         W.setAttribute('stroke-dasharray',(1000*cur).toFixed(1)+' 2000');O.classList.toggle('on',cur>.97);var n=Math.round(cur*100);$('#gate_n').textContent=n+'%';L.setAttribute('aria-valuenow',n);
         $('#gate_t').textContent=cur>=1?'Selesai':cur>.42?'Menyiapkan dashboard':'Membuka data';
-        if(cur>=1){clearInterval(iv);setTimeout(function(){g.classList.add('out');setTimeout(function(){g.remove()},rm?0:480)},420)}},33)}
+        if(cur>=1){clearInterval(iv);setTimeout(function(){if(rm){g.classList.add('out');g.remove()}else fly(g)},260)}},33)}
     f.addEventListener('submit',async function(ev){ev.preventDefault();e.textContent='';f.classList.remove('no');
       if(!i.value){e.textContent='Isi kode akses dulu.';i.focus();return}
       bt.disabled=true;var tk=setInterval(function(){bt.textContent=dl.p<1?'Mengunduh data '+Math.round(dl.p*100)+'%':'Memeriksa kode…'},120);bt.textContent=dl.p<1?'Mengunduh data…':'Memeriksa kode…';var msg='';
@@ -134,6 +166,10 @@
 
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1d22">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/ikon-ios-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SCM CWIS-05"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>SCM</title>
 <meta name="claude:search" content="Dashboard monitoring tagihan dan pengadaan rekanan proyek dengan tema gelap bergaya dashboard EVA, dengan tab Pengadaan berisi item pekerjaan BOQ, budget digunakan, penawaran, pemenang dan efisiensi. Tab Tagihan: ringkasan nilai tagihan, peringatan jatuh tempo, grafik per bulan dan per rekanan, serta register tagihan yang bisa difilter. Klik tagihan untuk panel rincian berisi kontrak, invoice, rekening, ceklis verifikasi dan tombol unduh PDF dari SharePoint.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4463,5 +4499,27 @@ html:has(body.tf){background:#0f1115}html:has(body.tf-light){background:#f6f7f8;
 .tf:is(body,#kvx) .cal>.cd:nth-last-child(-n+7){border-bottom:0}
 .tf:is(body,#kvx) section.card .ch h2~p{display:none}
 </style>
+<script>
+/* ===== Pasang sebagai aplikasi (hanya versi GitHub) ===== */
+(function(){
+ var ev=null,ua=navigator.userAgent,iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),droid=/Android/i.test(ua);
+ var jalan=function(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};
+ var th=document.getElementById('theme');if(!th)return;
+ th.insertAdjacentHTML('beforebegin','<button class="ib" id="bPasang" type="button" aria-label="Pasang sebagai aplikasi" title="Pasang sebagai aplikasi" hidden><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10v19H7zM12 7v7M9 11.5l3 3 3-3M11 18.5h2"/></svg></button>');
+ var st=document.createElement('style');st.textContent='#bPasang[hidden],#psg [hidden]{display:none!important}#psg{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}#psg .psd{width:min(420px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px 20px 20px;font-size:15px;line-height:1.5}#psg .psh{display:flex;justify-content:space-between;align-items:center;gap:10px}#psg h3{margin:0;font-size:18px;color:var(--hd)}#psg img{width:72px;height:72px;display:block;margin:14px 0}#psg p{margin:8px 0 0}#psg ol{margin:0 0 18px;padding-left:22px}#psg li{margin:6px 0}#psg li svg{display:inline-block;vertical-align:-4px;width:19px;height:19px}#psg .psk{width:100%;min-height:46px;border:0;border-radius:16px;background:#1565c0;color:#fff;font-weight:600;font-size:15px;cursor:pointer}';document.head.appendChild(st);
+ var bt=document.getElementById('bPasang'),tombol=function(){bt.hidden=jalan()||!(ev||iOS||droid)};
+ addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;tombol()});
+ addEventListener('appinstalled',function(){ev=null;bt.hidden=true});
+ function tutup(){var d=document.getElementById('psg');if(d){d.remove();bt.focus()}}
+ bt.addEventListener('click',async function(){
+  if(ev){var e=ev;ev=null;e.prompt();try{await e.userChoice}catch(_){}tombol();return}
+  document.body.insertAdjacentHTML('beforeend','<div id="psg"><div class="psd" role="dialog" aria-modal="true" aria-labelledby="psgH"><div class="psh"><h3 id="psgH">Pasang SCM di HP</h3><button class="ib" type="button" data-psx aria-label="Tutup"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p>SCM akan muncul di layar utama dan terbuka layar penuh seperti aplikasi.</p><img src="img/ikon-192.png" width="72" height="72" alt="Ikon SCM">'+(iOS?'<ol><li>Buka halaman ini di <b>Safari</b>.</li><li>Ketuk tombol <b>Bagikan</b> <svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 6.500l4-4 4 4M7 10H5v11h14V10h-2"/></svg></li><li>Gulir ke bawah, pilih <b>Tambah ke Layar Utama</b> (<i>Add to Home Screen</i>).</li><li>Ketuk <b>Tambah</b>.</li></ol>':'<ol><li>Buka halaman ini di <b>Chrome</b>.</li><li>Ketuk menu <b>⋮</b> di kanan atas.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Ketuk <b>Instal</b>.</li></ol>')+'<button class="psk" type="button" data-psx>Mengerti</button></div></div>');
+  document.querySelector('#psg .psk').focus()});
+ document.addEventListener('click',function(e){var t=e.target;if(t.id==='psg'||(t.closest&&t.closest('[data-psx]')))tutup()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')tutup()});
+ tombol();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+
+</script>
 </body>
 </html>
